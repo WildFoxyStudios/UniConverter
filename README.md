@@ -62,3 +62,4 @@ The current CSP allows inline scripts and styles for compatibility with the exis
 - `src/components`: shared layout, PWA, interaction, SEO, and editor components.
 - `src/lib`: client-side media engines, tool registry, history, i18n, theme, and SEO helpers.
 - `tests`: Vitest regression and integrity tests.
+# UniConverter
