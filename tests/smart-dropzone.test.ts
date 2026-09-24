@@ -1,0 +1,16 @@
+import fs from 'fs';
+import path from 'path';
+import { describe, expect, it } from 'vitest';
+
+describe('SmartDropzone accessibility contract', () => {
+  it('exposes keyboard upload semantics', () => {
+    const source = fs.readFileSync(
+      path.resolve(__dirname, '../src/components/shared/SmartDropzone.tsx'),
+      'utf8',
+    );
+
+    expect(source).toContain('role="button"');
+    expect(source).toContain('onKeyDown={onKeyDown}');
+    expect(source).toContain('aria-label={displayTitle}');
+  });
+});
