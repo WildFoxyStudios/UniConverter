@@ -102,7 +102,7 @@ export function ExportPanel({
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" strokeWidth={1.75} />
           <div>
             <h2 className="text-base font-medium text-zinc-50">{t('common.successTitle')}</h2>
-            <p className="mt-0.5 text-sm text-zinc-500">{t('common.successDesc')}</p>
+            <p className="mt-0.5 truncate font-mono text-xs text-zinc-500">{fileName}</p>
           </div>
         </div>
         <button onClick={onReset} className="btn btn-ghost h-8 self-start px-2.5 text-xs sm:self-auto">

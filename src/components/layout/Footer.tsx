@@ -24,10 +24,6 @@ export function Footer() {
                 ? 'Herramientas de video, audio, PDF e imagen que se ejecutan por completo en tu navegador.'
                 : 'Video, audio, PDF and image tools that run entirely in your browser.'}
             </p>
-            <p className="mt-6 flex items-center gap-2 font-mono text-[11px] text-zinc-500">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-              {es ? 'Procesamiento local · 0 bytes subidos' : 'Local processing · 0 bytes uploaded'}
-            </p>
           </div>
 
           <nav className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-5" aria-label="Footer">
@@ -58,9 +54,6 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} Wildfoxy Studios.{' '}
             {es ? 'Creado por' : 'Built by'} Sandy Javier Echevarria Montenegro.
-          </p>
-          <p className="font-mono text-[11px] text-zinc-600">
-            {es ? 'Tus archivos nunca salen de tu dispositivo.' : 'Your files never leave your device.'}
           </p>
         </div>
       </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { UploadCloud, File, Film, Music, FileText, ArrowRight, ShieldCheck } from 'lucide-react';
+import { UploadCloud, File, Film, Music, FileText, ArrowRight } from 'lucide-react';
 import { detectToolsForFile, ToolItem } from '@/lib/tools-registry';
 import { formatFileSize } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
@@ -252,10 +252,8 @@ export function SmartDropzone({
           {t('common.selectFile')}
         </span>
 
-        <p className="mt-4 flex items-center gap-1.5 font-mono text-[11px] text-zinc-500">
-          <ShieldCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-          <span>{t('common.dropzoneClientInfo')}</span>
-          <span className="hidden sm:inline text-zinc-600">· {lang === 'es' ? 'también puedes pegar' : 'or paste'} <span className="kbd ml-0.5">⌘V</span></span>
+        <p className="mt-4 hidden items-center gap-1.5 text-xs text-zinc-500 sm:flex">
+          {lang === 'es' ? 'También puedes pegar con' : 'You can also paste with'} <span className="kbd">⌘V</span>
         </p>
       </div>
       <span className="sr-only" aria-live="polite">

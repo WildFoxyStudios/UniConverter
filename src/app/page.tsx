@@ -74,11 +74,6 @@ export default function HomePage() {
     { href: '/video/screen-recorder', label: t('hero.screenRecorder') },
   ];
 
-  const principles = [
-    { title: t('feature.privacyTitle'), desc: t('feature.privacyDesc') },
-    { title: t('feature.speedTitle'), desc: t('feature.speedDesc') },
-    { title: t('feature.chainTitle'), desc: t('feature.chainDesc') },
-  ];
 
   return (
     <div className="w-full">
@@ -86,34 +81,14 @@ export default function HomePage() {
       <section className="border-b border-zinc-850">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-12 sm:px-6 md:pt-20 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-20">
           <div className="lg:col-span-6 xl:col-span-7 flex flex-col">
-            <p className="eyebrow mb-6 flex items-center gap-2">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-indigo-500" aria-hidden="true" />
-              {t('hero.badge')}
-            </p>
 
             <h1 className="display text-[2.75rem] text-zinc-50 sm:text-6xl xl:text-[5.25rem]">
-              {t('hero.title1')} <em className="italic text-indigo-400">{t('hero.title2')}</em>{' '}
-              {t('hero.title3')}
+              {t('hero.title1')} <em className="italic text-indigo-400">{t('hero.title2')}</em>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
               {t('hero.subtitle')}
             </p>
-
-            <dl className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-zinc-850 pt-6">
-              <div>
-                <dt className="eyebrow">{lang === 'es' ? 'Herramientas' : 'Tools'}</dt>
-                <dd className="mt-1 font-mono text-xl text-zinc-100 tabular-nums">{TOOLS.length}</dd>
-              </div>
-              <div>
-                <dt className="eyebrow">{lang === 'es' ? 'Subidas' : 'Uploads'}</dt>
-                <dd className="mt-1 font-mono text-xl text-zinc-100 tabular-nums">0 B</dd>
-              </div>
-              <div>
-                <dt className="eyebrow">{lang === 'es' ? 'Cuenta' : 'Account'}</dt>
-                <dd className="mt-1 font-mono text-xl text-zinc-100">{lang === 'es' ? 'No' : 'None'}</dd>
-              </div>
-            </dl>
           </div>
 
           <div className="lg:col-span-6 xl:col-span-5 flex flex-col gap-5 lg:pt-2">
@@ -143,9 +118,8 @@ export default function HomePage() {
       <section id="tools" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="eyebrow mb-3">{lang === 'es' ? 'Índice' : 'Index'}</p>
             <h2 className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
-              {lang === 'es' ? 'Todas las herramientas' : 'Every tool, one place'}
+              {lang === 'es' ? 'Herramientas' : 'Tools'}
             </h2>
           </div>
 
@@ -216,14 +190,13 @@ export default function HomePage() {
           </div>
         ) : grouped ? (
           <div className="space-y-14">
-            {CATEGORIES.map((cat, i) => {
+            {CATEGORIES.map((cat) => {
               const tools = TOOLS.filter((x) => x.category === cat.id);
               return (
                 <div key={cat.id} className="grid gap-6 lg:grid-cols-12">
                   <div className="lg:col-span-3">
                     <div className="lg:sticky lg:top-24">
-                      <p className="font-mono text-[11px] text-zinc-600 tabular-nums">0{i + 1}</p>
-                      <h3 className="mt-1 text-lg font-semibold text-zinc-50">{lang === 'es' ? cat.titleEs : cat.title}</h3>
+                      <h3 className="text-lg font-semibold text-zinc-50">{lang === 'es' ? cat.titleEs : cat.title}</h3>
                       <p className="mt-2 max-w-xs text-sm leading-relaxed text-zinc-500">
                         {lang === 'es' ? cat.descriptionEs : cat.description}
                       </p>
@@ -257,19 +230,6 @@ export default function HomePage() {
             </div>
           </>
         )}
-      </section>
-
-      {/* Principles */}
-      <section className="border-t border-zinc-850">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8 lg:py-20">
-          {principles.map((p, i) => (
-            <div key={p.title} className="border-t border-zinc-800 pt-5">
-              <p className="font-mono text-[11px] text-indigo-400 tabular-nums">0{i + 1}</p>
-              <h3 className="mt-3 text-base font-semibold text-zinc-50">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-500">{p.desc}</p>
-            </div>
-          ))}
-        </div>
       </section>
     </div>
   );

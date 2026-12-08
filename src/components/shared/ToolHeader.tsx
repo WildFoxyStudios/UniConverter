@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ChevronRight, ShieldCheck } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { ToolCategory, TOOLS, CATEGORIES } from '@/lib/tools-registry';
 import { useI18n } from '@/lib/i18n/context';
 
@@ -53,10 +53,6 @@ export function ToolHeader({
           <h1 className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-[2rem] sm:leading-tight">{title}</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">{description}</p>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-zinc-500">
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" strokeWidth={1.75} />
-          {es ? 'Se procesa en tu dispositivo' : 'Runs on your device'}
-        </span>
       </div>
 
       {siblingTools.length > 0 && (

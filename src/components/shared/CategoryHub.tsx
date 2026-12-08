@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { CATEGORIES, getToolsByCategory, ToolCategory } from '@/lib/tools-registry';
 import { useI18n } from '@/lib/i18n/context';
-import { ToolIcon, CategoryIcon, CATEGORY_ORDER } from '@/components/shared/ToolIcon';
+import { ToolIcon } from '@/components/shared/ToolIcon';
 
 /** Index page for one tool category: editorial heading plus a hairline tool grid. */
 export function CategoryHub({ category }: { category: ToolCategory }) {
@@ -13,19 +13,13 @@ export function CategoryHub({ category }: { category: ToolCategory }) {
   const es = lang === 'es';
   const tools = getToolsByCategory(category);
   const cat = CATEGORIES.find((c) => c.id === category);
-  const index = CATEGORY_ORDER.indexOf(category) + 1;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
       <header className="mb-10 grid gap-6 border-b border-zinc-850 pb-10 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
-          <p className="eyebrow mb-5 flex items-center gap-2">
-            <CategoryIcon category={category} className="h-3.5 w-3.5" />
-            <span className="tabular-nums">0{index}</span>
-            <span className="text-zinc-700">/</span>
-            <span>
-              {tools.length} {es ? 'herramientas' : 'tools'}
-            </span>
+          <p className="eyebrow mb-4">
+            {tools.length} {es ? 'herramientas' : 'tools'}
           </p>
           <h1 className="display text-5xl text-zinc-50 sm:text-6xl">{es ? cat?.titleEs : cat?.title}</h1>
         </div>

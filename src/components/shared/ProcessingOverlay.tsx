@@ -62,9 +62,7 @@ export function ProcessingOverlay({
         </div>
 
         <div className="mt-5 flex items-center justify-between gap-3">
-          <p className="font-mono text-[11px] text-zinc-500">
-            {lang === 'es' ? 'Nada sale de este dispositivo' : 'Nothing leaves this device'}
-          </p>
+          <span />
           {onCancel && (
             <button onClick={onCancel} className="btn btn-ghost h-8 px-2.5 text-xs">
               <X className="h-3.5 w-3.5" />

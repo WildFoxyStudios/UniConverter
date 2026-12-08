@@ -24,13 +24,12 @@ export const translations: Record<Language, Record<string, string>> = {
 
     // Hero
     'hero.badge': 'Local-first media workstation',
-    'hero.title1': 'Edit video, audio and PDFs',
-    'hero.title2': 'without uploading',
-    'hero.title3': 'a single file.',
+    'hero.title1': 'Video, audio and PDF tools',
+    'hero.title2': 'that run in your browser.',
     'hero.subtitle':
-      'Every tool runs inside your browser, on your own hardware. Nothing is sent to a server, so there is no account to create, no queue to wait in and no upload limit to hit.',
-    'hero.dropzoneTitle': 'Drop a file to get started',
-    'hero.dropzoneSubtitle': 'Video, audio, image or PDF. We suggest the right tools for it.',
+      'Trim, convert, merge and compress files without uploading them. No account needed.',
+    'hero.dropzoneTitle': 'Drop a file',
+    'hero.dropzoneSubtitle': 'Video, audio, image or PDF',
     'hero.shortcuts': 'Common tasks',
     'hero.trimVideo': 'Trim Video',
     'hero.audioCutter': 'Audio Cutter',
@@ -58,7 +57,6 @@ export const translations: Record<Language, Record<string, string>> = {
     'common.privacyGuarantee': 'Your files never leave your computer.',
     'common.successTitle': 'Your file is ready',
     'common.successBadge': 'Ready',
-    'common.successDesc': 'Generated locally. Nothing left this device.',
     'common.chainHeader': 'Keep working on this file',
     'common.originalSize': 'Original',
     'common.finalSize': 'Final Size',
@@ -100,13 +98,12 @@ export const translations: Record<Language, Record<string, string>> = {
 
     // Hero
     'hero.badge': 'Estación multimedia local',
-    'hero.title1': 'Edita video, audio y PDF',
-    'hero.title2': 'sin subir',
-    'hero.title3': 'ni un solo archivo.',
+    'hero.title1': 'Herramientas de video, audio y PDF',
+    'hero.title2': 'que funcionan en tu navegador.',
     'hero.subtitle':
-      'Cada herramienta se ejecuta en tu navegador, con tu propio equipo. Nada se envía a un servidor: no hay cuenta que crear, colas que esperar ni límites de subida.',
-    'hero.dropzoneTitle': 'Suelta un archivo para empezar',
-    'hero.dropzoneSubtitle': 'Video, audio, imagen o PDF. Te sugerimos las herramientas adecuadas.',
+      'Corta, convierte, une y comprime archivos sin subirlos. Sin crear cuenta.',
+    'hero.dropzoneTitle': 'Suelta un archivo',
+    'hero.dropzoneSubtitle': 'Video, audio, imagen o PDF',
     'hero.shortcuts': 'Tareas frecuentes',
     'hero.trimVideo': 'Cortar Video',
     'hero.audioCutter': 'Cortador de Audio',
@@ -134,7 +131,6 @@ export const translations: Record<Language, Record<string, string>> = {
     'common.privacyGuarantee': 'Tus archivos nunca salen de tu ordenador.',
     'common.successTitle': 'Tu archivo está listo',
     'common.successBadge': 'Listo',
-    'common.successDesc': 'Generado localmente. Nada salió de este dispositivo.',
     'common.chainHeader': 'Seguir trabajando con este archivo',
     'common.originalSize': 'Original',
     'common.finalSize': 'Tamaño Final',
