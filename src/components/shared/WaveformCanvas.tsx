@@ -417,7 +417,7 @@ export function WaveformCanvas({
         <div className="flex items-center gap-3">
           <button
             onClick={togglePlay}
-            className="w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center shadow-lg transition-transform active:scale-95 cursor-pointer"
+            className="w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-lg transition-transform active:scale-95 cursor-pointer"
             title="Reproducir / Pausar (Espacio)"
           >
             {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}

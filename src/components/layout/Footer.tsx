@@ -29,11 +29,11 @@ export function Footer() {
           <nav className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3 sm:gap-y-8 lg:col-span-8 lg:grid-cols-5" aria-label="Footer">
             {CATEGORIES.map((cat) => (
               <div key={cat.id}>
-                <h5 className="eyebrow sm:mb-3">
+                <p className="eyebrow sm:mb-3">
                   <Link prefetch={false} href={`/${cat.id}`} className="transition-colors hover:text-zinc-200">
                     {es ? cat.titleEs.replace('Herramientas de ', '') : cat.title.replace(' Tools', '')}
                   </Link>
-                </h5>
+                </p>
                 <ul className="hidden space-y-2 sm:block">
                   {getToolsByCategory(cat.id)
                     .slice(0, 6)

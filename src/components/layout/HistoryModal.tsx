@@ -14,6 +14,7 @@ import {
 } from '@/lib/history';
 import { formatFileSize } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { useScrollLock } from '@/lib/ui/use-scroll-lock';
 
 interface HistoryModalProps {
   isOpen: boolean;
@@ -24,6 +25,7 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
   const [entries, setEntries] = useState<HistoryEntry[]>([]);
   const [stats, setStats] = useState({ totalFiles: 0, totalBytesProcessed: 0, totalBytesSaved: 0 });
   const { lang, t } = useI18n();
+  useScrollLock(isOpen);
 
   const loadData = () => {
     setEntries(getHistoryEntries());
@@ -50,14 +52,14 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px] animate-in"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-[2px] sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="history-title"
-        className="flex max-h-[85vh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-2xl"
+        className="flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-xl border-t border-zinc-800 bg-zinc-950 pb-[env(safe-area-inset-bottom)] shadow-2xl animate-in sm:max-h-[85vh] sm:max-w-xl sm:rounded-xl sm:border sm:pb-0"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-zinc-850 px-5 py-4">

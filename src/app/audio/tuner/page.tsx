@@ -349,7 +349,7 @@ export default function TunerAndMetronomePage() {
 
               <button
                 onClick={handleTapTempo}
-                className="px-5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white shadow-md transition cursor-pointer"
+                className="px-5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-bold text-white shadow-md transition cursor-pointer"
               >
                 TAP TEMPO
               </button>

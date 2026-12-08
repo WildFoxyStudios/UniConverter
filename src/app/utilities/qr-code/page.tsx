@@ -774,7 +774,7 @@ export default function QrCodePage() {
             <div className="grid grid-cols-2 gap-3 w-full">
               <button
                 onClick={downloadPng}
-                className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg transition cursor-pointer"
+                className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-lg transition cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>PNG (Alta Res)</span>
@@ -827,7 +827,7 @@ export default function QrCodePage() {
               ) : (
                 <button
                   onClick={startCameraScanner}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-lg transition cursor-pointer"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-lg transition cursor-pointer"
                 >
                   <Camera className="w-4 h-4" />
                   <span>{lang === 'es' ? 'Escanear con Cámara' : 'Scan with Webcam'}</span>
@@ -867,7 +867,7 @@ export default function QrCodePage() {
                     href={scanResult}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md transition"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-md transition"
                   >
                     <ExternalLink className="w-4 h-4" />
                     <span>{lang === 'es' ? 'Abrir Enlace' : 'Open Link'}</span>

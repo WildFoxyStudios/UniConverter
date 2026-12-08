@@ -149,7 +149,7 @@ export default function WebcamRecorderPage() {
                 </p>
                 <button
                   onClick={startCamera}
-                  className="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg transition-all cursor-pointer"
+                  className="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg transition-all cursor-pointer"
                 >
                   Activar Cámara Web
                 </button>

@@ -11,6 +11,8 @@ describe('SmartDropzone accessibility contract', () => {
 
     expect(source).toContain('role="button"');
     expect(source).toContain('onKeyDown={onKeyDown}');
-    expect(source).toContain('aria-label={displayTitle}');
+    // The accessible name comes from the visible title and hint text, so it
+    // matches what sighted voice-control users read (WCAG 2.5.3).
+    expect(source).not.toContain('aria-label={displayTitle}');
   });
 });

@@ -3,9 +3,9 @@
 /* ==========================================================================
    UniConverter design system
    --------------------------------------------------------------------------
-   Warm graphite neutrals, one accent (ember), three typefaces with fixed
-   roles: Instrument Sans for interface text, Instrument Serif for display
-   headlines only, JetBrains Mono for technical labels and figures.
+   Warm graphite neutrals, one accent (ember), two typefaces with fixed
+   roles: Instrument Sans for interface text, Instrument Sans semibold
+   for display headlines, JetBrains Mono for technical labels and figures.
 
    The neutral scale is exposed through Tailwind's `zinc-*` utilities and
    inverts in light mode, so every existing screen follows the theme without
@@ -20,7 +20,7 @@
   --n-200: #d9d7d0;
   --n-300: #bcbab2;
   --n-400: #9a978e;
-  --n-500: #7b786f;
+  --n-500: #8a877d;
   --n-600: #5a5852;
   --n-700: #403f3a;
   --n-750: #35342f;
@@ -36,7 +36,7 @@
   --a-300: #ffa880;
   --a-400: #ff8a5c;
   --a-500: #f2652e;
-  --a-600: #d94c1c;
+  --a-600: #cc4716;
   --a-700: #b43c15;
   --a-800: #8f3115;
   --a-900: #742a16;
@@ -54,6 +54,9 @@
   --accent: var(--a-500);
   --accent-strong: var(--a-600);
   --accent-ink: #ffffff;
+  /* Filled surfaces carrying white text: darker than --accent for 4.5:1 */
+  --accent-fill: var(--a-600);
+  --accent-fill-strong: var(--a-700);
   --ring: color-mix(in oklab, var(--a-500) 70%, transparent);
 
   /* Legacy names kept for any inline consumers */
@@ -90,14 +93,16 @@ html.light {
   --surface-raised: #ffffff;
   --line: #e6e4dd;
   --line-strong: #d5d2c9;
-  --accent: #d94c1c;
-  --accent-strong: #c04114;
+  --accent: #cc4716;
+  --accent-strong: #b43c15;
+  --accent-fill: #cc4716;
+  --accent-fill-strong: #b43c15;
   color-scheme: light;
 }
 
 @theme {
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-serif: ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Tighter, more deliberate corner radii */
@@ -221,15 +226,41 @@ button, a, input, select, textarea, [role="button"] {
   touch-action: manipulation;
 }
 
-/* One focus treatment everywhere */
-:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
+/* One focus treatment everywhere. Layered so a component can swap it for
+   its own (e.g. `focus:outline-none focus:border-zinc-600` on a field). */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline-offset: 0;
+  }
 }
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline-offset: 0;
+
+/* Inputs that sit inside a framed surface (command palette) draw no ring */
+.bare-input:focus,
+.bare-input:focus-visible {
+  outline: none;
+}
+
+/* Native search clear buttons duplicate our own */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* iOS zooms the page when a field under 16px gets focus. Keep fields at
+   16px on touch screens so tapping a search box doesn't jump the layout. */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 /* Safe area support for notch and home indicator devices */
@@ -294,10 +325,11 @@ select:focus-visible {
 }
 
 .display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
 .btn {
@@ -319,11 +351,11 @@ select:focus-visible {
   transform: translateY(1px);
 }
 .btn-primary {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--accent-ink);
 }
 .btn-primary:hover {
-  background: var(--accent-strong);
+  background: var(--accent-fill-strong);
 }
 .btn-secondary {
   background: var(--surface-raised);

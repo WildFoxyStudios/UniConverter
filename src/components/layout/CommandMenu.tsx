@@ -6,6 +6,7 @@ import { Search, X, CornerDownLeft } from 'lucide-react';
 import { TOOLS, ToolItem } from '@/lib/tools-registry';
 import { useI18n } from '@/lib/i18n/context';
 import { ToolIcon, CATEGORY_ORDER, CATEGORY_SHORT } from '@/components/shared/ToolIcon';
+import { useScrollLock } from '@/lib/ui/use-scroll-lock';
 
 interface CommandMenuProps {
   isOpen: boolean;
@@ -21,10 +22,11 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const { lang } = useI18n();
+  useScrollLock(isOpen);
 
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
+      inputRef.current?.focus({ preventScroll: true });
       setQuery('');
       setCategoryFilter('all');
       setSelectedIndex(0);
@@ -92,28 +94,33 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-[2px] animate-in"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-[2px] sm:px-4 sm:pt-[12vh]"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={lang === 'es' ? 'Buscar herramientas' : 'Search tools'}
-        className="flex max-h-[70vh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-2xl"
+        className="flex h-[100dvh] w-full flex-col overflow-hidden bg-zinc-950 safe-pt sm:h-auto sm:max-h-[70vh] sm:max-w-xl sm:rounded-xl sm:border sm:border-zinc-800 sm:shadow-2xl animate-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-zinc-850 px-4">
+        <div className="flex items-center gap-3 border-b border-zinc-850 pl-4 pr-2 sm:pr-4">
           <Search className="h-4 w-4 shrink-0 text-zinc-500" />
           <input
             ref={inputRef}
-            type="text"
+            type="search"
+            inputMode="search"
+            enterKeyHint="go"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
             placeholder={lang === 'es' ? 'Busca una herramienta o un formato' : 'Search for a tool or a format'}
-            className="h-12 w-full bg-transparent text-sm text-zinc-50 placeholder-zinc-500 focus:outline-none"
+            className="bare-input h-14 w-full min-w-0 bg-transparent text-base text-zinc-50 placeholder-zinc-500 sm:h-12 sm:text-sm"
           />
           {query && (
             <button onClick={() => setQuery('')} className="rounded p-1 text-zinc-500 hover:text-zinc-200" aria-label="Clear">
@@ -121,9 +128,15 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
             </button>
           )}
           <kbd className="kbd hidden sm:inline-flex">esc</kbd>
+          <button
+            onClick={onClose}
+            className="shrink-0 rounded-md px-2 py-2 text-sm text-zinc-300 sm:hidden"
+          >
+            {lang === 'es' ? 'Cancelar' : 'Cancel'}
+          </button>
         </div>
 
-        <div className="no-scrollbar flex items-center gap-1 overflow-x-auto border-b border-zinc-850 px-3 py-2">
+        <div className="no-scrollbar flex items-center gap-1 overflow-x-auto overscroll-x-contain border-b border-zinc-850 px-3 py-2">
           {filters.map((cat) => (
             <button
               key={cat.id}
@@ -131,7 +144,7 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
                 setCategoryFilter(cat.id);
                 setSelectedIndex(0);
               }}
-              className={`flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs transition-colors cursor-pointer ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs sm:px-2 sm:py-1 transition-colors cursor-pointer ${
                 categoryFilter === cat.id ? 'bg-zinc-850 text-zinc-50' : 'text-zinc-500 hover:text-zinc-200'
               }`}
             >
@@ -141,7 +154,7 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
           ))}
         </div>
 
-        <div className="flex-1 overflow-y-auto p-1.5" role="listbox">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]" role="listbox">
           {filteredTools.length === 0 ? (
             <div className="px-4 py-12 text-center">
               <p className="text-sm text-zinc-300">
@@ -164,7 +177,7 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
                   aria-selected={isSelected}
                   onClick={() => navigateToTool(tool.path)}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`flex cursor-pointer items-center gap-3 rounded-md px-2.5 py-2 transition-colors ${
+                  className={`flex cursor-pointer items-center gap-3 rounded-md px-2.5 py-2.5 transition-colors sm:py-2 ${
                     isSelected ? 'bg-zinc-900' : ''
                   }`}
                 >
@@ -185,7 +198,7 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
           )}
         </div>
 
-        <div className="flex items-center gap-4 border-t border-zinc-850 px-4 py-2 font-mono text-[10px] text-zinc-500">
+        <div className="hidden items-center gap-4 border-t border-zinc-850 px-4 py-2 font-mono text-[10px] text-zinc-500 sm:flex">
           <span className="flex items-center gap-1.5"><kbd className="kbd">↑↓</kbd>{lang === 'es' ? 'navegar' : 'navigate'}</span>
           <span className="flex items-center gap-1.5"><kbd className="kbd">↵</kbd>{lang === 'es' ? 'abrir' : 'open'}</span>
           <span className="ml-auto tabular-nums">{filteredTools.length} / {TOOLS.length}</span>

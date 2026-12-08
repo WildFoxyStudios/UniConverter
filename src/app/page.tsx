@@ -32,7 +32,7 @@ function ToolCell({ tool, lang, showCategory = false }: { tool: ToolItem; lang: 
         </span>
         <span className="mt-1 line-clamp-2 block text-[13px] leading-snug text-zinc-500">{desc}</span>
         {showCategory && (
-          <span className="mt-2 block font-mono text-[10px] uppercase tracking-wider text-zinc-600">
+          <span className="mt-2 block font-mono text-[10px] uppercase tracking-wider text-zinc-500">
             {lang === 'es' ? cat.es : cat.en}
           </span>
         )}
@@ -82,8 +82,8 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 md:pt-20 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-20">
           <div className="lg:col-span-6 xl:col-span-7 flex flex-col">
 
-            <h1 className="display text-[2.5rem] text-zinc-50 sm:text-6xl xl:text-[5.25rem]">
-              {t('hero.title1')} <em className="italic text-indigo-400">{t('hero.title2')}</em>
+            <h1 className="display text-[2.25rem] text-zinc-50 sm:text-5xl xl:text-[4.25rem]">
+              {t('hero.title1')} <span className="text-zinc-500">{t('hero.title2')}</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
@@ -161,7 +161,7 @@ export default function HomePage() {
                 }`}
               >
                 {tab.label}
-                <span className={`font-mono text-[11px] tabular-nums ${active ? 'text-zinc-400' : 'text-zinc-600'}`}>{tab.count}</span>
+                <span className={`font-mono text-[11px] tabular-nums ${active ? 'text-zinc-400' : 'text-zinc-500'}`}>{tab.count}</span>
               </button>
             );
           })}

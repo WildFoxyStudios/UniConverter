@@ -49,6 +49,19 @@ export function Header() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Fetch the palette code once the page is idle so the first tap opens it instantly
+  useEffect(() => {
+    const preload = () => {
+      void import('./CommandMenu');
+    };
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(preload, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(preload, 2500);
+    return () => clearTimeout(id);
+  }, []);
+
   const [expandedCategory, setExpandedCategory] = useState<string | null>('video');
 
   useEffect(() => {

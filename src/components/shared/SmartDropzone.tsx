@@ -213,7 +213,6 @@ export function SmartDropzone({
       onKeyDown={onKeyDown}
       role="button"
       tabIndex={0}
-      aria-label={displayTitle}
       className={`relative w-full cursor-pointer overflow-hidden rounded-xl border border-dashed transition-colors duration-150 group ${
         isDragging
           ? 'border-indigo-500 bg-indigo-500/[0.06]'
@@ -242,9 +241,9 @@ export function SmartDropzone({
           <IconGlyph className={isCompact ? 'h-[18px] w-[18px]' : 'h-5 w-5'} strokeWidth={1.75} />
         </span>
 
-        <h3 className={`font-medium text-zinc-50 ${isCompact ? 'text-sm sm:text-base' : 'text-base sm:text-lg'}`}>
+        <p className={`font-medium text-zinc-50 ${isCompact ? 'text-sm sm:text-base' : 'text-base sm:text-lg'}`}>
           {isDragging ? (lang === 'es' ? 'Suelta para cargar' : 'Release to load') : displayTitle}
-        </h3>
+        </p>
         <p className="mt-1 mb-5 max-w-sm text-xs text-zinc-500 sm:text-sm">{displaySubtitle}</p>
 
         <span className="btn btn-primary pointer-events-none h-10 px-4">

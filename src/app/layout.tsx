@@ -20,16 +20,6 @@ const fontSans = localFont({
   adjustFontFallback: 'Arial',
 });
 
-const fontSerif = localFont({
-  src: [
-    { path: './fonts/instrument-serif-latin-400-normal.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/instrument-serif-latin-400-italic.woff2', weight: '400', style: 'italic' },
-  ],
-  display: 'swap',
-  variable: '--font-instrument-serif',
-  adjustFontFallback: 'Times New Roman',
-});
-
 const fontMono = localFont({
   src: './fonts/jetbrains-mono-latin-wght-normal.woff2',
   weight: '100 800',
@@ -116,7 +106,7 @@ export default function RootLayout({
   const { organizationSchema, websiteSchema, faqSchema } = generateRootJsonLd();
 
   return (
-    <html lang="en" className={`dark h-full antialiased ${fontSans.variable} ${fontSerif.variable} ${fontMono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`dark h-full antialiased ${fontSans.variable} ${fontMono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />

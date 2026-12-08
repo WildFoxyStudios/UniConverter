@@ -155,7 +155,7 @@ export default function DataConverterPage() {
           <button
             onClick={handleDownload}
             disabled={!outputData || !!error}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white text-xs font-semibold shadow-md transition cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-xs font-semibold shadow-md transition cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>.{toFormat}</span>

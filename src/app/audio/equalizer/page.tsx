@@ -301,7 +301,7 @@ export default function AudioEqualizerPage() {
                 <button
                   onClick={saveCurrentCustomPreset}
                   disabled={!newPresetName.trim()}
-                  className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold text-xs cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold text-xs cursor-pointer"
                 >
                   Guardar
                 </button>

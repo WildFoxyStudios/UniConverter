@@ -230,7 +230,7 @@ export default function VideoFrameGrabberPage() {
               <div className="flex items-center justify-center gap-3">
                 <button
                   onClick={togglePlay}
-                  className="p-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg transition cursor-pointer"
+                  className="p-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg transition cursor-pointer"
                 >
                   {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-white" />}
                 </button>
