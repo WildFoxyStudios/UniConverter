@@ -81,8 +81,8 @@ export default function PdfRotatePage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="application/pdf,.pdf"
-            title="Selecciona o arrastra el PDF para rotar"
-            subtitle="Corrige la orientación de documentos escaneados o apaisados"
+            title={{ es: 'Selecciona o arrastra el PDF para rotar', en: 'Choose or drop the PDF to rotate' }}
+            subtitle={{ es: 'Corrige la orientación de documentos escaneados o apaisados', en: 'Fix the orientation of scanned or landscape pages' }}
             icon="pdf"
           />
         </div>

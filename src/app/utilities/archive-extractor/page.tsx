@@ -65,8 +65,8 @@ export default function ArchiveExtractorPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions=".zip,application/zip,application/x-zip-compressed"
-            title="Selecciona o arrastra un archivo ZIP para extraer"
-            subtitle="Explora el contenido de archivos comprimidos al instante"
+            title={{ es: 'Selecciona o arrastra un archivo ZIP para extraer', en: 'Choose or drop a ZIP file to extract' }}
+            subtitle={{ es: 'Explora el contenido de archivos comprimidos al instante', en: 'Browse the contents of compressed files' }}
             icon="universal"
           />
         </div>

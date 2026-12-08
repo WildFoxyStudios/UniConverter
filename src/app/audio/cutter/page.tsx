@@ -117,8 +117,8 @@ export default function AudioCutterPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="audio/*,.mp3,.wav,.ogg,.aac,.flac,.m4a"
-            title="Selecciona o arrastra una canción o audio"
-            subtitle="Compatible con MP3, WAV, M4A, FLAC, OGG y AAC"
+            title={{ es: 'Selecciona o arrastra una canción o audio', en: 'Choose or drop a song or audio file' }}
+            subtitle={{ es: 'Compatible con MP3, WAV, M4A, FLAC, OGG y AAC', en: 'MP3, WAV, M4A, FLAC, OGG and AAC' }}
             icon="audio"
           />
         </div>

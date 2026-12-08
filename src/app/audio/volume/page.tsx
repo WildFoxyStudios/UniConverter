@@ -123,8 +123,8 @@ export default function AudioVolumePage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="audio/*,.mp3,.wav,.ogg,.aac,.flac,.m4a"
-            title="Selecciona o arrastra el audio para cambiar volumen"
-            subtitle="Amplifica canciones o audios de voz grabados con poco volumen"
+            title={{ es: 'Selecciona o arrastra el audio para cambiar volumen', en: 'Choose or drop audio to change its volume' }}
+            subtitle={{ es: 'Amplifica canciones o audios de voz grabados con poco volumen', en: 'Boost songs or voice recordings that are too quiet' }}
             icon="audio"
           />
         </div>

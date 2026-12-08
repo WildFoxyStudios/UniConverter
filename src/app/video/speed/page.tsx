@@ -114,8 +114,8 @@ export default function VideoSpeedPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="video/*,.mp4,.webm,.mov"
-            title="Selecciona o arrastra el video para modificar su velocidad"
-            subtitle="Cámara rápida o cámara lenta con previsualización en vivo"
+            title={{ es: 'Selecciona o arrastra el video para modificar su velocidad', en: 'Choose or drop a video to change its speed' }}
+            subtitle={{ es: 'Cámara rápida o cámara lenta con previsualización en vivo', en: 'Fast or slow motion with a live preview' }}
             icon="video"
           />
         </div>

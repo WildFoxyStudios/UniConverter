@@ -173,8 +173,8 @@ export default function VideoTrimPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="video/*,.mp4,.webm,.mov,.mkv"
-            title="Selecciona o arrastra el video para recortar"
-            subtitle="Compatible con MP4, WebM, MOV, MKV sin límite de tamaño"
+            title={{ es: 'Selecciona o arrastra el video para recortar', en: 'Choose or drop a video to trim' }}
+            subtitle={{ es: 'Compatible con MP4, WebM, MOV, MKV sin límite de tamaño', en: 'MP4, WebM, MOV and MKV, no size limit' }}
             icon="video"
           />
         </div>

@@ -29,7 +29,7 @@ export function Footer() {
           <nav className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3 sm:gap-y-8 lg:col-span-8 lg:grid-cols-5" aria-label="Footer">
             {CATEGORIES.map((cat) => (
               <div key={cat.id}>
-                <p className="eyebrow sm:mb-3">
+                <p className="eyebrow sm:mb-3 max-sm:font-sans max-sm:text-sm max-sm:normal-case max-sm:tracking-normal max-sm:text-zinc-300">
                   <Link prefetch={false} href={`/${cat.id}`} className="transition-colors hover:text-zinc-200">
                     {es ? cat.titleEs.replace('Herramientas de ', '') : cat.title.replace(' Tools', '')}
                   </Link>
@@ -39,7 +39,7 @@ export function Footer() {
                     .slice(0, 6)
                     .map((tool) => (
                       <li key={tool.id}>
-                        <Link prefetch={false} href={tool.path} className="line-clamp-1 text-[13px] text-zinc-400 transition-colors hover:text-zinc-50">
+                        <Link prefetch={false} href={tool.path} className="block text-[13px] leading-snug text-zinc-400 transition-colors hover:text-zinc-50">
                           {es ? tool.nameEs : tool.name}
                         </Link>
                       </li>

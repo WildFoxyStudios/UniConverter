@@ -106,8 +106,8 @@ export default function PdfSplitPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="application/pdf,.pdf"
-            title="Selecciona o arrastra el PDF para dividir"
-            subtitle="Extrae páginas sueltas o crea un archivo ZIP con cada página"
+            title={{ es: 'Selecciona o arrastra el PDF para dividir', en: 'Choose or drop the PDF to split' }}
+            subtitle={{ es: 'Extrae páginas sueltas o crea un archivo ZIP con cada página', en: 'Extract single pages or get a ZIP with every page' }}
             icon="pdf"
           />
         </div>

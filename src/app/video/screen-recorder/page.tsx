@@ -1,5 +1,6 @@
 'use client';
 
+import { useI18n } from '@/lib/i18n/context';
 import React, { useState, useRef, useEffect } from 'react';
 import { MonitorPlay, Mic, MicOff, Camera, Square, Play, Pause, Download, RotateCcw, ShieldCheck, Sparkles } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
@@ -7,6 +8,8 @@ import { formatTime } from '@/lib/audio/audio-engine';
 import { notifyFailure } from '@/lib/ui/notify';
 
 export default function ScreenRecorderPage() {
+  const { lang } = useI18n();
+  const L = (es: string, en: string) => (lang === 'es' ? es : en);
   const [isRecording, setIsRecording] = useState<boolean>(false);
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null);
@@ -252,8 +255,8 @@ export default function ScreenRecorderPage() {
                   ✓
                 </div>
                 <div>
-                  <h3 className="font-bold text-white">Grabación finalizada</h3>
-                  <p className="text-xs text-zinc-400">Duración: {formatTime(recordDuration)}</p>
+                  <h3 className="font-bold text-white">{L('Grabación finalizada', 'Recording finished')}</h3>
+                  <p className="text-xs text-zinc-400">{L('Duración: ', 'Duration: ')}{formatTime(recordDuration)}</p>
                 </div>
               </div>
               <button
@@ -261,7 +264,7 @@ export default function ScreenRecorderPage() {
                 className="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 flex items-center gap-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                Nueva Grabación
+                {L('Nueva Grabación', 'New recording')}
               </button>
             </div>
 
@@ -275,7 +278,7 @@ export default function ScreenRecorderPage() {
                 className="w-full sm:flex-1 py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download className="w-5 h-5" />
-                Descargar Grabación (WebM / MP4)
+                {L('Descargar Grabación (WebM / MP4)', 'Download recording (WebM / MP4)')}
               </button>
             </div>
           </div>
@@ -289,7 +292,7 @@ export default function ScreenRecorderPage() {
                 {/* Recording indicator HUD */}
                 <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-red-500/40 text-xs font-mono text-white">
                   <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
-                  <span className="font-bold">{isPaused ? 'EN PAUSA' : 'GRABANDO'}</span>
+                  <span className="font-bold">{isPaused ? L('EN PAUSA', 'PAUSED') : L('GRABANDO', 'RECORDING')}</span>
                   <span className="text-zinc-400">|</span>
                   <span>{formatTime(recordDuration)}</span>
                 </div>
@@ -307,9 +310,9 @@ export default function ScreenRecorderPage() {
                   <MonitorPlay className="w-10 h-10" />
                 </div>
 
-                <h2 className="text-2xl font-bold text-white mb-2">Comenzar Grabación de Pantalla</h2>
+                <h2 className="text-2xl font-bold text-white mb-2">{L('Comenzar Grabación de Pantalla', 'Record your screen')}</h2>
                 <p className="text-sm text-zinc-400 mb-8">
-                  Elige la pantalla completa, ventana de app o pestaña de Chrome. Puedes incluir el sonido del sistema, micrófono y cámara web PiP.
+                  {L('Elige la pantalla completa, ventana de app o pestaña de Chrome. Puedes incluir el sonido del sistema, micrófono y cámara web PiP.', 'Pick the whole screen, an app window or a browser tab. You can include system sound, your microphone and a webcam overlay.')}
                 </p>
 
                 {/* Microphone & Webcam Toggles */}
@@ -323,7 +326,7 @@ export default function ScreenRecorderPage() {
                     }`}
                   >
                     {includeMic ? <Mic className="w-4 h-4" /> : <MicOff className="w-4 h-4" />}
-                    <span>{includeMic ? 'Micrófono Activado' : 'Micrófono Silenciado'}</span>
+                    <span>{includeMic ? L('Micrófono Activado', 'Microphone on') : L('Micrófono Silenciado', 'Microphone off')}</span>
                   </button>
 
                   <button
@@ -335,7 +338,7 @@ export default function ScreenRecorderPage() {
                     }`}
                   >
                     <Camera className="w-4 h-4" />
-                    <span>{includeWebcam ? 'Cámara Web (PiP) Activada' : 'Cámara Web Desactivada'}</span>
+                    <span>{includeWebcam ? L('Cámara Web (PiP) Activada', 'Webcam overlay on') : L('Cámara Web Desactivada', 'Webcam off')}</span>
                   </button>
                 </div>
               </div>
@@ -349,7 +352,7 @@ export default function ScreenRecorderPage() {
                   className="px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-xl flex items-center gap-3 cursor-pointer transition-transform active:scale-95"
                 >
                   <span className="w-3.5 h-3.5 rounded-full bg-white animate-pulse" />
-                  Iniciar Grabación
+                  {L('Iniciar Grabación', 'Start recording')}
                 </button>
               ) : (
                 <div className="flex items-center gap-3">
@@ -358,7 +361,7 @@ export default function ScreenRecorderPage() {
                     className="px-5 py-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-xs border border-zinc-700 flex items-center gap-2 cursor-pointer"
                   >
                     {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
-                    {isPaused ? 'Reanudar' : 'Pausar'}
+                    {isPaused ? L('Reanudar', 'Resume') : L('Pausar', 'Pause')}
                   </button>
 
                   <button
@@ -366,7 +369,7 @@ export default function ScreenRecorderPage() {
                     className="px-6 py-3 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg flex items-center gap-2 cursor-pointer"
                   >
                     <Square className="w-4 h-4 fill-white" />
-                    Finalizar y Guardar
+                    {L('Finalizar y Guardar', 'Stop and save')}
                   </button>
                 </div>
               )}
@@ -374,7 +377,7 @@ export default function ScreenRecorderPage() {
 
             <div className="mt-8 flex items-center gap-2 text-xs text-zinc-500">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>La grabación nunca se transmite por internet. Procesamiento directo en tu memoria RAM y GPU.</span>
+              <span>{L('La grabación nunca se transmite por internet. Procesamiento directo en tu memoria RAM y GPU.', 'The recording never leaves your device.')}</span>
             </div>
           </div>
         )}

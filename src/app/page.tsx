@@ -8,7 +8,17 @@ import { CATEGORIES, TOOLS, ToolCategory, ToolItem } from '@/lib/tools-registry'
 import { useI18n } from '@/lib/i18n/context';
 import { ToolIcon, CATEGORY_SHORT } from '@/components/shared/ToolIcon';
 
-function ToolCell({ tool, lang, showCategory = false }: { tool: ToolItem; lang: string; showCategory?: boolean }) {
+function ToolCell({
+  tool,
+  lang,
+  showCategory = false,
+  className = '',
+}: {
+  tool: ToolItem;
+  lang: string;
+  showCategory?: boolean;
+  className?: string;
+}) {
   const name = lang === 'es' ? tool.nameEs : tool.name;
   const desc = lang === 'es' ? tool.descriptionEs : tool.description;
   const cat = CATEGORY_SHORT[tool.category];
@@ -16,7 +26,7 @@ function ToolCell({ tool, lang, showCategory = false }: { tool: ToolItem; lang: 
   return (
     <Link prefetch={false}
       href={tool.path}
-      className="group relative flex gap-3.5 p-4 sm:p-5 transition-colors duration-150 hover:!bg-zinc-900 focus-visible:!bg-zinc-900 focus-visible:outline-none"
+      className={`group relative flex gap-3.5 p-4 sm:p-5 transition-colors duration-150 hover:!bg-zinc-900 focus-visible:!bg-zinc-900 focus-visible:outline-none ${className}`}
     >
       <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-zinc-800 text-zinc-400 transition-colors group-hover:border-zinc-700 group-hover:text-indigo-400">
         <ToolIcon name={tool.icon} className="h-4 w-4" />
@@ -41,6 +51,8 @@ function ToolCell({ tool, lang, showCategory = false }: { tool: ToolItem; lang: 
     </Link>
   );
 }
+
+const MOBILE_PREVIEW = 5;
 
 export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState<ToolCategory | 'all'>('all');
@@ -202,7 +214,7 @@ export default function HomePage() {
                       </p>
                       <Link prefetch={false}
                           href={`/${cat.id}`}
-                          className="mt-4 inline-flex items-center gap-1.5 text-sm text-zinc-300 transition-colors hover:text-indigo-400"
+                          className="mt-4 hidden items-center gap-1.5 text-sm text-zinc-300 transition-colors hover:text-indigo-400 sm:inline-flex"
                         >
                           {lang === 'es' ? 'Ver la sección' : 'Open section'}
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -210,9 +222,20 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="hairline-grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 lg:col-span-9">
-                    {tools.map((tool) => (
-                      <ToolCell key={tool.id} tool={tool} lang={lang} />
+                    {tools.map((tool, i) => (
+                      // Phones show the first few per section; the rest live on the section page
+                      <ToolCell key={tool.id} tool={tool} lang={lang} className={i >= MOBILE_PREVIEW ? 'max-sm:hidden' : ''} />
                     ))}
+                    {tools.length > MOBILE_PREVIEW && (
+                      <Link
+                        prefetch={false}
+                        href={`/${cat.id}`}
+                        className="flex items-center justify-between p-4 text-sm text-zinc-300 transition-colors hover:!bg-zinc-900 sm:hidden"
+                      >
+                        {lang === 'es' ? `Ver las ${tools.length} herramientas` : `See all ${tools.length} tools`}
+                        <ArrowRight className="h-4 w-4 text-zinc-500" />
+                      </Link>
+                    )}
                   </div>
                 </div>
               );

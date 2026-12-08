@@ -1,5 +1,6 @@
 'use client';
 
+import { useI18n } from '@/lib/i18n/context';
 import React, { useState, useRef, useEffect } from 'react';
 import { Camera, Square, Play, Pause, Download, RotateCcw, ShieldCheck, Mic } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
@@ -7,6 +8,8 @@ import { formatTime } from '@/lib/audio/audio-engine';
 import { notifyFailure } from '@/lib/ui/notify';
 
 export default function WebcamRecorderPage() {
+  const { lang } = useI18n();
+  const L = (es: string, en: string) => (lang === 'es' ? es : en);
   const [isRecording, setIsRecording] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [recordedUrl, setRecordedUrl] = useState('');
@@ -100,7 +103,7 @@ export default function WebcamRecorderPage() {
         {recordedUrl ? (
           <div>
             <div className="flex items-center justify-between pb-4 border-b border-zinc-800 mb-6">
-              <h3 className="font-bold text-white">Grabación de cámara completada</h3>
+              <h3 className="font-bold text-white">{L('Grabación de cámara completada', 'Recording finished')}</h3>
               <button
                 onClick={() => {
                   setRecordedUrl('');
@@ -109,7 +112,7 @@ export default function WebcamRecorderPage() {
                 className="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 flex items-center gap-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                Grabar Otra Vez
+                {L('Grabar Otra Vez', 'Record again')}
               </button>
             </div>
 
@@ -123,7 +126,7 @@ export default function WebcamRecorderPage() {
               className="w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <Download className="w-5 h-5" />
-              Descargar Video de Cámara Web
+              {L('Descargar Video de Cámara Web', 'Download video')}
             </a>
           </div>
         ) : (
@@ -143,15 +146,15 @@ export default function WebcamRecorderPage() {
                 <div className="w-20 h-20 rounded-3xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-6">
                   <Camera className="w-10 h-10" />
                 </div>
-                <h2 className="text-2xl font-bold text-white mb-2">Activar Cámara Web</h2>
+                <h2 className="text-2xl font-bold text-white mb-2">{L('Activar Cámara Web', 'Turn on webcam')}</h2>
                 <p className="text-sm text-zinc-400 mb-8">
-                  Permite el acceso a la cámara y micrófono de tu equipo para comenzar a grabar.
+                  {L('Permite el acceso a la cámara y micrófono de tu equipo para comenzar a grabar.', 'Allow access to your camera and microphone to start recording.')}
                 </p>
                 <button
                   onClick={startCamera}
                   className="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg transition-all cursor-pointer"
                 >
-                  Activar Cámara Web
+                  {L('Activar Cámara Web', 'Turn on webcam')}
                 </button>
               </div>
             )}
@@ -164,7 +167,7 @@ export default function WebcamRecorderPage() {
                     className="px-8 py-4 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-base shadow-xl flex items-center gap-3 cursor-pointer"
                   >
                     <span className="w-3.5 h-3.5 rounded-full bg-white animate-pulse" />
-                    Iniciar Grabación
+                    {L('Iniciar Grabación', 'Start recording')}
                   </button>
                 ) : (
                   <button
@@ -172,7 +175,7 @@ export default function WebcamRecorderPage() {
                     className="px-6 py-3 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg flex items-center gap-2 cursor-pointer"
                   >
                     <Square className="w-4 h-4 fill-white" />
-                    Detener y Guardar
+                    {L('Detener y Guardar', 'Stop and save')}
                   </button>
                 )}
               </div>

@@ -81,8 +81,8 @@ export default function PdfProtectPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="application/pdf,.pdf"
-            title="Selecciona o arrastra el documento PDF para proteger"
-            subtitle="Cifra contratos, nóminas y documentos privados"
+            title={{ es: 'Selecciona o arrastra el documento PDF para proteger', en: 'Choose or drop the PDF to protect' }}
+            subtitle={{ es: 'Cifra contratos, nóminas y documentos privados', en: 'Encrypt contracts, payslips and private documents' }}
             icon="pdf"
           />
         </div>

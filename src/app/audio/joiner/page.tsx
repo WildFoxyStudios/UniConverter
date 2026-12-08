@@ -1,5 +1,6 @@
 'use client';
 
+import { useI18n } from '@/lib/i18n/context';
 import React, { useState, useRef } from 'react';
 import { Layers, Plus, Trash2, ArrowUp, ArrowDown, Play, Pause, RotateCcw } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
@@ -21,6 +22,8 @@ interface TrackItem {
 }
 
 export default function AudioJoinerPage() {
+  const { lang } = useI18n();
+  const L = (es: string, en: string) => (lang === 'es' ? es : en);
   const [tracks, setTracks] = useState<TrackItem[]>([]);
   const [crossfade, setCrossfade] = useState<number>(0.5); // seconds
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
@@ -108,7 +111,7 @@ export default function AudioJoinerPage() {
       <ProcessingOverlay
         isProcessing={isProcessing}
         progress={progress}
-        statusText="Combinando pistas y aplicando fundidos..."
+        statusText={L('Combinando pistas y aplicando fundidos...', 'Joining tracks and applying crossfades...')}
       />
 
       {resultBlob ? (
@@ -137,9 +140,9 @@ export default function AudioJoinerPage() {
           {/* Add Tracks Area */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4 border-b border-zinc-800">
             <div>
-              <h3 className="font-bold text-white text-base">Pistas de Audio ({tracks.length})</h3>
+              <h3 className="font-bold text-white text-base">{L(`Pistas de Audio (${tracks.length})`, `Audio tracks (${tracks.length})`)}</h3>
               <p className="text-xs text-zinc-400">
-                Duración combinada aproximada: <span className="font-mono text-amber-400 font-bold">{formatTime(totalDuration)}</span>
+                {L('Duración combinada aproximada: ', 'Approximate total length: ')}<span className="font-mono text-amber-400 font-bold">{formatTime(totalDuration)}</span>
               </p>
             </div>
 
@@ -148,7 +151,7 @@ export default function AudioJoinerPage() {
               className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs flex items-center gap-2 cursor-pointer shadow-md"
             >
               <Plus className="w-4 h-4" />
-              Añadir Audios
+              {L('Añadir Audios', 'Add audio')}
             </button>
           </div>
 
@@ -161,8 +164,8 @@ export default function AudioJoinerPage() {
               <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-3">
                 <Layers className="w-6 h-6" />
               </div>
-              <p className="font-bold text-white text-sm mb-1">Arrastra o haz clic para añadir archivos de audio</p>
-              <p className="text-xs text-zinc-500">Agrega 2 o más pistas para combinarlas en una sola</p>
+              <p className="font-bold text-white text-sm mb-1">{L('Arrastra o haz clic para añadir archivos de audio', 'Drop or click to add audio files')}</p>
+              <p className="text-xs text-zinc-500">{L('Agrega 2 o más pistas para combinarlas en una sola', 'Add two or more tracks to join them into one')}</p>
             </div>
           ) : (
             <div className="space-y-2">
@@ -216,7 +219,7 @@ export default function AudioJoinerPage() {
           {tracks.length > 0 && (
             <div className="p-4 bg-zinc-950/80 rounded-2xl border border-zinc-850">
               <div className="flex justify-between items-center text-xs mb-1">
-                <span className="text-zinc-400">Transición de fundido cruzado (Crossfade):</span>
+                <span className="text-zinc-400">{L('Transición de fundido cruzado (Crossfade):', 'Crossfade:')}</span>
                 <span className="font-mono text-amber-400 font-bold">{crossfade}s</span>
               </div>
               <input
@@ -239,7 +242,7 @@ export default function AudioJoinerPage() {
                 className="w-full sm:w-auto px-5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 text-sm font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
-                Vaciar Lista
+                {L('Vaciar Lista', 'Clear list')}
               </button>
 
               <button
@@ -247,7 +250,7 @@ export default function AudioJoinerPage() {
                 className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Layers className="w-4 h-4" />
-                Unir {tracks.length} Audios y Descargar
+                {L(`Unir ${tracks.length} Audios y Descargar`, `Join ${tracks.length} tracks`)}
               </button>
             </div>
           )}

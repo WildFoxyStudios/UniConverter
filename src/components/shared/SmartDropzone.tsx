@@ -10,14 +10,17 @@ import Link from 'next/link';
 import { fileMatchesAccept, describeAccept } from '@/lib/browser/file-accept';
 import { notifyHint } from '@/lib/ui/notify';
 
+type LocalizedText = { es: string; en: string };
+
 interface SmartDropzoneProps {
   onFileSelected?: (file: File) => void;
   onFileSelect?: (file: any) => void;
   onFilesSelected?: (files: File[]) => void;
   acceptedExtensions?: string;
   acceptedFormats?: string[] | string;
-  title?: string;
-  subtitle?: string;
+  /** Plain text, or both languages so the page needn't read the current one */
+  title?: string | LocalizedText;
+  subtitle?: string | LocalizedText;
   icon?: 'video' | 'audio' | 'pdf' | 'universal';
   isCompact?: boolean;
   multiple?: boolean;
@@ -39,8 +42,10 @@ export function SmartDropzone({
   const { t, lang } = useI18n();
   const defaultTitle = t('hero.dropzoneTitle');
   const defaultSubtitle = t('hero.dropzoneSubtitle');
-  const displayTitle = title || defaultTitle;
-  const displaySubtitle = subtitle || defaultSubtitle;
+  const pick = (text?: string | LocalizedText) =>
+    typeof text === 'object' ? (lang === 'es' ? text.es : text.en) : text;
+  const displayTitle = pick(title) || defaultTitle;
+  const displaySubtitle = pick(subtitle) || defaultSubtitle;
   const [isDragging, setIsDragging] = useState(false);
   const [detectedFile, setDetectedFile] = useState<File | null>(null);
   const [suggestedTools, setSuggestedTools] = useState<ToolItem[]>([]);
@@ -256,7 +261,7 @@ export function SmartDropzone({
         </p>
       </div>
       <span className="sr-only" aria-live="polite">
-        {isDragging ? 'Drop file now' : detectedFile ? detectedFile.name : displaySubtitle}
+        {isDragging ? (lang === 'es' ? 'Suelta el archivo' : 'Drop file now') : detectedFile ? detectedFile.name : displaySubtitle}
       </span>
     </div>
   );

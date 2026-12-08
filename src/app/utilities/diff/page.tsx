@@ -176,7 +176,7 @@ export default function DiffCheckerPage() {
             className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-750 text-white text-xs font-semibold transition cursor-pointer"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? '¡Copiado!' : 'Copiar Diff'}</span>
+            <span>{copied ? (lang === 'es' ? '¡Copiado!' : 'Copied') : (lang === 'es' ? 'Copiar diff' : 'Copy diff')}</span>
           </button>
 
           <button

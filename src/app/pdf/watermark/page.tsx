@@ -72,8 +72,8 @@ export default function PdfWatermarkPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="application/pdf,.pdf"
-            title="Selecciona o arrastra el documento PDF"
-            subtitle="Estampa sellos de texto diagonal en todas las páginas"
+            title={{ es: 'Selecciona o arrastra el documento PDF', en: 'Choose or drop the PDF' }}
+            subtitle={{ es: 'Estampa sellos de texto diagonal en todas las páginas', en: 'Stamp diagonal text on every page' }}
             icon="pdf"
           />
         </div>

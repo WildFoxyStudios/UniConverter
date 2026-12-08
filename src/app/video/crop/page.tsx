@@ -132,8 +132,8 @@ export default function VideoCropPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="video/*,.mp4,.webm,.mov"
-            title="Selecciona o arrastra el video para recortar el marco"
-            subtitle="Recorta cualquier resolución y ajusta la relación de aspecto"
+            title={{ es: 'Selecciona o arrastra el video para recortar el marco', en: 'Choose or drop a video to crop' }}
+            subtitle={{ es: 'Recorta cualquier resolución y ajusta la relación de aspecto', en: 'Crop any resolution and set the aspect ratio' }}
             icon="video"
           />
         </div>

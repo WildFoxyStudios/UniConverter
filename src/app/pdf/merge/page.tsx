@@ -1,5 +1,6 @@
 'use client';
 
+import { useI18n } from '@/lib/i18n/context';
 import React, { useState, useRef } from 'react';
 import { FilePlus, Plus, Trash2, ArrowUp, ArrowDown, FileText, RotateCcw } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
@@ -15,6 +16,8 @@ interface PdfFileItem {
 }
 
 export default function PdfMergePage() {
+  const { lang } = useI18n();
+  const L = (es: string, en: string) => (lang === 'es' ? es : en);
   const [pdfFiles, setPdfFiles] = useState<PdfFileItem[]>([]);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
@@ -73,7 +76,7 @@ export default function PdfMergePage() {
         currentToolId="pdf-merge"
       />
 
-      <ProcessingOverlay isProcessing={isProcessing} progress={75} statusText="Combinando páginas de los documentos PDF..." />
+      <ProcessingOverlay isProcessing={isProcessing} progress={75} statusText={L('Combinando páginas de los documentos PDF...', 'Merging PDF pages...')} />
 
       {resultBlob ? (
         <ExportPanel
@@ -100,8 +103,8 @@ export default function PdfMergePage() {
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4 border-b border-zinc-800">
             <div>
-              <h3 className="font-bold text-white text-base">Documentos para unir ({pdfFiles.length})</h3>
-              <p className="text-xs text-zinc-400">Reordena los archivos usando las flechas según el orden deseado</p>
+              <h3 className="font-bold text-white text-base">{L(`Documentos para unir (${pdfFiles.length})`, `Files to merge (${pdfFiles.length})`)}</h3>
+              <p className="text-xs text-zinc-400">{L('Reordena los archivos usando las flechas según el orden deseado', 'Use the arrows to set the order')}</p>
             </div>
 
             <button
@@ -109,7 +112,7 @@ export default function PdfMergePage() {
               className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs flex items-center gap-2 cursor-pointer shadow-md"
             >
               <Plus className="w-4 h-4" />
-              Añadir más PDFs
+              {L('Añadir más PDFs', 'Add PDFs')}
             </button>
           </div>
 
@@ -121,8 +124,8 @@ export default function PdfMergePage() {
               <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-3">
                 <FilePlus className="w-6 h-6" />
               </div>
-              <p className="font-bold text-white text-sm mb-1">Arrastra o haz clic para seleccionar tus archivos PDF</p>
-              <p className="text-xs text-zinc-500">Selecciona 2 o más archivos para unirlos en un instante</p>
+              <p className="font-bold text-white text-sm mb-1">{L('Arrastra o haz clic para seleccionar tus archivos PDF', 'Drop or click to choose PDF files')}</p>
+              <p className="text-xs text-zinc-500">{L('Selecciona 2 o más archivos para unirlos en un instante', 'Choose two or more files to merge them')}</p>
             </div>
           ) : (
             <div className="space-y-2">
@@ -180,7 +183,7 @@ export default function PdfMergePage() {
                 className="w-full sm:w-auto px-5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 text-sm font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
-                Vaciar Lista
+                {L('Vaciar Lista', 'Clear list')}
               </button>
 
               <button
@@ -188,7 +191,7 @@ export default function PdfMergePage() {
                 className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <FilePlus className="w-4 h-4" />
-                Unir {pdfFiles.length} Archivos PDF
+                {L(`Unir ${pdfFiles.length} Archivos PDF`, `Merge ${pdfFiles.length} PDFs`)}
               </button>
             </div>
           )}

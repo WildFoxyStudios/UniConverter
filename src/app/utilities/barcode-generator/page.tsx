@@ -121,8 +121,8 @@ export default function BarcodeGeneratorPage() {
               className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white font-bold"
             >
               <option value="CODE128">Code 128 (Universal)</option>
-              <option value="EAN13">EAN-13 (Comercial 13 dígitos)</option>
-              <option value="UPCA">UPC-A (Retail 12 dígitos)</option>
+              <option value="EAN13">{lang === 'es' ? 'EAN-13 (Comercial, 13 dígitos)' : 'EAN-13 (Retail, 13 digits)'}</option>
+              <option value="UPCA">{lang === 'es' ? 'UPC-A (Comercial, 12 dígitos)' : 'UPC-A (Retail, 12 digits)'}</option>
               <option value="CODE39">Code 39 (Industrial)</option>
             </select>
           </div>

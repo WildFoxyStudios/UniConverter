@@ -98,8 +98,8 @@ export default function PdfOrganizePage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="application/pdf,.pdf"
-            title="Selecciona o arrastra el documento PDF para organizar"
-            subtitle="Elimina páginas no deseadas o cambia el orden de las hojas"
+            title={{ es: 'Selecciona o arrastra el documento PDF para organizar', en: 'Choose or drop the PDF to organize' }}
+            subtitle={{ es: 'Elimina páginas no deseadas o cambia el orden de las hojas', en: 'Delete pages or change their order' }}
             icon="pdf"
           />
         </div>

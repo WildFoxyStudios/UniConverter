@@ -65,8 +65,8 @@ export default function AudioConverterPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="audio/*,video/*,.mp3,.wav,.ogg,.aac,.flac,.m4a,.mp4,.webm,.mov"
-            title="Selecciona un archivo de audio o video"
-            subtitle="Extrae audio de MP4 o convierte entre formatos de audio"
+            title={{ es: 'Selecciona un archivo de audio o video', en: 'Choose an audio or video file' }}
+            subtitle={{ es: 'Extrae audio de MP4 o convierte entre formatos de audio', en: 'Extract audio from MP4 or convert between audio formats' }}
             icon="audio"
           />
         </div>

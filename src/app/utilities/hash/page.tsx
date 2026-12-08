@@ -70,8 +70,8 @@ export default function FileHashPage() {
         <div className="max-w-2xl mx-auto">
           <SmartDropzone
             onFileSelected={handleFileSelect}
-            title="Selecciona o arrastra cualquier archivo para verificar su hash"
-            subtitle="Calcula sumas de integridad SHA-256 sin subir el archivo"
+            title={{ es: 'Selecciona o arrastra cualquier archivo para verificar su hash', en: 'Choose or drop any file to check its hash' }}
+            subtitle={{ es: 'Calcula sumas de integridad SHA-256 sin subir el archivo', en: 'Compute SHA-256 checksums without uploading the file' }}
             icon="universal"
           />
         </div>

@@ -113,8 +113,8 @@ export default function VideoAddTextPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="video/*,.mp4,.webm,.mov"
-            title="Selecciona o arrastra el video para añadir texto"
-            subtitle="Títulos, subtítulos y marcas de agua sobre el video"
+            title={{ es: 'Selecciona o arrastra el video para añadir texto', en: 'Choose or drop a video to add text' }}
+            subtitle={{ es: 'Títulos, subtítulos y marcas de agua sobre el video', en: 'Titles, captions and watermarks on top of the video' }}
             icon="video"
           />
         </div>

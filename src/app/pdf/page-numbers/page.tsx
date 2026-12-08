@@ -73,8 +73,8 @@ export default function PdfPageNumbersPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="application/pdf,.pdf"
-            title="Selecciona o arrastra el documento PDF"
-            subtitle="Agrega encabezados o pies de página con numeración dinámica"
+            title={{ es: 'Selecciona o arrastra el documento PDF', en: 'Choose or drop the PDF' }}
+            subtitle={{ es: 'Agrega encabezados o pies de página con numeración dinámica', en: 'Add headers or footers with automatic page numbers' }}
             icon="pdf"
           />
         </div>

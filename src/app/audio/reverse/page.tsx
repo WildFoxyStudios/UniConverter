@@ -65,8 +65,8 @@ export default function AudioReversePage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="audio/*,.mp3,.wav,.ogg,.aac,.flac,.m4a"
-            title="Selecciona o arrastra el audio para invertir"
-            subtitle="Invierte samples vocales, instrumentos o canciones completas"
+            title={{ es: 'Selecciona o arrastra el audio para invertir', en: 'Choose or drop audio to reverse' }}
+            subtitle={{ es: 'Invierte samples vocales, instrumentos o canciones completas', en: 'Reverse vocal samples, instruments or whole songs' }}
             icon="audio"
           />
         </div>

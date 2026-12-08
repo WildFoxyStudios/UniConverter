@@ -116,8 +116,8 @@ export default function VideoRotatePage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="video/*,.mp4,.webm,.mov"
-            title="Selecciona o arrastra el video para rotar"
-            subtitle="Gira videos grabados en orientación incorrecta"
+            title={{ es: 'Selecciona o arrastra el video para rotar', en: 'Choose or drop a video to rotate' }}
+            subtitle={{ es: 'Gira videos grabados en orientación incorrecta', en: 'Fix videos recorded in the wrong orientation' }}
             icon="video"
           />
         </div>

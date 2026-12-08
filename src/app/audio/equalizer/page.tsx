@@ -267,8 +267,8 @@ export default function AudioEqualizerPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="audio/*,.mp3,.wav,.ogg,.aac,.flac,.m4a"
-            title="Selecciona o arrastra una canción para ecualizar"
-            subtitle="Compatible con MP3, WAV, M4A, FLAC y OGG"
+            title={{ es: 'Selecciona o arrastra una canción para ecualizar', en: 'Choose or drop a song to equalize' }}
+            subtitle={{ es: 'Compatible con MP3, WAV, M4A, FLAC y OGG', en: 'MP3, WAV, M4A, FLAC and OGG' }}
             icon="audio"
           />
         </div>

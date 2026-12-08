@@ -121,8 +121,8 @@ export default function AudioSpeedPitchPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="audio/*,.mp3,.wav,.ogg,.aac,.flac,.m4a"
-            title="Selecciona o arrastra el audio para cambiar velocidad"
-            subtitle="Modifica la velocidad de reproducción"
+            title={{ es: 'Selecciona o arrastra el audio para cambiar velocidad', en: 'Choose or drop audio to change its speed' }}
+            subtitle={{ es: 'Modifica la velocidad de reproducción', en: 'Change the playback speed' }}
             icon="audio"
           />
         </div>

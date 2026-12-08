@@ -113,8 +113,8 @@ export default function VideoVolumePage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="video/*,.mp4,.webm,.mov"
-            title="Selecciona o arrastra el video para modificar su volumen"
-            subtitle="Amplifica audios bajos o silencia clips de video"
+            title={{ es: 'Selecciona o arrastra el video para modificar su volumen', en: 'Choose or drop a video to change its volume' }}
+            subtitle={{ es: 'Amplifica audios bajos o silencia clips de video', en: 'Boost quiet audio or mute video clips' }}
             icon="video"
           />
         </div>
