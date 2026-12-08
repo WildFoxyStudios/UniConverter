@@ -1,5 +1,6 @@
 'use client';
 
+import { loadPdfjs } from '@/lib/pdf/pdfjs';
 import React, { useState } from 'react';
 import { Image, Download, RotateCcw, Archive } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
@@ -32,8 +33,7 @@ export default function PdfToImgPage() {
 
     try {
       const buffer = await selectedFile.arrayBuffer();
-      const pdfjs = await import('pdfjs-dist');
-      pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+      const pdfjs = await loadPdfjs();
 
       const loadingTask = pdfjs.getDocument({ data: new Uint8Array(buffer) });
       const pdf = await loadingTask.promise;

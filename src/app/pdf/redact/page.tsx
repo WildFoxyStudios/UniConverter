@@ -1,5 +1,6 @@
 'use client';
 
+import { loadPdfjs } from '@/lib/pdf/pdfjs';
 import React, { useState, useRef, useEffect } from 'react';
 import {
   ShieldAlert,
@@ -64,8 +65,7 @@ export default function PdfRedactPage() {
 
     try {
       const buffer = await selectedFile.arrayBuffer();
-      const pdfjs = await import('pdfjs-dist');
-      pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+      const pdfjs = await loadPdfjs();
 
       const loadingTask = pdfjs.getDocument({ data: new Uint8Array(buffer) });
       const pdf = await loadingTask.promise;
