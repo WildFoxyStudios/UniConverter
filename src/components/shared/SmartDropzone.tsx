@@ -7,6 +7,8 @@ import { formatFileSize } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
 import { getTransferPayload, clearTransferPayload } from '@/lib/transfer-bridge';
 import Link from 'next/link';
+import { fileMatchesAccept, describeAccept } from '@/lib/browser/file-accept';
+import { notifyHint } from '@/lib/ui/notify';
 
 interface SmartDropzoneProps {
   onFileSelected?: (file: File) => void;
@@ -50,8 +52,24 @@ export function SmartDropzone({
 
   const handleIncomingFiles = React.useCallback(
     (incomingList: FileList | File[]) => {
-      const fileArray = Array.from(incomingList);
+      const all = Array.from(incomingList);
+      if (all.length === 0) return;
+
+      // Drag-and-drop and paste bypass the picker's accept filter, so apply it here.
+      const fileArray = all.filter((f) => fileMatchesAccept(f, acceptStr));
+      const rejected = all.length - fileArray.length;
+      if (rejected > 0) {
+        const allowed = describeAccept(acceptStr);
+        notifyHint(
+          `${rejected === 1 ? 'Ese archivo no es compatible' : `${rejected} archivos no son compatibles`} con esta herramienta.${allowed ? ` Formatos admitidos: ${allowed}.` : ''}`,
+          `${rejected === 1 ? 'That file is not supported' : `${rejected} files are not supported`} by this tool.${allowed ? ` Supported formats: ${allowed}.` : ''}`
+        );
+      }
       if (fileArray.length === 0) return;
+      if (fileArray.some((f) => f.size === 0)) {
+        notifyHint('El archivo está vacío (0 bytes).', 'The file is empty (0 bytes).');
+        return;
+      }
 
       if (onFilesSelected) {
         onFilesSelected(fileArray);
@@ -66,7 +84,7 @@ export function SmartDropzone({
       const tools = detectToolsForFile(fileArray[0]);
       setSuggestedTools(tools);
     },
-    [onFilesSelected, fileSelectedCallback, multiple]
+    [onFilesSelected, fileSelectedCallback, multiple, acceptStr]
   );
 
   // Check for bridged file from a previous tool
