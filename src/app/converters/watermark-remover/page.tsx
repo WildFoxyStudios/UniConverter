@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { removeImageWatermark, InpaintMaskBox } from '@/lib/image/inpainting-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function WatermarkRemoverPage() {
   const { lang } = useI18n();
@@ -63,7 +64,7 @@ export default function WatermarkRemoverPage() {
       setProgress(100);
       setResultBlob(cleanBlob);
     } catch (err: unknown) {
-      alert((lang === 'es' ? 'Error al eliminar marca de agua: ' : 'Error removing watermark: ') + (err as Error).message);
+      notify.error((lang === 'es' ? 'Error al eliminar marca de agua: ' : 'Error removing watermark: ') + (err as Error).message);
     } finally {
       setIsProcessing(false);
     }

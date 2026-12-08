@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function WordToPdfPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -106,7 +107,7 @@ export default function WordToPdfPage() {
       setResultBlob(blob);
       setProgress(100);
     } catch (err: unknown) {
-      alert('Error converting Word/Document to PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo convertir el documento a PDF.', 'Could not convert the document to PDF.', err);
     } finally {
       setIsProcessing(false);
     }

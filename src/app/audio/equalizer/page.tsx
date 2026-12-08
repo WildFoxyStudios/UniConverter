@@ -15,6 +15,7 @@ import {
   EQ_PRESETS,
   formatTime,
 } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function AudioEqualizerPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -91,7 +92,7 @@ export default function AudioEqualizerPage() {
       setAudioBuffer(buffer);
       setProgress(100);
     } catch (err: unknown) {
-      alert('Error al leer el archivo de audio: ' + (err as Error).message);
+      notifyFailure('No se pudo leer el audio.', 'Could not read the audio file.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -220,7 +221,7 @@ export default function AudioEqualizerPage() {
       setProgress(100);
       setResultBlob(wavBlob);
     } catch (err: unknown) {
-      alert('Error al exportar ecualizador: ' + (err as Error).message);
+      notifyFailure('No se pudo exportar el audio ecualizado.', 'Could not export the equalized audio.', err);
     } finally {
       setIsProcessing(false);
     }

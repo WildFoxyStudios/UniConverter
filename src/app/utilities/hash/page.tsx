@@ -6,6 +6,7 @@ import { ToolHeader } from '@/components/shared/ToolHeader';
 import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { calculateFileHash } from '@/lib/utilities/hash-engine';
 import { formatFileSize } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function FileHashPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -30,7 +31,7 @@ export default function FileHashPage() {
       setSha512(h512);
       setSha1(h1);
     } catch (err: unknown) {
-      alert('Error al calcular el hash: ' + (err as Error).message);
+      notifyFailure('No se pudo calcular el hash.', 'Could not compute the hash.', err);
     } finally {
       setIsProcessing(false);
     }

@@ -12,6 +12,7 @@ import {
   audioBufferToWav,
   formatTime,
 } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function AudioCutterPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -38,7 +39,7 @@ export default function AudioCutterPage() {
       setEndTime(buffer.duration);
       setProgress(100);
     } catch (err: unknown) {
-      alert('Error al leer el archivo de audio: ' + (err as Error).message);
+      notifyFailure('No se pudo leer el audio.', 'Could not read the audio file.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -55,7 +56,7 @@ export default function AudioCutterPage() {
       setProgress(100);
       setResultBlob(wavBlob);
     } catch (err: unknown) {
-      alert('Error al procesar el audio: ' + (err as Error).message);
+      notifyFailure('No se pudo procesar el audio.', 'Could not process the audio.', err);
     } finally {
       setIsProcessing(false);
     }

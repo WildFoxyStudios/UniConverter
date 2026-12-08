@@ -9,6 +9,7 @@ import { ExportPanel } from '@/components/shared/ExportPanel';
 import { convertImage, ImageConvertOptions } from '@/lib/image/image-engine';
 import { useI18n } from '@/lib/i18n/context';
 import JSZip from 'jszip';
+import { notify } from '@/lib/ui/notify';
 
 export default function ImageConverterPage() {
   const { lang } = useI18n();
@@ -68,7 +69,7 @@ export default function ImageConverterPage() {
       }
     } catch (err: unknown) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al convertir imágenes: ' + (err as Error).message : 'Error converting images: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al convertir imágenes: ' + (err as Error).message : 'Error converting images: ' + (err as Error).message);
     } finally {
       setIsProcessing(false);
     }

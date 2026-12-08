@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo } from '@/lib/video/video-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoSpeedPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -51,7 +52,7 @@ export default function VideoSpeedPage() {
       setResultBlob(processed);
     } catch (err: unknown) {
       if ((err as Error).message !== 'Operación cancelada') {
-        alert('Error al cambiar velocidad: ' + (err as Error).message);
+        notifyFailure('No se pudo cambiar la velocidad.', 'Could not change the speed.', err);
       }
     } finally {
       setIsProcessing(false);

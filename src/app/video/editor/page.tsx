@@ -9,6 +9,7 @@ import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo, getVideoMetadata } from '@/lib/video/video-engine';
 import { formatTime } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoEditorPage() {
   const [videoFile, setVideoFile] = useState<File | null>(null);
@@ -78,7 +79,7 @@ export default function VideoEditorPage() {
       });
       setResultBlob(edited);
     } catch (err: unknown) {
-      alert('Error rendering video: ' + (err as Error).message);
+      notifyFailure('No se pudo renderizar el video.', 'Could not render the video.', err);
     } finally {
       setIsProcessing(false);
     }

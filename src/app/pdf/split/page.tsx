@@ -9,6 +9,7 @@ import { ExportPanel } from '@/components/shared/ExportPanel';
 import { splitPdf, parsePageRanges } from '@/lib/pdf/pdf-engine';
 import { PDFDocument } from 'pdf-lib';
 import JSZip from 'jszip';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function PdfSplitPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -31,7 +32,7 @@ export default function PdfSplitPage() {
       setTotalPages(count);
       setRangeInput(`1-${Math.min(count, 3)}`);
     } catch (err: unknown) {
-      alert('Error al abrir el documento PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo abrir el PDF.', 'Could not open the PDF.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -67,7 +68,7 @@ export default function PdfSplitPage() {
         setResultBlob(zipBlob);
       }
     } catch (err: unknown) {
-      alert('Error al dividir el PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo dividir el PDF.', 'Could not split the PDF.', err);
     } finally {
       setIsProcessing(false);
     }

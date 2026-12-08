@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import JSZip from 'jszip';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 interface RenderedPageItem {
   pageNumber: number;
@@ -71,7 +72,7 @@ export default function PdfToImgPage() {
 
       setPages(renderedPages);
     } catch (err: unknown) {
-      alert('Error rendering PDF pages: ' + (err as Error).message);
+      notifyFailure('No se pudieron renderizar las páginas.', 'Could not render the PDF pages.', err);
     } finally {
       setIsProcessing(false);
       setProgress(0);
@@ -91,7 +92,7 @@ export default function PdfToImgPage() {
       const zipBlob = await zip.generateAsync({ type: 'blob' });
       setResultZipBlob(zipBlob);
     } catch (err: unknown) {
-      alert('Error creating zip: ' + (err as Error).message);
+      notifyFailure('No se pudo crear el ZIP.', 'Could not create the ZIP file.', err);
     } finally {
       setIsProcessing(false);
     }

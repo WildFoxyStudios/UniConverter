@@ -7,6 +7,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo } from '@/lib/video/video-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoAddAudioPage() {
   const [videoFile, setVideoFile] = useState<File | null>(null);
@@ -30,7 +31,7 @@ export default function VideoAddAudioPage() {
       });
       setResultBlob(result);
     } catch (err: unknown) {
-      alert('Error adding audio to video: ' + (err as Error).message);
+      notifyFailure('No se pudo añadir el audio al video.', 'Could not add the audio to the video.', err);
     } finally {
       setIsProcessing(false);
     }

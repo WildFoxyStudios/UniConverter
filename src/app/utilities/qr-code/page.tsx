@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 type QRMode = 'text' | 'wifi' | 'vcard' | 'email' | 'geo' | 'sms' | 'crypto';
 
@@ -222,7 +223,7 @@ export default function QrCodePage() {
       if (code) {
         setScanResult(code.data);
       } else {
-        alert(lang === 'es' ? 'No se detectó ningún código QR en la imagen.' : 'No QR code detected in the image.');
+        notify.warn(lang === 'es' ? 'No se detectó ningún código QR en la imagen.' : 'No QR code detected in the image.');
       }
     };
     img.src = URL.createObjectURL(file);
@@ -243,7 +244,7 @@ export default function QrCodePage() {
       }
     } catch (err) {
       console.error(err);
-      alert(lang === 'es' ? 'Permiso de cámara denegado o no disponible.' : 'Camera access denied or unavailable.');
+      notify.warn(lang === 'es' ? 'Permiso de cámara denegado o no disponible.' : 'Camera access denied or unavailable.');
       setIsScanningCam(false);
     }
   };

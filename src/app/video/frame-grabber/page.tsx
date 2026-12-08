@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { useI18n } from '@/lib/i18n/context';
 import JSZip from 'jszip';
+import { notify } from '@/lib/ui/notify';
 
 export default function VideoFrameGrabberPage() {
   const { lang } = useI18n();
@@ -146,7 +147,7 @@ export default function VideoFrameGrabberPage() {
       setOutputFileName(`${base}_frames_burst.zip`);
     } catch (err) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al extraer fotogramas' : 'Failed to extract frames');
+      notify.error(lang === 'es' ? 'Error al extraer fotogramas' : 'Failed to extract frames');
     } finally {
       setIsProcessing(false);
     }
@@ -170,7 +171,7 @@ export default function VideoFrameGrabberPage() {
         }
         category="video"
         categoryName={lang === 'es' ? 'Video' : 'Video'}
-        currentToolId="frame-grabber"
+        currentToolId="video-frame-grabber"
       />
 
       <ProcessingOverlay

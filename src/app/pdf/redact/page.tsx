@@ -20,6 +20,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { useI18n } from '@/lib/i18n/context';
 import { RedactionBox, applyRedactionsToPdf } from '@/lib/pdf/pdf-redact-engine';
+import { notify } from '@/lib/ui/notify';
 
 interface RenderedPage {
   pageNumber: number;
@@ -100,7 +101,7 @@ export default function PdfRedactPage() {
       setPages(rendered);
     } catch (err: unknown) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al abrir el PDF: ' + (err as Error).message : 'Error opening PDF: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al abrir el PDF: ' + (err as Error).message : 'Error opening PDF: ' + (err as Error).message);
     } finally {
       setIsLoadingPages(false);
     }
@@ -188,7 +189,7 @@ export default function PdfRedactPage() {
       setOutputFileName(`${file.name.replace(/\.[^/.]+$/, '')}_redacted.pdf`);
     } catch (err: unknown) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al anonimizar el PDF: ' + (err as Error).message : 'Error redacting PDF: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al anonimizar el PDF: ' + (err as Error).message : 'Error redacting PDF: ' + (err as Error).message);
     } finally {
       setIsExporting(false);
     }

@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo } from '@/lib/video/video-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function RemoveLogoPage() {
   const [videoFile, setVideoFile] = useState<File | null>(null);
@@ -53,7 +54,7 @@ export default function RemoveLogoPage() {
       });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error removing logo: ' + (err as Error).message);
+      notifyFailure('No se pudo quitar el logo.', 'Could not remove the logo.', err);
     } finally {
       setIsProcessing(false);
     }

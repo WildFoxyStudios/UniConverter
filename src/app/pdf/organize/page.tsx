@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { organizePdf } from '@/lib/pdf/pdf-engine';
 import { PDFDocument } from 'pdf-lib';
+import { notifyFailure, notifyHint } from '@/lib/ui/notify';
 
 export default function PdfOrganizePage() {
   const [file, setFile] = useState<File | null>(null);
@@ -26,7 +27,7 @@ export default function PdfOrganizePage() {
       const indices = Array.from({ length: total }, (_, i) => i);
       setPageOrder(indices);
     } catch (err: unknown) {
-      alert('Error al leer el PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo abrir el PDF.', 'Could not open the PDF.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -43,7 +44,7 @@ export default function PdfOrganizePage() {
 
   const removePage = (index: number) => {
     if (pageOrder.length <= 1) {
-      alert('El documento debe contener al menos 1 página.');
+      notifyHint('El documento debe tener al menos una página.', 'The document needs at least one page.');
       return;
     }
     setPageOrder(pageOrder.filter((_, i) => i !== index));
@@ -59,7 +60,7 @@ export default function PdfOrganizePage() {
       const blob = new Blob([organizedBytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error al reorganizar el PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo reorganizar el PDF.', 'Could not reorder the PDF.', err);
     } finally {
       setIsProcessing(false);
     }

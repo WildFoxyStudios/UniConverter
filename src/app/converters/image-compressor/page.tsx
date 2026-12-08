@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { compressImage } from '@/lib/image/image-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function ImageCompressorPage() {
   const { lang } = useI18n();
@@ -49,7 +50,7 @@ export default function ImageCompressorPage() {
       setCompressedPreviewUrl(URL.createObjectURL(res.blob));
     } catch (err: unknown) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al comprimir la imagen: ' + (err as Error).message : 'Error compressing image: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al comprimir la imagen: ' + (err as Error).message : 'Error compressing image: ' + (err as Error).message);
     } finally {
       setIsProcessing(false);
     }

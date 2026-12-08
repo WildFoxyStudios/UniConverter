@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo } from '@/lib/video/video-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoAddTextPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -53,7 +54,7 @@ export default function VideoAddTextPage() {
       setResultBlob(processed);
     } catch (err: unknown) {
       if ((err as Error).message !== 'Operación cancelada') {
-        alert('Error al añadir texto: ' + (err as Error).message);
+        notifyFailure('No se pudo añadir el texto.', 'Could not add the text.', err);
       }
     } finally {
       setIsProcessing(false);

@@ -23,6 +23,7 @@ import {
   PdfMetadata,
 } from '@/lib/pdf/pdf-metadata-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function PdfMetadataPage() {
   const { lang } = useI18n();
@@ -63,7 +64,7 @@ export default function PdfMetadataPage() {
       setProducer(meta.producer || '');
       setProgress(100);
     } catch (err: unknown) {
-      alert(lang === 'es' ? 'Error al leer metadatos: ' + (err as Error).message : 'Error reading PDF metadata: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al leer metadatos: ' + (err as Error).message : 'Error reading PDF metadata: ' + (err as Error).message);
     } finally {
       setIsProcessing(false);
     }
@@ -91,7 +92,7 @@ export default function PdfMetadataPage() {
       setResultBlob(blob);
       setOutputFileName(file.name.replace(/\.pdf$/i, '_updated.pdf'));
     } catch (err: unknown) {
-      alert((err as Error).message);
+      notify.error(err);
     } finally {
       setIsProcessing(false);
     }
@@ -110,7 +111,7 @@ export default function PdfMetadataPage() {
       setResultBlob(blob);
       setOutputFileName(file.name.replace(/\.pdf$/i, '_sanitized.pdf'));
     } catch (err: unknown) {
-      alert((err as Error).message);
+      notify.error(err);
     } finally {
       setIsProcessing(false);
     }

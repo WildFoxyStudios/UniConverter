@@ -9,6 +9,7 @@ import { ExportPanel } from '@/components/shared/ExportPanel';
 import { mergeVideos } from '@/lib/video/video-engine';
 import { formatFileSize } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function MergeVideosPage() {
   const [videoFiles, setVideoFiles] = useState<{ id: string; file: File; url: string; name: string; size: number }[]>([]);
@@ -65,7 +66,7 @@ export default function MergeVideosPage() {
       );
       setResultBlob(mergedBlob);
     } catch (err: unknown) {
-      alert('Error merging videos: ' + (err as Error).message);
+      notifyFailure('No se pudieron unir los videos.', 'Could not merge the videos.', err);
     } finally {
       setIsProcessing(false);
     }

@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { CropOverlay, CropRect } from '@/components/shared/CropOverlay';
 import { processVideo, getVideoMetadata, VideoMetadata } from '@/lib/video/video-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoCropPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -71,7 +72,7 @@ export default function VideoCropPage() {
       setResultBlob(cropped);
     } catch (err: unknown) {
       if ((err as Error).message !== 'Operación cancelada') {
-        alert('Error al recortar el video: ' + (err as Error).message);
+        notifyFailure('No se pudo recortar el video.', 'Could not crop the video.', err);
       }
     } finally {
       setIsProcessing(false);

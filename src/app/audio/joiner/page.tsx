@@ -12,6 +12,7 @@ import {
   formatTime,
   formatFileSize,
 } from '@/lib/audio/audio-engine';
+import { notifyFailure, notifyHint } from '@/lib/ui/notify';
 
 interface TrackItem {
   id: string;
@@ -72,7 +73,7 @@ export default function AudioJoinerPage() {
 
   const handleMerge = async () => {
     if (tracks.length < 2) {
-      alert('Por favor agrega al menos 2 archivos de audio para unir.');
+      notifyHint('Añade al menos 2 audios para unirlos.', 'Add at least 2 audio files to join.');
       return;
     }
     setIsProcessing(true);
@@ -86,7 +87,7 @@ export default function AudioJoinerPage() {
       setProgress(100);
       setResultBlob(wav);
     } catch (err: unknown) {
-      alert('Error al unir audios: ' + (err as Error).message);
+      notifyFailure('No se pudieron unir los audios.', 'Could not join the audio files.', err);
     } finally {
       setIsProcessing(false);
     }

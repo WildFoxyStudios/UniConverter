@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { removeImageBackground, BackgroundRemovalOptions } from '@/lib/image/background-removal-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function BackgroundRemoverPage() {
   const { lang } = useI18n();
@@ -85,7 +86,7 @@ export default function BackgroundRemoverPage() {
       setProgress(100);
       setResultBlob(transparentBlob);
     } catch (err: unknown) {
-      alert((lang === 'es' ? 'Error al eliminar fondo: ' : 'Error removing background: ') + (err as Error).message);
+      notify.error((lang === 'es' ? 'Error al eliminar fondo: ' : 'Error removing background: ') + (err as Error).message);
     } finally {
       setIsProcessing(false);
     }

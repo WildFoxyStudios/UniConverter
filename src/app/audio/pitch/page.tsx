@@ -12,6 +12,7 @@ import {
   getAudioContext,
 } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function AudioPitchPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -31,7 +32,7 @@ export default function AudioPitchPage() {
       const buffer = await fileToAudioBuffer(selectedFile);
       setAudioBuffer(buffer);
     } catch (err: unknown) {
-      alert('Error reading audio: ' + (err as Error).message);
+      notifyFailure('No se pudo leer el audio.', 'Could not read the audio file.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -81,7 +82,7 @@ export default function AudioPitchPage() {
       const wav = audioBufferToWav(rendered);
       setResultBlob(wav);
     } catch (err: unknown) {
-      alert('Error rendering pitch: ' + (err as Error).message);
+      notifyFailure('No se pudo cambiar el tono.', 'Could not change the pitch.', err);
     } finally {
       setIsProcessing(false);
     }

@@ -19,6 +19,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { parseExifFromArrayBuffer, stripExifFromImage, ExifData } from '@/lib/image/exif-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function ExifRemoverPage() {
   const { lang } = useI18n();
@@ -60,7 +61,7 @@ export default function ExifRemoverPage() {
       setCleanFileName(`${baseName}_clean.${ext}`);
       setSanitizedBlob(cleanBlob);
     } catch (err: unknown) {
-      alert((err as Error).message);
+      notify.error(err);
     } finally {
       setIsProcessing(false);
     }

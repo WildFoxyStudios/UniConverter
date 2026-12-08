@@ -9,6 +9,7 @@ import {
   playMetronomeTick,
 } from '@/lib/audio/audio-tuner-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function TunerAndMetronomePage() {
   const { lang } = useI18n();
@@ -77,7 +78,7 @@ export default function TunerAndMetronomePage() {
       tunerAnimRef.current = requestAnimationFrame(updatePitch);
     } catch (err) {
       console.error(err);
-      alert(lang === 'es' ? 'No se pudo acceder al micrófono.' : 'Could not access microphone.');
+      notify.error(lang === 'es' ? 'No se pudo acceder al micrófono.' : 'Could not access microphone.');
     }
   };
 
@@ -184,7 +185,7 @@ export default function TunerAndMetronomePage() {
         }
         category="audio"
         categoryName={lang === 'es' ? 'Audio' : 'Audio'}
-        currentToolId="tuner"
+        currentToolId="audio-tuner"
       />
 
       {/* Tabs */}

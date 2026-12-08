@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { fileToAudioBuffer, audioBufferToWav } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function AudioConverterPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -27,7 +28,7 @@ export default function AudioConverterPage() {
       const wav = audioBufferToWav(buffer);
       setResultBlob(wav);
     } catch (err: unknown) {
-      alert('Error en la conversión: ' + (err as Error).message);
+      notifyFailure('La conversión falló.', 'Conversion failed.', err);
     } finally {
       setIsProcessing(false);
     }

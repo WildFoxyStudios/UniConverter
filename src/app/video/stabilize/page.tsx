@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo } from '@/lib/video/video-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function StabilizeVideoPage() {
   const [videoFile, setVideoFile] = useState<File | null>(null);
@@ -55,7 +56,7 @@ export default function StabilizeVideoPage() {
 
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error stabilizing video: ' + (err as Error).message);
+      notifyFailure('No se pudo estabilizar el video.', 'Could not stabilize the video.', err);
     } finally {
       setIsProcessing(false);
     }

@@ -19,6 +19,7 @@ import {
   BarcodeOptions,
 } from '@/lib/utilities/barcode-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function BarcodeGeneratorPage() {
   const { lang } = useI18n();
@@ -73,7 +74,7 @@ export default function BarcodeGeneratorPage() {
       a.click();
       URL.revokeObjectURL(url);
     } catch (err: unknown) {
-      alert((err as Error).message);
+      notify.error(err);
     } finally {
       setIsExportingPng(false);
     }

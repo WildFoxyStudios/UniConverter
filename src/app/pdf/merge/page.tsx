@@ -7,6 +7,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { mergePdfs } from '@/lib/pdf/pdf-engine';
 import { formatFileSize } from '@/lib/audio/audio-engine';
+import { notifyFailure, notifyHint } from '@/lib/ui/notify';
 
 interface PdfFileItem {
   id: string;
@@ -45,7 +46,7 @@ export default function PdfMergePage() {
 
   const handleMerge = async () => {
     if (pdfFiles.length < 2) {
-      alert('Por favor selecciona al menos 2 archivos PDF para unir.');
+      notifyHint('Selecciona al menos 2 PDF para unirlos.', 'Select at least 2 PDFs to merge.');
       return;
     }
     setIsProcessing(true);
@@ -56,7 +57,7 @@ export default function PdfMergePage() {
       const blob = new Blob([mergedBytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error al combinar los documentos PDF: ' + (err as Error).message);
+      notifyFailure('No se pudieron unir los PDF.', 'Could not merge the PDFs.', err);
     } finally {
       setIsProcessing(false);
     }

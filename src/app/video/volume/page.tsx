@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo } from '@/lib/video/video-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoVolumePage() {
   const [file, setFile] = useState<File | null>(null);
@@ -44,7 +45,7 @@ export default function VideoVolumePage() {
       setResultBlob(processed);
     } catch (err: unknown) {
       if ((err as Error).message !== 'Operación cancelada') {
-        alert('Error al ajustar el volumen: ' + (err as Error).message);
+        notifyFailure('No se pudo ajustar el volumen.', 'Could not change the volume.', err);
       }
     } finally {
       setIsProcessing(false);

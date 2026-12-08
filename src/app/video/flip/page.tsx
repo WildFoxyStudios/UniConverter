@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo } from '@/lib/video/video-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoFlipPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -37,7 +38,7 @@ export default function VideoFlipPage() {
       });
       setResultBlob(processed);
     } catch (err: unknown) {
-      alert('Error flipping video: ' + (err as Error).message);
+      notifyFailure('No se pudo voltear el video.', 'Could not flip the video.', err);
     } finally {
       setIsProcessing(false);
     }

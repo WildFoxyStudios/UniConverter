@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { watermarkPdf } from '@/lib/pdf/pdf-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function PdfWatermarkPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -34,7 +35,7 @@ export default function PdfWatermarkPage() {
       const blob = new Blob([stamped as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error al añadir marca de agua: ' + (err as Error).message);
+      notifyFailure('No se pudo añadir la marca de agua.', 'Could not add the watermark.', err);
     } finally {
       setIsProcessing(false);
     }

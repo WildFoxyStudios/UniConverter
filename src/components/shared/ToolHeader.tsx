@@ -14,9 +14,20 @@ interface ToolHeaderProps {
   currentToolId: string;
 }
 
-export function ToolHeader({ title, description, category, categoryName, currentToolId }: ToolHeaderProps) {
+export function ToolHeader({
+  title: titleProp,
+  description: descriptionProp,
+  category,
+  categoryName,
+  currentToolId,
+}: ToolHeaderProps) {
   const { lang } = useI18n();
   const es = lang === 'es';
+  // The registry is the single source of truth for names, so every tool reads
+  // in the language picked in the header even when a page passes one string.
+  const tool = TOOLS.find((t) => t.id === currentToolId);
+  const title = tool ? (es ? tool.nameEs : tool.name) : titleProp;
+  const description = tool ? (es ? tool.descriptionEs : tool.description) : descriptionProp;
   const siblingTools = TOOLS.filter((t) => t.category === category && t.id !== currentToolId);
   const cat = CATEGORIES.find((c) => c.id === category);
   const crumb = cat ? (es ? cat.titleEs : cat.title) : categoryName;

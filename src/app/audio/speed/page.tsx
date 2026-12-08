@@ -11,6 +11,7 @@ import {
   audioBufferToWav,
   getAudioContext,
 } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function AudioSpeedPitchPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -29,7 +30,7 @@ export default function AudioSpeedPitchPage() {
       const buffer = await fileToAudioBuffer(selectedFile);
       setAudioBuffer(buffer);
     } catch (err: unknown) {
-      alert('Error al leer el audio: ' + (err as Error).message);
+      notifyFailure('No se pudo leer el audio.', 'Could not read the audio file.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -79,7 +80,7 @@ export default function AudioSpeedPitchPage() {
       const wav = audioBufferToWav(rendered);
       setResultBlob(wav);
     } catch (err: unknown) {
-      alert('Error al exportar: ' + (err as Error).message);
+      notifyFailure('No se pudo exportar.', 'Export failed.', err);
     } finally {
       setIsProcessing(false);
     }

@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { MonitorPlay, Mic, MicOff, Camera, Square, Play, Pause, Download, RotateCcw, ShieldCheck, Sparkles } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
 import { formatTime } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function ScreenRecorderPage() {
   const [isRecording, setIsRecording] = useState<boolean>(false);
@@ -188,7 +189,7 @@ export default function ScreenRecorderPage() {
         setRecordDuration((d) => d + 1);
       }, 1000);
     } catch (err: unknown) {
-      alert('No se pudo iniciar la grabación: ' + (err as Error).message);
+      notifyFailure('No se pudo iniciar la grabación.', 'Could not start recording.', err);
     }
   };
 

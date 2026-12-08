@@ -9,6 +9,7 @@ import { ExportPanel } from '@/components/shared/ExportPanel';
 import { signPdfWithImage, signPdfWithText } from '@/lib/pdf/pdf-sign-engine';
 import { useI18n } from '@/lib/i18n/context';
 import { PDFDocument } from 'pdf-lib';
+import { notify } from '@/lib/ui/notify';
 
 type SignMode = 'draw' | 'upload' | 'type';
 
@@ -130,7 +131,7 @@ export default function SignPdfPage() {
 
       if (signMode === 'draw') {
         if (!canvasRef.current || !hasDrawn) {
-          alert(lang === 'es' ? 'Por favor dibuja tu firma antes de estampar' : 'Please draw your signature first');
+          notify.warn(lang === 'es' ? 'Por favor dibuja tu firma antes de estampar' : 'Please draw your signature first');
           setIsProcessing(false);
           return;
         }
@@ -138,7 +139,7 @@ export default function SignPdfPage() {
         pngBytes = await fetch(pngDataUrl).then((r) => r.arrayBuffer());
       } else if (signMode === 'upload') {
         if (!uploadedSigUrl) {
-          alert(lang === 'es' ? 'Por favor sube una imagen de firma' : 'Please upload a signature image');
+          notify.warn(lang === 'es' ? 'Por favor sube una imagen de firma' : 'Please upload a signature image');
           setIsProcessing(false);
           return;
         }
@@ -195,7 +196,7 @@ export default function SignPdfPage() {
       setOutputFileName(`${base}_signed.pdf`);
     } catch (err) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al firmar PDF: ' + (err as Error).message : 'Failed to sign PDF: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al firmar PDF: ' + (err as Error).message : 'Failed to sign PDF: ' + (err as Error).message);
     } finally {
       setIsProcessing(false);
     }

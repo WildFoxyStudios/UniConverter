@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Camera, Square, Play, Pause, Download, RotateCcw, ShieldCheck, Mic } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
 import { formatTime } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function WebcamRecorderPage() {
   const [isRecording, setIsRecording] = useState(false);
@@ -37,7 +38,7 @@ export default function WebcamRecorderPage() {
       }
       setCameraActive(true);
     } catch (err: unknown) {
-      alert('No se pudo acceder a la cámara web: ' + (err as Error).message);
+      notifyFailure('No se pudo acceder a la cámara.', 'Could not access the camera.', err);
     }
   };
 

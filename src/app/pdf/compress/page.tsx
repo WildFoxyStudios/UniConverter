@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { PDFDocument } from 'pdf-lib';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function PdfCompressPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -36,7 +37,7 @@ export default function PdfCompressPage() {
       const blob = new Blob([compressedBytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error compressing PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo comprimir el PDF.', 'Could not compress the PDF.', err);
     } finally {
       setIsProcessing(false);
     }

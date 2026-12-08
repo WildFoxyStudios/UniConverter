@@ -10,6 +10,7 @@ import { I18nProvider } from '@/lib/i18n/context';
 import { ThemeProvider } from '@/lib/theme/context';
 import { PwaProvider } from '@/components/pwa/PwaManager';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { Toaster } from '@/components/feedback/Toaster';
 import { VercelAnalytics } from '@/components/analytics/VercelAnalytics';
 import { SITE_CONFIG, generateRootJsonLd } from '@/lib/seo';
 
@@ -108,6 +109,7 @@ export default function RootLayout({
               <Header />
               <main className="flex-1 w-full">{children}</main>
               <Footer />
+              <Toaster />
             </PwaProvider>
           </I18nProvider>
         </ThemeProvider>

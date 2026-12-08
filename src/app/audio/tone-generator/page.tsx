@@ -226,7 +226,7 @@ export default function ToneGeneratorPage() {
         }
         category="audio"
         categoryName={lang === 'es' ? 'Audio' : 'Audio'}
-        currentToolId="tone-generator"
+        currentToolId="audio-tone-generator"
       />
 
       {/* Mode Selector */}

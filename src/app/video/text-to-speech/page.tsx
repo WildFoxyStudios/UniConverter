@@ -6,6 +6,7 @@ import { ToolHeader } from '@/components/shared/ToolHeader';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure, notifyHint } from '@/lib/ui/notify';
 
 export default function TextToSpeechPage() {
   const [text, setText] = useState<string>(
@@ -41,7 +42,7 @@ export default function TextToSpeechPage() {
 
   const handleSpeak = () => {
     if (typeof window === 'undefined' || !window.speechSynthesis) {
-      alert('Speech synthesis not supported in this browser.');
+      notifyHint('Este navegador no admite síntesis de voz.', 'This browser does not support speech synthesis.');
       return;
     }
 
@@ -122,7 +123,7 @@ export default function TextToSpeechPage() {
       setProgress(100);
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error generating audio: ' + (err as Error).message);
+      notifyFailure('No se pudo generar el audio.', 'Could not generate the audio.', err);
     } finally {
       setIsProcessing(false);
     }

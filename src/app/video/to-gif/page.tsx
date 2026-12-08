@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { videoToGif, getVideoMetadata, VideoMetadata } from '@/lib/video/video-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function VideoToGifPage() {
   const { lang } = useI18n();
@@ -65,7 +66,7 @@ export default function VideoToGifPage() {
       setResultBlob(gifBlob);
     } catch (err: unknown) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al generar el GIF animado: ' + (err as Error).message : 'Error generating GIF: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al generar el GIF animado: ' + (err as Error).message : 'Error generating GIF: ' + (err as Error).message);
     } finally {
       setIsProcessing(false);
     }

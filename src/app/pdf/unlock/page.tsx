@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { PDFDocument } from 'pdf-lib';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function PdfUnlockPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -32,7 +33,7 @@ export default function PdfUnlockPage() {
       const blob = new Blob([unprotectedBytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error unlocking PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo desbloquear el PDF.', 'Could not unlock the PDF.', err);
     } finally {
       setIsProcessing(false);
     }

@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { rotatePdf } from '@/lib/pdf/pdf-engine';
 import { PDFDocument } from 'pdf-lib';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function PdfRotatePage() {
   const [file, setFile] = useState<File | null>(null);
@@ -25,7 +26,7 @@ export default function PdfRotatePage() {
       const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
       setTotalPages(doc.getPageCount());
     } catch (err: unknown) {
-      alert('Error al leer el PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo abrir el PDF.', 'Could not open the PDF.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -41,7 +42,7 @@ export default function PdfRotatePage() {
       const blob = new Blob([rotatedBytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error al rotar PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo rotar el PDF.', 'Could not rotate the PDF.', err);
     } finally {
       setIsProcessing(false);
     }

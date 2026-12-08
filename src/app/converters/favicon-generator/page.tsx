@@ -22,6 +22,7 @@ import {
   generateFaviconZip,
   generateHtmlSnippet,
 } from '@/lib/converters/favicon-engine';
+import { notify } from '@/lib/ui/notify';
 
 export default function FaviconGeneratorPage() {
   const { lang } = useI18n();
@@ -75,7 +76,7 @@ export default function FaviconGeneratorPage() {
       setResult(pack);
     } catch (err: unknown) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al generar el pack de favicons.' : 'Error generating favicon pack.');
+      notify.error(lang === 'es' ? 'Error al generar el pack de favicons.' : 'Error generating favicon pack.');
     } finally {
       setIsGenerating(false);
     }

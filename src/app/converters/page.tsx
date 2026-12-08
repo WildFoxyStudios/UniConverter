@@ -21,6 +21,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { fileToAudioBuffer, audioBufferToWav } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function UniversalConverterPage() {
   const { lang, t } = useI18n();
@@ -100,7 +101,7 @@ export default function UniversalConverterPage() {
       }
     } catch (err) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al convertir el archivo.' : 'Error converting file.');
+      notify.error(lang === 'es' ? 'Error al convertir el archivo.' : 'Error converting file.');
     } finally {
       setIsProcessing(false);
     }

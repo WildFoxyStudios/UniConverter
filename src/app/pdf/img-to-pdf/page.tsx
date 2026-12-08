@@ -6,6 +6,7 @@ import { ToolHeader } from '@/components/shared/ToolHeader';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { imagesToPdf, ImageToPdfItem } from '@/lib/pdf/pdf-engine';
+import { notifyFailure, notifyHint } from '@/lib/ui/notify';
 
 export default function ImagesToPdfPage() {
   const [images, setImages] = useState<ImageToPdfItem[]>([]);
@@ -61,7 +62,7 @@ export default function ImagesToPdfPage() {
 
   const handleConvert = async () => {
     if (images.length === 0) {
-      alert('Por favor añade al menos una imagen.');
+      notifyHint('Añade al menos una imagen.', 'Add at least one image.');
       return;
     }
     setIsProcessing(true);
@@ -75,7 +76,7 @@ export default function ImagesToPdfPage() {
       const blob = new Blob([pdfBytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error al generar el PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo generar el PDF.', 'Could not create the PDF.', err);
     } finally {
       setIsProcessing(false);
     }

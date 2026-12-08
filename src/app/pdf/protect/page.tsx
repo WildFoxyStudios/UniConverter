@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { PDFDocument } from 'pdf-lib';
+import { notifyFailure, notifyHint } from '@/lib/ui/notify';
 
 export default function PdfProtectPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -22,11 +23,11 @@ export default function PdfProtectPage() {
   const handleProtect = async () => {
     if (!file) return;
     if (!password) {
-      alert('Por favor introduce una contraseña.');
+      notifyHint('Introduce una contraseña.', 'Enter a password.');
       return;
     }
     if (password !== confirmPassword) {
-      alert('Las contraseñas no coinciden.');
+      notifyHint('Las contraseñas no coinciden.', 'The passwords do not match.');
       return;
     }
 
@@ -41,7 +42,7 @@ export default function PdfProtectPage() {
       const blob = new Blob([pdfBytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error al proteger el documento: ' + (err as Error).message);
+      notifyFailure('No se pudo proteger el documento.', 'Could not protect the document.', err);
     } finally {
       setIsProcessing(false);
     }

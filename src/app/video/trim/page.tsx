@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo, getVideoMetadata, VideoMetadata } from '@/lib/video/video-engine';
 import { formatTime } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoTrimPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -119,7 +120,7 @@ export default function VideoTrimPage() {
       setResultBlob(trimmed);
     } catch (err: unknown) {
       if ((err as Error).message !== 'Operación cancelada') {
-        alert('Error al procesar el video: ' + (err as Error).message);
+        notifyFailure('No se pudo procesar el video.', 'Could not process the video.', err);
       }
     } finally {
       setIsProcessing(false);

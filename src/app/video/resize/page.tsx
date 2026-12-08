@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo, getVideoMetadata, VideoMetadata } from '@/lib/video/video-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoResizePage() {
   const [file, setFile] = useState<File | null>(null);
@@ -47,7 +48,7 @@ export default function VideoResizePage() {
       });
       setResultBlob(resized);
     } catch (err: unknown) {
-      alert('Error resizing video: ' + (err as Error).message);
+      notifyFailure('No se pudo redimensionar el video.', 'Could not resize the video.', err);
     } finally {
       setIsProcessing(false);
     }

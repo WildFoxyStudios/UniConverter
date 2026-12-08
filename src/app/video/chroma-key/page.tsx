@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideoChromaKey, ChromaKeyOptions } from '@/lib/video/chroma-key-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function VideoChromaKeyPage() {
   const { lang } = useI18n();
@@ -85,7 +86,7 @@ export default function VideoChromaKeyPage() {
       const outBlob = await processVideoChromaKey(file, options);
       setResultBlob(outBlob);
     } catch (err: unknown) {
-      alert((lang === 'es' ? 'Error al procesar Chroma Key: ' : 'Error processing Chroma Key: ') + (err as Error).message);
+      notify.error((lang === 'es' ? 'Error al procesar Chroma Key: ' : 'Error processing Chroma Key: ') + (err as Error).message);
     } finally {
       setIsProcessing(false);
     }

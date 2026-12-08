@@ -15,6 +15,7 @@ import {
   formatTime,
 } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VocalRemoverPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -47,7 +48,7 @@ export default function VocalRemoverPage() {
       setProcessedBuffer(res);
       setProgress(100);
     } catch (err: unknown) {
-      alert('Error loading audio: ' + (err as Error).message);
+      notifyFailure('No se pudo leer el audio.', 'Could not read the audio file.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -114,7 +115,7 @@ export default function VocalRemoverPage() {
       setResultBlob(wav);
       setProgress(100);
     } catch (err: unknown) {
-      alert('Error exporting audio: ' + (err as Error).message);
+      notifyFailure('No se pudo exportar el audio.', 'Could not export the audio.', err);
     } finally {
       setIsProcessing(false);
     }

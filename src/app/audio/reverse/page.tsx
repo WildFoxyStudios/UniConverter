@@ -11,6 +11,7 @@ import {
   reverseAudioBuffer,
   audioBufferToWav,
 } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function AudioReversePage() {
   const [file, setFile] = useState<File | null>(null);
@@ -27,7 +28,7 @@ export default function AudioReversePage() {
       const wav = audioBufferToWav(reversed);
       setReversedBlob(wav);
     } catch (err: unknown) {
-      alert('Error al invertir el audio: ' + (err as Error).message);
+      notifyFailure('No se pudo invertir el audio.', 'Could not reverse the audio.', err);
     } finally {
       setIsProcessing(false);
     }

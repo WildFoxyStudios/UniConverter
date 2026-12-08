@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { addPageNumbers } from '@/lib/pdf/pdf-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function PdfPageNumbersPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -35,7 +36,7 @@ export default function PdfPageNumbersPage() {
       const blob = new Blob([numberedBytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error al numerar páginas: ' + (err as Error).message);
+      notifyFailure('No se pudieron numerar las páginas.', 'Could not add page numbers.', err);
     } finally {
       setIsProcessing(false);
     }

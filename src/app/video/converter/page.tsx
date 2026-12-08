@@ -9,6 +9,7 @@ import { ExportPanel } from '@/components/shared/ExportPanel';
 import { transcodeVideo, getVideoMetadata, VideoMetadata } from '@/lib/video/video-engine';
 import { fileToAudioBuffer, audioBufferToWav } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function VideoConverterPage() {
   const { lang, t } = useI18n();
@@ -63,7 +64,7 @@ export default function VideoConverterPage() {
       }
     } catch (err: unknown) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al convertir el video: ' + (err as Error).message : 'Error converting video: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al convertir el video: ' + (err as Error).message : 'Error converting video: ' + (err as Error).message);
     } finally {
       setIsProcessing(false);
     }

@@ -25,6 +25,7 @@ import {
 } from '@/lib/audio/bpm-engine';
 import { fileToAudioBuffer, getAudioContext } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function BpmFinderPage() {
   const { lang } = useI18n();
@@ -126,7 +127,7 @@ export default function BpmFinderPage() {
       setAnalysisResult(result);
       setTapBpm(result.bpm);
     } catch (err: unknown) {
-      alert(lang === 'es' ? 'Error al analizar el tempo del audio: ' + (err as Error).message : 'Error analyzing audio BPM: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al analizar el tempo del audio: ' + (err as Error).message : 'Error analyzing audio BPM: ' + (err as Error).message);
     } finally {
       setIsAnalyzing(false);
     }

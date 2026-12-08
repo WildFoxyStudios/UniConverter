@@ -18,6 +18,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { transformImage, CropArea } from '@/lib/image/image-crop-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 interface AspectPreset {
   id: string;
@@ -206,7 +207,7 @@ export default function ImageCropPage() {
       setOutputFileName(`${base}_cropped.${ext}`);
     } catch (err) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al recortar la imagen' : 'Failed to crop image');
+      notify.error(lang === 'es' ? 'Error al recortar la imagen' : 'Failed to crop image');
     } finally {
       setIsProcessing(false);
     }

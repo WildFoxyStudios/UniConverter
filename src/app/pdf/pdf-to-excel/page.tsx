@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function PdfToExcelPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -50,7 +51,7 @@ export default function PdfToExcelPage() {
       setResultBlob(blob);
       setProgress(100);
     } catch (err: unknown) {
-      alert('Error converting PDF to Excel: ' + (err as Error).message);
+      notifyFailure('No se pudo convertir el PDF a Excel.', 'Could not convert the PDF to Excel.', err);
     } finally {
       setIsProcessing(false);
     }

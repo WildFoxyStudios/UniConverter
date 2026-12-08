@@ -12,6 +12,7 @@ import {
   audioBufferToWav,
   getAudioContext,
 } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function AudioVolumePage() {
   const [file, setFile] = useState<File | null>(null);
@@ -31,7 +32,7 @@ export default function AudioVolumePage() {
       const buffer = await fileToAudioBuffer(selectedFile);
       setAudioBuffer(buffer);
     } catch (err: unknown) {
-      alert('Error al leer el audio: ' + (err as Error).message);
+      notifyFailure('No se pudo leer el audio.', 'Could not read the audio file.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -81,7 +82,7 @@ export default function AudioVolumePage() {
       const wav = audioBufferToWav(boosted);
       setResultBlob(wav);
     } catch (err: unknown) {
-      alert('Error al procesar: ' + (err as Error).message);
+      notifyFailure('No se pudo procesar el archivo.', 'Could not process the file.', err);
     } finally {
       setIsProcessing(false);
     }

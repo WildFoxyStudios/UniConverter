@@ -6,6 +6,7 @@ import { ToolHeader } from '@/components/shared/ToolHeader';
 import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function PdfToTextPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -44,7 +45,7 @@ export default function PdfToTextPage() {
 
       setExtractedText(fullText.trim());
     } catch (err: unknown) {
-      alert('Error extracting text: ' + (err as Error).message);
+      notifyFailure('No se pudo extraer el texto.', 'Could not extract the text.', err);
     } finally {
       setIsProcessing(false);
       setProgress(0);

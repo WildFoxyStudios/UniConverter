@@ -16,6 +16,7 @@ import {
 import { ToolHeader } from '@/components/shared/ToolHeader';
 import { formatTime, fileToAudioBuffer, audioBufferToWav } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function VoiceRecorderPage() {
   const { lang } = useI18n();
@@ -151,7 +152,7 @@ export default function VoiceRecorderPage() {
         setDuration((d) => d + 1);
       }, 1000);
     } catch (err: unknown) {
-      alert(lang === 'es' ? 'No se pudo acceder al micrófono: ' + (err as Error).message : 'Could not access microphone: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'No se pudo acceder al micrófono: ' + (err as Error).message : 'Could not access microphone: ' + (err as Error).message);
     }
   };
 
