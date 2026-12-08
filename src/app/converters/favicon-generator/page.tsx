@@ -107,7 +107,7 @@ export default function FaviconGeneratorPage() {
   const favicon32 = result?.previewIcons.find((i) => i.name === 'favicon-32x32.png')?.url || sourceImageUrl;
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <ToolHeader
         title={lang === 'es' ? 'Generador de Favicon y App Icons' : 'Favicon & App Icon Pack Generator'}
         description={

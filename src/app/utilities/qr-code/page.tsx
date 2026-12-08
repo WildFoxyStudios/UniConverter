@@ -54,7 +54,7 @@ export default function QrCodePage() {
   const [cryptoAddress, setCryptoAddress] = useState<string>('');
   const [cryptoAmount, setCryptoAmount] = useState<string>('');
 
-  const [fgColor, setFgColor] = useState<string>('#4f46e5');
+  const [fgColor, setFgColor] = useState<string>('#111111');
   const [bgColor, setBgColor] = useState<string>('#ffffff');
   const [errorLevel, setErrorLevel] = useState<'L' | 'M' | 'Q' | 'H'>('M');
   const [margin, setMargin] = useState<number>(2);

@@ -79,14 +79,14 @@ export default function HomePage() {
     <div className="w-full">
       {/* Hero */}
       <section className="border-b border-zinc-850">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-12 sm:px-6 md:pt-20 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 md:pt-20 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-20">
           <div className="lg:col-span-6 xl:col-span-7 flex flex-col">
 
-            <h1 className="display text-[2.75rem] text-zinc-50 sm:text-6xl xl:text-[5.25rem]">
+            <h1 className="display text-[2.5rem] text-zinc-50 sm:text-6xl xl:text-[5.25rem]">
               {t('hero.title1')} <em className="italic text-indigo-400">{t('hero.title2')}</em>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
               {t('hero.subtitle')}
             </p>
           </div>
@@ -115,7 +115,7 @@ export default function HomePage() {
       </section>
 
       {/* Catalog */}
-      <section id="tools" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <section id="tools" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
         <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2 className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
@@ -189,7 +189,7 @@ export default function HomePage() {
             </button>
           </div>
         ) : grouped ? (
-          <div className="space-y-14">
+          <div className="space-y-10 sm:space-y-14">
             {CATEGORIES.map((cat) => {
               const tools = TOOLS.filter((x) => x.category === cat.id);
               return (

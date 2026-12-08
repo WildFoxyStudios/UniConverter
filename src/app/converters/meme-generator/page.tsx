@@ -155,7 +155,7 @@ export default function MemeGeneratorPage() {
       const avatarR = Math.round(headerH * 0.18);
       const avatarX = Math.round(imgW * 0.05) + avatarR;
       const avatarY = Math.round(headerH * 0.32);
-      ctx.fillStyle = '#6366f1';
+      ctx.fillStyle = '#f2652e';
       ctx.beginPath();
       ctx.arc(avatarX, avatarY, avatarR, 0, Math.PI * 2);
       ctx.fill();

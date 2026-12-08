@@ -102,7 +102,7 @@ export default function ScreenRecorderPage() {
           // Border around webcam
           ctx.save();
           ctx.lineWidth = 4;
-          ctx.strokeStyle = '#6366f1';
+          ctx.strokeStyle = '#f2652e';
           ctx.beginPath();
           ctx.roundRect(camX, camY, camW, camH, 20);
           ctx.stroke();

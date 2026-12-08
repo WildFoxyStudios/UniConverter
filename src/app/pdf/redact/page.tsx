@@ -218,7 +218,7 @@ export default function PdfRedactPage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <ToolHeader
         title={lang === 'es' ? 'Anonimizador y Censor de PDF' : 'PDF Redaction Studio'}
         description={
