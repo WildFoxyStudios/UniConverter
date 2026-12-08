@@ -30,7 +30,7 @@ export function CategoryHub({ category }: { category: ToolCategory }) {
 
       <div className="hairline-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {tools.map((tool) => (
-          <Link
+          <Link prefetch={false}
             key={tool.id}
             href={tool.path}
             className="group relative flex min-h-[9.5rem] flex-col gap-8 p-5 transition-colors duration-150 hover:!bg-zinc-900 sm:p-6"

@@ -5,12 +5,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Search, MonitorPlay, Menu, X, ChevronDown, Clock } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import { CommandMenu } from './CommandMenu';
-import { HistoryModal } from './HistoryModal';
 import { CATEGORIES, getToolsByCategory, TOOLS } from '@/lib/tools-registry';
 import { useI18n } from '@/lib/i18n/context';
 import { AppIcon } from '@/components/shared/AppIcon';
 import { ToolIcon, CategoryIcon, CATEGORY_SHORT } from '@/components/shared/ToolIcon';
+
+// Loaded on first open so the tool registry search and history UI stay out of the initial bundle.
+const CommandMenu = dynamic(() => import('./CommandMenu').then((m) => m.CommandMenu), { ssr: false });
+const HistoryModal = dynamic(() => import('./HistoryModal').then((m) => m.HistoryModal), { ssr: false });
 
 const ThemeToggle = dynamic(
   () => import('./ThemeToggle').then((m) => m.ThemeToggle),
@@ -75,7 +77,7 @@ export function Header() {
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-8">
             {/* Logo */}
-            <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="UniConverter">
+            <Link prefetch={false} href="/" className="flex shrink-0 items-center gap-2.5" aria-label="UniConverter">
               <AppIcon className="h-7 w-7" withShadow={false} />
               <span className="text-[15px] font-semibold tracking-tight text-zinc-50">UniConverter</span>
             </Link>
@@ -94,7 +96,7 @@ export function Header() {
                     onMouseEnter={() => setActiveDropdown(cat.id)}
                     onMouseLeave={() => setActiveDropdown(null)}
                   >
-                    <Link
+                    <Link prefetch={false}
                       href={`/${cat.id}`}
                       aria-current={isActive ? 'page' : undefined}
                       className={`relative flex h-14 items-center gap-1 px-3 text-[13px] transition-colors ${
@@ -111,7 +113,7 @@ export function Header() {
                         <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-xl">
                           <div className="grid max-h-[26rem] grid-cols-2 gap-px overflow-y-auto p-1.5">
                             {tools.map((tool) => (
-                              <Link
+                              <Link prefetch={false}
                                 key={tool.id}
                                 href={tool.path}
                                 className="group flex items-start gap-2.5 rounded-md p-2 transition-colors hover:bg-zinc-900"
@@ -130,7 +132,7 @@ export function Header() {
                               </Link>
                             ))}
                           </div>
-                          <Link
+                          <Link prefetch={false}
                             href={`/${cat.id}`}
                             className="flex items-center justify-between border-t border-zinc-850 px-4 py-2.5 text-xs text-zinc-400 transition-colors hover:text-zinc-50"
                           >
@@ -207,7 +209,7 @@ export function Header() {
             </div>
 
             {/* Screen Recorder quick launch */}
-            <Link
+            <Link prefetch={false}
               href="/video/screen-recorder"
               className="btn btn-primary ml-1 hidden h-8 px-3 text-xs xl:inline-flex"
               title={t('nav.screenRecord')}
@@ -242,7 +244,7 @@ export function Header() {
                 <Clock className="h-4 w-4" strokeWidth={1.75} />
                 {lang === 'es' ? 'Historial' : 'History'}
               </button>
-              <Link href="/video/screen-recorder" onClick={() => setMobileMenuOpen(false)} className="btn btn-primary h-10">
+              <Link prefetch={false} href="/video/screen-recorder" onClick={() => setMobileMenuOpen(false)} className="btn btn-primary h-10">
                 <MonitorPlay className="h-4 w-4" strokeWidth={1.75} />
                 {t('nav.screenRecord')}
               </Link>
@@ -286,7 +288,7 @@ export function Header() {
                     {isExpanded && (
                       <div className="grid grid-cols-1 gap-0.5 pb-3 sm:grid-cols-2">
                         {tools.map((tool) => (
-                          <Link
+                          <Link prefetch={false}
                             key={tool.id}
                             href={tool.path}
                             onClick={() => setMobileMenuOpen(false)}
@@ -307,10 +309,10 @@ export function Header() {
       </header>
 
       {/* Global Command Palette */}
-      <CommandMenu isOpen={isCommandOpen} onClose={() => setIsCommandOpen(false)} />
+      {isCommandOpen && <CommandMenu isOpen={isCommandOpen} onClose={() => setIsCommandOpen(false)} />}
 
       {/* Local History Modal */}
-      <HistoryModal isOpen={isHistoryOpen} onClose={() => setIsHistoryOpen(false)} />
+      {isHistoryOpen && <HistoryModal isOpen={isHistoryOpen} onClose={() => setIsHistoryOpen(false)} />}
     </>
   );
 }

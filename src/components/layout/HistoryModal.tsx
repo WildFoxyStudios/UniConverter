@@ -140,7 +140,7 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
                       </span>
                     </div>
                     <div className="flex shrink-0 items-center opacity-60 transition-opacity group-hover:opacity-100">
-                      <Link
+                      <Link prefetch={false}
                         href={item.path}
                         onClick={onClose}
                         className="btn btn-ghost btn-icon h-8 w-8"

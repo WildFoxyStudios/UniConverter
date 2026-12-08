@@ -14,7 +14,7 @@ function ToolCell({ tool, lang, showCategory = false }: { tool: ToolItem; lang: 
   const cat = CATEGORY_SHORT[tool.category];
 
   return (
-    <Link
+    <Link prefetch={false}
       href={tool.path}
       className="group relative flex gap-3.5 p-4 sm:p-5 transition-colors duration-150 hover:!bg-zinc-900 focus-visible:!bg-zinc-900 focus-visible:outline-none"
     >
@@ -99,7 +99,7 @@ export default function HomePage() {
               <ul className="divide-y divide-zinc-850 border-y border-zinc-850">
                 {shortcuts.map((s) => (
                   <li key={s.href}>
-                    <Link
+                    <Link prefetch={false}
                       href={s.href}
                       className="group flex items-center justify-between py-2.5 text-sm text-zinc-300 transition-colors hover:text-zinc-50"
                     >
@@ -200,7 +200,7 @@ export default function HomePage() {
                       <p className="mt-2 max-w-xs text-sm leading-relaxed text-zinc-500">
                         {lang === 'es' ? cat.descriptionEs : cat.description}
                       </p>
-                      <Link
+                      <Link prefetch={false}
                           href={`/${cat.id}`}
                           className="mt-4 inline-flex items-center gap-1.5 text-sm text-zinc-300 transition-colors hover:text-indigo-400"
                         >

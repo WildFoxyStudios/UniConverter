@@ -15,7 +15,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
+            <Link prefetch={false} href="/" className="inline-flex items-center gap-2.5">
               <AppIcon className="h-6 w-6" withShadow={false} />
               <span className="font-semibold tracking-tight text-zinc-50">UniConverter</span>
             </Link>
@@ -30,7 +30,7 @@ export function Footer() {
             {CATEGORIES.map((cat) => (
               <div key={cat.id}>
                 <h5 className="eyebrow sm:mb-3">
-                  <Link href={`/${cat.id}`} className="transition-colors hover:text-zinc-200">
+                  <Link prefetch={false} href={`/${cat.id}`} className="transition-colors hover:text-zinc-200">
                     {es ? cat.titleEs.replace('Herramientas de ', '') : cat.title.replace(' Tools', '')}
                   </Link>
                 </h5>
@@ -39,7 +39,7 @@ export function Footer() {
                     .slice(0, 6)
                     .map((tool) => (
                       <li key={tool.id}>
-                        <Link href={tool.path} className="line-clamp-1 text-[13px] text-zinc-400 transition-colors hover:text-zinc-50">
+                        <Link prefetch={false} href={tool.path} className="line-clamp-1 text-[13px] text-zinc-400 transition-colors hover:text-zinc-50">
                           {es ? tool.nameEs : tool.name}
                         </Link>
                       </li>
