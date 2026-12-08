@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Download, RotateCcw, CheckCircle2, ArrowRight, Share2, FileText, Music, Archive } from 'lucide-react';
 import { formatFileSize } from '@/lib/audio/audio-engine';
 import { ToolItem, TOOLS } from '@/lib/tools-registry';
@@ -9,6 +9,7 @@ import { addHistoryEntry } from '@/lib/history';
 import { saveTransferPayload } from '@/lib/transfer-bridge';
 import Link from 'next/link';
 import { track } from '@vercel/analytics';
+import { nameForBlobType } from '@/lib/browser/file-accept';
 
 interface ExportPanelProps {
   resultBlob: Blob;
@@ -21,21 +22,30 @@ interface ExportPanelProps {
 
 export function ExportPanel({
   resultBlob,
-  fileName,
+  fileName: requestedName,
   fileType,
   originalSize,
   onReset,
   suggestedTools = [],
 }: ExportPanelProps) {
   const { t, lang } = useI18n();
+  const fileName = nameForBlobType(requestedName, resultBlob.type);
   const [copied, setCopied] = useState<boolean>(false);
 
-  const downloadUrl = useMemo(() => {
-    return URL.createObjectURL(resultBlob);
+  // One object URL per result, revoked only when the result changes or the
+  // panel unmounts (not on every re-render).
+  const [downloadUrl, setDownloadUrl] = useState('');
+  useEffect(() => {
+    const url = URL.createObjectURL(resultBlob);
+    setDownloadUrl(url);
+    return () => URL.revokeObjectURL(url);
   }, [resultBlob]);
 
+  // Record each result once in the private local history.
+  const recorded = useRef<Blob | null>(null);
   useEffect(() => {
-    // Auto-record to private local history
+    if (recorded.current === resultBlob) return;
+    recorded.current = resultBlob;
     try {
       const category = (fileType === 'archive' || fileType === 'image' || fileType === 'file') ? 'utilities' : fileType;
       addHistoryEntry({
@@ -51,13 +61,10 @@ export function ExportPanel({
     } catch {
       // ignore
     }
-
-    return () => {
-      URL.revokeObjectURL(downloadUrl);
-    };
-  }, [downloadUrl, fileName, fileType, originalSize, resultBlob.size, suggestedTools]);
+  }, [resultBlob, fileName, fileType, originalSize, suggestedTools]);
 
   const handleDownload = () => {
+    if (!downloadUrl) return;
     // Custom event: tool and output type only, never the file name or contents.
     track('file_exported', {
       type: fileType,

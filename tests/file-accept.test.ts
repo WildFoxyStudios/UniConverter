@@ -15,3 +15,16 @@ describe('fileMatchesAccept', () => {
     expect(describeAccept('video/*,.mp4,.webm')).toBe('MP4, WEBM');
   });
 });
+
+import { nameForBlobType } from '@/lib/browser/file-accept';
+
+describe('nameForBlobType', () => {
+  it('fixes mismatched media extensions', () => {
+    expect(nameForBlobType('clip.mp4', 'video/webm;codecs=vp9')).toBe('clip.webm');
+    expect(nameForBlobType('clip.mov', 'video/mp4')).toBe('clip.mp4');
+    expect(nameForBlobType('photo.jpeg', 'image/jpeg')).toBe('photo.jpeg');
+    expect(nameForBlobType('report.final', 'application/pdf')).toBe('report.final');
+    expect(nameForBlobType('blob', 'audio/wav')).toBe('blob.wav');
+    expect(nameForBlobType('x.bin', '')).toBe('x.bin');
+  });
+});

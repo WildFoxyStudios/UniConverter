@@ -1,4 +1,5 @@
 // High-performance client-side Video engine using Canvas 2D and MediaRecorder API
+import { convertVideoFast } from './webcodecs-engine';
 import { GifEncoder } from './gif-encoder';
 
 export interface VideoMetadata {
@@ -65,12 +66,53 @@ export interface VideoProcessOptions {
 }
 
 /**
+ * True when every requested edit can be expressed as a WebCodecs conversion
+ * (trim, crop, rotate, flip). Speed, volume, overlays, blur and stabilisation
+ * still run through the canvas + MediaRecorder engine below.
+ */
+export function canUseFastPath(o: VideoProcessOptions): boolean {
+  const speedOk = o.speed === undefined || o.speed === 1;
+  const volumeOk = o.volume === undefined || o.volume === 1;
+  const noEffects = !o.textOverlay && !o.imageOverlay && !o.blurArea && !o.stabilize;
+  // The legacy engine crops in source coordinates before rotating; the fast
+  // engine crops after. Keep the combination on the legacy path to stay identical.
+  const transformed = !!o.rotation || !!o.flipHorizontal || !!o.flipVertical;
+  const cropOk = !(o.cropBox && transformed);
+  return speedOk && volumeOk && noEffects && cropOk;
+}
+
+async function tryFast(run: () => Promise<Blob | null>, signal?: AbortSignal): Promise<Blob | null> {
+  try {
+    return await run();
+  } catch (err) {
+    if (signal?.aborted) throw err;
+    console.warn('[video] WebCodecs path failed, using MediaRecorder fallback.', err);
+    return null;
+  }
+}
+
+/**
  * Universal client-side video processor using Canvas 2D and MediaRecorder
  */
 export async function processVideo(
   videoFile: File | Blob,
   options: VideoProcessOptions
 ): Promise<Blob> {
+  if (canUseFastPath(options)) {
+    const fast = await tryFast(() =>
+      convertVideoFast(videoFile, {
+        startSec: options.startSec,
+        endSec: options.endSec,
+        cropBox: options.cropBox,
+        rotation: options.rotation,
+        flipHorizontal: options.flipHorizontal,
+        flipVertical: options.flipVertical,
+        onProgress: options.onProgress,
+        signal: options.signal,
+      }), options.signal);
+    if (fast) return fast;
+  }
+
   return new Promise((resolve, reject) => {
     const videoUrl = URL.createObjectURL(videoFile);
     const video = document.createElement('video');
@@ -656,6 +698,22 @@ export async function transcodeVideo(
   videoFile: File | Blob,
   options: TranscodeOptions
 ): Promise<Blob> {
+  if (options.format === 'mp4' || options.format === 'webm') {
+    const heights = { '1080p': 1080, '720p': 720, '480p': 480, '360p': 360 } as const;
+    const height = options.resolution && options.resolution !== 'original' ? heights[options.resolution] : undefined;
+    const fast = await tryFast(() =>
+      convertVideoFast(videoFile, {
+        container: options.format === 'webm' ? 'webm' : 'mp4',
+        height,
+        fps: options.fps,
+        bitrate: options.bitrate,
+        muteAudio: options.muteAudio,
+        onProgress: options.onProgress,
+        signal: options.signal,
+      }), options.signal);
+    if (fast) return fast;
+  }
+
   if (options.format === 'gif') {
     return videoToGif(videoFile, {
       fps: options.fps || 15,
