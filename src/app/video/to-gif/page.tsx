@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { videoToGif, getVideoMetadata, VideoMetadata } from '@/lib/video/video-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function VideoToGifPage() {
   const { lang } = useI18n();
@@ -65,7 +66,7 @@ export default function VideoToGifPage() {
       setResultBlob(gifBlob);
     } catch (err: unknown) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al generar el GIF animado: ' + (err as Error).message : 'Error generating GIF: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al generar el GIF animado: ' + (err as Error).message : 'Error generating GIF: ' + (err as Error).message);
     } finally {
       setIsProcessing(false);
     }
@@ -305,7 +306,7 @@ export default function VideoToGifPage() {
             <button
               onClick={handleConvert}
               disabled={isProcessing}
-              className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm shadow-xl shadow-purple-600/25 transition cursor-pointer"
+              className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xl transition cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               <span>{lang === 'es' ? 'Crear GIF Animado' : 'Generate Animated GIF'}</span>

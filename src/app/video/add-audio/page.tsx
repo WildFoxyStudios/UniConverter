@@ -7,6 +7,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo } from '@/lib/video/video-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoAddAudioPage() {
   const [videoFile, setVideoFile] = useState<File | null>(null);
@@ -30,7 +31,7 @@ export default function VideoAddAudioPage() {
       });
       setResultBlob(result);
     } catch (err: unknown) {
-      alert('Error adding audio to video: ' + (err as Error).message);
+      notifyFailure('No se pudo añadir el audio al video.', 'Could not add the audio to the video.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -95,7 +96,7 @@ export default function VideoAddAudioPage() {
               </div>
               <h3 className="font-bold text-white text-sm mb-1">{lang === 'es' ? '2. Selecciona la Pista de Audio' : '2. Select Audio Track'}</h3>
               <p className="text-xs text-zinc-400 mb-4">{audioFile ? audioFile.name : 'MP3, WAV, M4A'}</p>
-              <label className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold cursor-pointer">
+              <label className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
                 {audioFile ? (lang === 'es' ? 'Cambiar Audio' : 'Change Audio') : (lang === 'es' ? 'Subir Música' : 'Upload Music')}
                 <input
                   type="file"
@@ -148,7 +149,7 @@ export default function VideoAddAudioPage() {
             <div className="flex justify-end pt-2">
               <button
                 onClick={handleProcess}
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Music className="w-4 h-4" />
                 {lang === 'es' ? 'Combinar Video y Audio' : 'Merge Video and Audio'}

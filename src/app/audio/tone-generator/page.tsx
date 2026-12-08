@@ -226,7 +226,7 @@ export default function ToneGeneratorPage() {
         }
         category="audio"
         categoryName={lang === 'es' ? 'Audio' : 'Audio'}
-        currentToolId="tone-generator"
+        currentToolId="audio-tone-generator"
       />
 
       {/* Mode Selector */}
@@ -235,7 +235,7 @@ export default function ToneGeneratorPage() {
           onClick={() => setMode('tone')}
           className={`px-6 py-2.5 rounded-2xl text-sm font-bold transition cursor-pointer ${
             mode === 'tone'
-              ? 'bg-amber-600 text-white shadow-lg shadow-amber-600/25 scale-105'
+              ? 'bg-amber-600 text-white shadow-lg scale-105'
               : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
           }`}
         >
@@ -245,7 +245,7 @@ export default function ToneGeneratorPage() {
           onClick={() => setMode('noise')}
           className={`px-6 py-2.5 rounded-2xl text-sm font-bold transition cursor-pointer ${
             mode === 'noise'
-              ? 'bg-amber-600 text-white shadow-lg shadow-amber-600/25 scale-105'
+              ? 'bg-amber-600 text-white shadow-lg scale-105'
               : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
           }`}
         >
@@ -284,8 +284,8 @@ export default function ToneGeneratorPage() {
               onClick={togglePlayback}
               className={`flex items-center gap-2.5 px-8 py-3.5 rounded-2xl text-sm font-bold shadow-xl transition cursor-pointer ${
                 isPlaying
-                  ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-rose-600/30'
-                  : 'bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white shadow-amber-600/30'
+                  ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                  : 'bg-indigo-600 hover:bg-indigo-700 text-white'
               }`}
             >
               {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 fill-white" />}

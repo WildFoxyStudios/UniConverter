@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function ExcelToPdfPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -109,7 +110,7 @@ export default function ExcelToPdfPage() {
       setResultBlob(blob);
       setProgress(100);
     } catch (err: unknown) {
-      alert('Error converting spreadsheet to PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo convertir la hoja de cálculo a PDF.', 'Could not convert the spreadsheet to PDF.', err);
     } finally {
       setIsProcessing(false);
     }

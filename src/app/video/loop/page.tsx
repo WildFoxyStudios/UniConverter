@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo } from '@/lib/video/video-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoLoopPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -34,7 +35,7 @@ export default function VideoLoopPage() {
       });
       setResultBlob(processed);
     } catch (err: unknown) {
-      alert('Error creating video loop: ' + (err as Error).message);
+      notifyFailure('No se pudo crear el bucle.', 'Could not create the loop.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -119,7 +120,7 @@ export default function VideoLoopPage() {
 
             <button
               onClick={handleProcess}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <Repeat className="w-4 h-4" />
               {lang === 'es' ? `Exportar Video con Bucle (${loopCount}x)` : `Export Looped Video (${loopCount}x)`}

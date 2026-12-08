@@ -12,6 +12,7 @@ import {
   audioBufferToWav,
   formatTime,
 } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function AudioCutterPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -38,7 +39,7 @@ export default function AudioCutterPage() {
       setEndTime(buffer.duration);
       setProgress(100);
     } catch (err: unknown) {
-      alert('Error al leer el archivo de audio: ' + (err as Error).message);
+      notifyFailure('No se pudo leer el audio.', 'Could not read the audio file.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -55,7 +56,7 @@ export default function AudioCutterPage() {
       setProgress(100);
       setResultBlob(wavBlob);
     } catch (err: unknown) {
-      alert('Error al procesar el audio: ' + (err as Error).message);
+      notifyFailure('No se pudo procesar el audio.', 'Could not process the audio.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -116,8 +117,8 @@ export default function AudioCutterPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="audio/*,.mp3,.wav,.ogg,.aac,.flac,.m4a"
-            title="Selecciona o arrastra una canción o audio"
-            subtitle="Compatible con MP3, WAV, M4A, FLAC, OGG y AAC"
+            title={{ es: 'Selecciona o arrastra una canción o audio', en: 'Choose or drop a song or audio file' }}
+            subtitle={{ es: 'Compatible con MP3, WAV, M4A, FLAC, OGG y AAC', en: 'MP3, WAV, M4A, FLAC, OGG and AAC' }}
             icon="audio"
           />
         </div>
@@ -226,7 +227,7 @@ export default function AudioCutterPage() {
 
             <button
               onClick={handleCut}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 hover:from-amber-400 hover:to-pink-400 text-white font-bold text-sm shadow-lg shadow-amber-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Scissors className="w-4 h-4" />
               Guardar Audio Recortado

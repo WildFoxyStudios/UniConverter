@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { PDFDocument } from 'pdf-lib';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function PdfUnlockPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -32,7 +33,7 @@ export default function PdfUnlockPage() {
       const blob = new Blob([unprotectedBytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error unlocking PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo desbloquear el PDF.', 'Could not unlock the PDF.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -112,7 +113,7 @@ export default function PdfUnlockPage() {
           <div className="flex justify-end pt-2">
             <button
               onClick={handleUnlock}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 via-pink-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold text-sm shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <Unlock className="w-4 h-4" />
               {lang === 'es' ? 'Desbloquear PDF y Descargar' : 'Unlock PDF & Download'}

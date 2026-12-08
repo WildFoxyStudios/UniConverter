@@ -19,6 +19,7 @@ import {
   BarcodeOptions,
 } from '@/lib/utilities/barcode-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function BarcodeGeneratorPage() {
   const { lang } = useI18n();
@@ -73,7 +74,7 @@ export default function BarcodeGeneratorPage() {
       a.click();
       URL.revokeObjectURL(url);
     } catch (err: unknown) {
-      alert((err as Error).message);
+      notify.error(err);
     } finally {
       setIsExportingPng(false);
     }
@@ -120,8 +121,8 @@ export default function BarcodeGeneratorPage() {
               className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white font-bold"
             >
               <option value="CODE128">Code 128 (Universal)</option>
-              <option value="EAN13">EAN-13 (Comercial 13 dígitos)</option>
-              <option value="UPCA">UPC-A (Retail 12 dígitos)</option>
+              <option value="EAN13">{lang === 'es' ? 'EAN-13 (Comercial, 13 dígitos)' : 'EAN-13 (Retail, 13 digits)'}</option>
+              <option value="UPCA">{lang === 'es' ? 'UPC-A (Comercial, 12 dígitos)' : 'UPC-A (Retail, 12 digits)'}</option>
               <option value="CODE39">Code 39 (Industrial)</option>
             </select>
           </div>
@@ -259,7 +260,7 @@ export default function BarcodeGeneratorPage() {
             <button
               onClick={handleDownloadPng}
               disabled={isExportingPng}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg shadow-blue-500/25 flex items-center gap-2 transition cursor-pointer touch-manipulation min-h-[44px]"
+              className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-lg flex items-center gap-2 transition cursor-pointer touch-manipulation min-h-[44px]"
             >
               <Download className="w-4 h-4" />
               {isExportingPng ? (lang === 'es' ? 'Renderizando...' : 'Rendering...') : (lang === 'es' ? 'Descargar PNG' : 'Download PNG')}

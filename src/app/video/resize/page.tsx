@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo, getVideoMetadata, VideoMetadata } from '@/lib/video/video-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoResizePage() {
   const [file, setFile] = useState<File | null>(null);
@@ -47,7 +48,7 @@ export default function VideoResizePage() {
       });
       setResultBlob(resized);
     } catch (err: unknown) {
-      alert('Error resizing video: ' + (err as Error).message);
+      notifyFailure('No se pudo redimensionar el video.', 'Could not resize the video.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -143,7 +144,7 @@ export default function VideoResizePage() {
           <div className="flex justify-end pt-2">
             <button
               onClick={handleResize}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <Maximize className="w-4 h-4" />
               {lang === 'es' ? `Escalar a ${targetResolution.width} × ${targetResolution.height}` : `Resize to ${targetResolution.width} × ${targetResolution.height}`}

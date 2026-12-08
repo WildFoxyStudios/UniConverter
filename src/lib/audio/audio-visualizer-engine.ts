@@ -24,7 +24,7 @@ export const VISUALIZER_THEME_PALETTES: Record<VisualizerTheme, { primary: strin
   },
   sunset: {
     primary: '#f43f5e',
-    secondary: '#ec4899',
+    secondary: '#f2652e',
     glow: 'rgba(244, 63, 94, 0.6)',
   },
   cyberpunk: {

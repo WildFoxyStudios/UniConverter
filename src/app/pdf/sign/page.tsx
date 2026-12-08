@@ -9,6 +9,7 @@ import { ExportPanel } from '@/components/shared/ExportPanel';
 import { signPdfWithImage, signPdfWithText } from '@/lib/pdf/pdf-sign-engine';
 import { useI18n } from '@/lib/i18n/context';
 import { PDFDocument } from 'pdf-lib';
+import { notify } from '@/lib/ui/notify';
 
 type SignMode = 'draw' | 'upload' | 'type';
 
@@ -130,7 +131,7 @@ export default function SignPdfPage() {
 
       if (signMode === 'draw') {
         if (!canvasRef.current || !hasDrawn) {
-          alert(lang === 'es' ? 'Por favor dibuja tu firma antes de estampar' : 'Please draw your signature first');
+          notify.warn(lang === 'es' ? 'Por favor dibuja tu firma antes de estampar' : 'Please draw your signature first');
           setIsProcessing(false);
           return;
         }
@@ -138,7 +139,7 @@ export default function SignPdfPage() {
         pngBytes = await fetch(pngDataUrl).then((r) => r.arrayBuffer());
       } else if (signMode === 'upload') {
         if (!uploadedSigUrl) {
-          alert(lang === 'es' ? 'Por favor sube una imagen de firma' : 'Please upload a signature image');
+          notify.warn(lang === 'es' ? 'Por favor sube una imagen de firma' : 'Please upload a signature image');
           setIsProcessing(false);
           return;
         }
@@ -195,7 +196,7 @@ export default function SignPdfPage() {
       setOutputFileName(`${base}_signed.pdf`);
     } catch (err) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al firmar PDF: ' + (err as Error).message : 'Failed to sign PDF: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al firmar PDF: ' + (err as Error).message : 'Failed to sign PDF: ' + (err as Error).message);
     } finally {
       setIsProcessing(false);
     }
@@ -487,7 +488,7 @@ export default function SignPdfPage() {
             {/* Submit Action */}
             <button
               onClick={handleSignPdf}
-              className="w-full mt-4 py-3.5 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold text-sm shadow-xl shadow-rose-600/25 flex items-center justify-center gap-2 cursor-pointer transition hover:scale-[1.01]"
+              className="w-full mt-4 py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xl flex items-center justify-center gap-2 cursor-pointer transition hover:scale-[1.01]"
             >
               <PenTool className="w-4 h-4" />
               <span>{lang === 'es' ? 'Estampar Firma y Generar PDF' : 'Stamp Signature & Download PDF'}</span>

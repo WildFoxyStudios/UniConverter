@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo } from '@/lib/video/video-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoRotatePage() {
   const [file, setFile] = useState<File | null>(null);
@@ -53,7 +54,7 @@ export default function VideoRotatePage() {
       setResultBlob(rotated);
     } catch (err: unknown) {
       if ((err as Error).message !== 'Operación cancelada') {
-        alert('Error al rotar el video: ' + (err as Error).message);
+        notifyFailure('No se pudo rotar el video.', 'Could not rotate the video.', err);
       }
     } finally {
       setIsProcessing(false);
@@ -115,8 +116,8 @@ export default function VideoRotatePage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="video/*,.mp4,.webm,.mov"
-            title="Selecciona o arrastra el video para rotar"
-            subtitle="Gira videos grabados en orientación incorrecta"
+            title={{ es: 'Selecciona o arrastra el video para rotar', en: 'Choose or drop a video to rotate' }}
+            subtitle={{ es: 'Gira videos grabados en orientación incorrecta', en: 'Fix videos recorded in the wrong orientation' }}
             icon="video"
           />
         </div>
@@ -205,7 +206,7 @@ export default function VideoRotatePage() {
 
             <button
               onClick={handleProcess}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-purple-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <RotateCw className="w-4 h-4" />
               Guardar Video Rotado

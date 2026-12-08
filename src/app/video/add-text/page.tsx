@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo } from '@/lib/video/video-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoAddTextPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -53,7 +54,7 @@ export default function VideoAddTextPage() {
       setResultBlob(processed);
     } catch (err: unknown) {
       if ((err as Error).message !== 'Operación cancelada') {
-        alert('Error al añadir texto: ' + (err as Error).message);
+        notifyFailure('No se pudo añadir el texto.', 'Could not add the text.', err);
       }
     } finally {
       setIsProcessing(false);
@@ -112,8 +113,8 @@ export default function VideoAddTextPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="video/*,.mp4,.webm,.mov"
-            title="Selecciona o arrastra el video para añadir texto"
-            subtitle="Títulos, subtítulos y marcas de agua sobre el video"
+            title={{ es: 'Selecciona o arrastra el video para añadir texto', en: 'Choose or drop a video to add text' }}
+            subtitle={{ es: 'Títulos, subtítulos y marcas de agua sobre el video', en: 'Titles, captions and watermarks on top of the video' }}
             icon="video"
           />
         </div>
@@ -206,7 +207,7 @@ export default function VideoAddTextPage() {
 
             <button
               onClick={handleProcess}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-purple-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Type className="w-4 h-4" />
               Incrustar Texto y Guardar

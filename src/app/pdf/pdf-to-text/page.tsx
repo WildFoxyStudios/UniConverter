@@ -1,11 +1,13 @@
 'use client';
 
+import { loadPdfjs } from '@/lib/pdf/pdfjs';
 import React, { useState } from 'react';
 import { FileCode, Copy, Check, Download, RotateCcw } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
 import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function PdfToTextPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -22,8 +24,7 @@ export default function PdfToTextPage() {
 
     try {
       const buffer = await selectedFile.arrayBuffer();
-      const pdfjs = await import('pdfjs-dist');
-      pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+      const pdfjs = await loadPdfjs();
 
       const loadingTask = pdfjs.getDocument({ data: new Uint8Array(buffer) });
       const pdf = await loadingTask.promise;
@@ -44,7 +45,7 @@ export default function PdfToTextPage() {
 
       setExtractedText(fullText.trim());
     } catch (err: unknown) {
-      alert('Error extracting text: ' + (err as Error).message);
+      notifyFailure('No se pudo extraer el texto.', 'Could not extract the text.', err);
     } finally {
       setIsProcessing(false);
       setProgress(0);
@@ -121,7 +122,7 @@ export default function PdfToTextPage() {
 
               <button
                 onClick={downloadTextFile}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-md shadow-rose-600/20"
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-md"
               >
                 <Download className="w-3.5 h-3.5" />
                 {lang === 'es' ? 'Descargar TXT' : 'Download TXT'}

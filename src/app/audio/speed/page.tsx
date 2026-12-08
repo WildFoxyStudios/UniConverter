@@ -11,6 +11,7 @@ import {
   audioBufferToWav,
   getAudioContext,
 } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function AudioSpeedPitchPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -29,7 +30,7 @@ export default function AudioSpeedPitchPage() {
       const buffer = await fileToAudioBuffer(selectedFile);
       setAudioBuffer(buffer);
     } catch (err: unknown) {
-      alert('Error al leer el audio: ' + (err as Error).message);
+      notifyFailure('No se pudo leer el audio.', 'Could not read the audio file.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -79,7 +80,7 @@ export default function AudioSpeedPitchPage() {
       const wav = audioBufferToWav(rendered);
       setResultBlob(wav);
     } catch (err: unknown) {
-      alert('Error al exportar: ' + (err as Error).message);
+      notifyFailure('No se pudo exportar.', 'Export failed.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -120,8 +121,8 @@ export default function AudioSpeedPitchPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="audio/*,.mp3,.wav,.ogg,.aac,.flac,.m4a"
-            title="Selecciona o arrastra el audio para cambiar velocidad"
-            subtitle="Modifica la velocidad de reproducción"
+            title={{ es: 'Selecciona o arrastra el audio para cambiar velocidad', en: 'Choose or drop audio to change its speed' }}
+            subtitle={{ es: 'Modifica la velocidad de reproducción', en: 'Change the playback speed' }}
             icon="audio"
           />
         </div>
@@ -148,7 +149,7 @@ export default function AudioSpeedPitchPage() {
             <div className="flex items-center gap-3 w-full sm:w-auto">
               <button
                 onClick={togglePlay}
-                className="w-12 h-12 rounded-2xl bg-amber-500 hover:bg-amber-400 text-black font-bold flex items-center justify-center shadow-lg shadow-amber-500/25 cursor-pointer"
+                className="w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold flex items-center justify-center shadow-lg cursor-pointer"
               >
                 {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
               </button>
@@ -165,7 +166,7 @@ export default function AudioSpeedPitchPage() {
 
               <button
                 onClick={handleExport}
-                className="flex-1 sm:flex-none px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 hover:from-amber-400 hover:to-pink-400 text-white font-bold text-sm shadow-lg shadow-amber-500/25 transition-all cursor-pointer"
+                className="flex-1 sm:flex-none px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg transition-all cursor-pointer"
               >
                 Guardar a {speed.toFixed(2)}x
               </button>

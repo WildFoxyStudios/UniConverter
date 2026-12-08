@@ -256,7 +256,7 @@ export default function AudioVisualizerPage() {
   const canvasHeight = aspectRatio === '16:9' ? 720 : 800;
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <ToolHeader
         title={lang === 'es' ? 'Visualizador de Audio a Vídeo' : 'Audio Waveform Visualizer to Video'}
         description={
@@ -323,7 +323,7 @@ export default function AudioVisualizerPage() {
             <button
               type="button"
               onClick={togglePlay}
-              className="w-12 h-12 rounded-2xl bg-teal-500 hover:bg-teal-400 text-zinc-950 flex items-center justify-center font-bold shadow-lg transition-all"
+              className="w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center font-bold shadow-lg transition-all"
             >
               {isPlaying ? <Pause className="w-6 h-6 fill-current" /> : <Play className="w-6 h-6 fill-current ml-0.5" />}
             </button>
@@ -491,7 +491,7 @@ export default function AudioVisualizerPage() {
             <button
               type="button"
               onClick={handleExportVideo}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-zinc-950 font-bold text-sm shadow-xl shadow-teal-500/20 transition-all"
+              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xl transition-all"
             >
               <Video className="w-5 h-5" />
               <span>{lang === 'es' ? 'Generar y Exportar Vídeo' : 'Render & Export Video'}</span>

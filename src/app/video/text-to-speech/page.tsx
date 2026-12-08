@@ -6,6 +6,7 @@ import { ToolHeader } from '@/components/shared/ToolHeader';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure, notifyHint } from '@/lib/ui/notify';
 
 export default function TextToSpeechPage() {
   const [text, setText] = useState<string>(
@@ -41,7 +42,7 @@ export default function TextToSpeechPage() {
 
   const handleSpeak = () => {
     if (typeof window === 'undefined' || !window.speechSynthesis) {
-      alert('Speech synthesis not supported in this browser.');
+      notifyHint('Este navegador no admite síntesis de voz.', 'This browser does not support speech synthesis.');
       return;
     }
 
@@ -122,7 +123,7 @@ export default function TextToSpeechPage() {
       setProgress(100);
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error generating audio: ' + (err as Error).message);
+      notifyFailure('No se pudo generar el audio.', 'Could not generate the audio.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -235,7 +236,7 @@ export default function TextToSpeechPage() {
               <button
                 onClick={handleGenerateAudio}
                 disabled={!text.trim() || isProcessing}
-                className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 disabled:opacity-50 text-white font-medium rounded-xl shadow-lg transition cursor-pointer"
+                className="flex items-center gap-2 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-medium rounded-xl shadow-lg transition cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Export Voice Audio</span>

@@ -1,5 +1,6 @@
 'use client';
 
+import { loadPdfjs } from '@/lib/pdf/pdfjs';
 import React, { useState } from 'react';
 import { Image, Download, RotateCcw, Archive } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
@@ -8,6 +9,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import JSZip from 'jszip';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 interface RenderedPageItem {
   pageNumber: number;
@@ -31,8 +33,7 @@ export default function PdfToImgPage() {
 
     try {
       const buffer = await selectedFile.arrayBuffer();
-      const pdfjs = await import('pdfjs-dist');
-      pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+      const pdfjs = await loadPdfjs();
 
       const loadingTask = pdfjs.getDocument({ data: new Uint8Array(buffer) });
       const pdf = await loadingTask.promise;
@@ -71,7 +72,7 @@ export default function PdfToImgPage() {
 
       setPages(renderedPages);
     } catch (err: unknown) {
-      alert('Error rendering PDF pages: ' + (err as Error).message);
+      notifyFailure('No se pudieron renderizar las páginas.', 'Could not render the PDF pages.', err);
     } finally {
       setIsProcessing(false);
       setProgress(0);
@@ -91,7 +92,7 @@ export default function PdfToImgPage() {
       const zipBlob = await zip.generateAsync({ type: 'blob' });
       setResultZipBlob(zipBlob);
     } catch (err: unknown) {
-      alert('Error creating zip: ' + (err as Error).message);
+      notifyFailure('No se pudo crear el ZIP.', 'Could not create the ZIP file.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -152,7 +153,7 @@ export default function PdfToImgPage() {
 
             <button
               onClick={handleDownloadAllZip}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-bold text-xs shadow-md shadow-rose-600/20 flex items-center gap-2 cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md flex items-center gap-2 cursor-pointer"
             >
               <Archive className="w-4 h-4" />
               {lang === 'es' ? 'Descargar Todas en ZIP' : 'Download All as ZIP'}

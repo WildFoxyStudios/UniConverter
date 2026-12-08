@@ -134,7 +134,7 @@ export default function PasswordGeneratorPage() {
               className={`flex-1 sm:flex-none px-6 py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer touch-manipulation min-h-[44px] ${
                 copied
                   ? 'bg-emerald-500 text-black'
-                  : 'bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-500/25'
+                  : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg'
               }`}
             >
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -208,7 +208,7 @@ export default function PasswordGeneratorPage() {
                     onChange={(e) => setPwdOptions({ ...pwdOptions, useUpper: e.target.checked })}
                     className="accent-blue-500 rounded"
                   />
-                  ABC (Mayúsculas)
+                  {lang === 'es' ? 'ABC (Mayúsculas)' : 'ABC (Uppercase)'}
                 </label>
                 <label className="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 cursor-pointer text-xs text-zinc-300">
                   <input
@@ -217,7 +217,7 @@ export default function PasswordGeneratorPage() {
                     onChange={(e) => setPwdOptions({ ...pwdOptions, useLower: e.target.checked })}
                     className="accent-blue-500 rounded"
                   />
-                  abc (Minúsculas)
+                  {lang === 'es' ? 'abc (Minúsculas)' : 'abc (Lowercase)'}
                 </label>
                 <label className="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 cursor-pointer text-xs text-zinc-300">
                   <input
@@ -226,7 +226,7 @@ export default function PasswordGeneratorPage() {
                     onChange={(e) => setPwdOptions({ ...pwdOptions, useNumbers: e.target.checked })}
                     className="accent-blue-500 rounded"
                   />
-                  123 (Números)
+                  {lang === 'es' ? '123 (Números)' : '123 (Numbers)'}
                 </label>
                 <label className="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 cursor-pointer text-xs text-zinc-300">
                   <input
@@ -235,7 +235,7 @@ export default function PasswordGeneratorPage() {
                     onChange={(e) => setPwdOptions({ ...pwdOptions, useSymbols: e.target.checked })}
                     className="accent-blue-500 rounded"
                   />
-                  !@#$ (Símbolos)
+                  {lang === 'es' ? '!@#$ (Símbolos)' : '!@#$ (Symbols)'}
                 </label>
                 <label className="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 cursor-pointer text-xs text-zinc-300 col-span-2 sm:col-span-2">
                   <input
@@ -322,9 +322,9 @@ export default function PasswordGeneratorPage() {
                     }
                     className="bg-zinc-800 border border-zinc-700 rounded-lg px-2 py-1 text-white text-xs font-mono"
                   >
-                    <option value="-">- (Guión)</option>
+                    <option value="-">{lang === 'es' ? '- (Guion)' : '- (Hyphen)'}</option>
                     <option value=".">. (Punto)</option>
-                    <option value="_">_ (Guión bajo)</option>
+                    <option value="_">{lang === 'es' ? '_ (Guion bajo)' : '_ (Underscore)'}</option>
                     <option value=" ">Espacio</option>
                   </select>
                 </div>

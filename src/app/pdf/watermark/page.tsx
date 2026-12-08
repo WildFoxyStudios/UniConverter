@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { watermarkPdf } from '@/lib/pdf/pdf-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function PdfWatermarkPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -34,7 +35,7 @@ export default function PdfWatermarkPage() {
       const blob = new Blob([stamped as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error al añadir marca de agua: ' + (err as Error).message);
+      notifyFailure('No se pudo añadir la marca de agua.', 'Could not add the watermark.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -71,8 +72,8 @@ export default function PdfWatermarkPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="application/pdf,.pdf"
-            title="Selecciona o arrastra el documento PDF"
-            subtitle="Estampa sellos de texto diagonal en todas las páginas"
+            title={{ es: 'Selecciona o arrastra el documento PDF', en: 'Choose or drop the PDF' }}
+            subtitle={{ es: 'Estampa sellos de texto diagonal en todas las páginas', en: 'Stamp diagonal text on every page' }}
             icon="pdf"
           />
         </div>
@@ -171,7 +172,7 @@ export default function PdfWatermarkPage() {
           <div className="flex justify-end pt-2">
             <button
               onClick={handleWatermark}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 via-pink-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold text-sm shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <Stamp className="w-4 h-4" />
               Estampar Marca de Agua y Guardar

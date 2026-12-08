@@ -9,6 +9,7 @@ import { ExportPanel } from '@/components/shared/ExportPanel';
 import { mergeVideos } from '@/lib/video/video-engine';
 import { formatFileSize } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function MergeVideosPage() {
   const [videoFiles, setVideoFiles] = useState<{ id: string; file: File; url: string; name: string; size: number }[]>([]);
@@ -65,7 +66,7 @@ export default function MergeVideosPage() {
       );
       setResultBlob(mergedBlob);
     } catch (err: unknown) {
-      alert('Error merging videos: ' + (err as Error).message);
+      notifyFailure('No se pudieron unir los videos.', 'Could not merge the videos.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -132,7 +133,7 @@ export default function MergeVideosPage() {
               <button
                 onClick={handleMerge}
                 disabled={videoFiles.length < 2 || isProcessing}
-                className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 disabled:opacity-50 text-white font-medium rounded-xl shadow-lg transition cursor-pointer"
+                className="flex items-center gap-2 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-medium rounded-xl shadow-lg transition cursor-pointer"
               >
                 <Layers className="w-4 h-4" />
                 <span>Merge {videoFiles.length} Videos</span>

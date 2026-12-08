@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo } from '@/lib/video/video-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoSpeedPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -51,7 +52,7 @@ export default function VideoSpeedPage() {
       setResultBlob(processed);
     } catch (err: unknown) {
       if ((err as Error).message !== 'Operación cancelada') {
-        alert('Error al cambiar velocidad: ' + (err as Error).message);
+        notifyFailure('No se pudo cambiar la velocidad.', 'Could not change the speed.', err);
       }
     } finally {
       setIsProcessing(false);
@@ -113,8 +114,8 @@ export default function VideoSpeedPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="video/*,.mp4,.webm,.mov"
-            title="Selecciona o arrastra el video para modificar su velocidad"
-            subtitle="Cámara rápida o cámara lenta con previsualización en vivo"
+            title={{ es: 'Selecciona o arrastra el video para modificar su velocidad', en: 'Choose or drop a video to change its speed' }}
+            subtitle={{ es: 'Cámara rápida o cámara lenta con previsualización en vivo', en: 'Fast or slow motion with a live preview' }}
             icon="video"
           />
         </div>
@@ -151,7 +152,7 @@ export default function VideoSpeedPage() {
 
             <button
               onClick={togglePlay}
-              className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer hover:scale-105"
+              className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer"
             >
               {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-1" />}
             </button>
@@ -195,7 +196,7 @@ export default function VideoSpeedPage() {
 
             <button
               onClick={handleProcess}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-purple-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Gauge className="w-4 h-4" />
               Guardar a {speed}x

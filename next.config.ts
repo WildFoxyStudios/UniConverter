@@ -3,6 +3,10 @@ import { buildContentSecurityPolicy } from './src/lib/security/content-security-
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['127.0.0.1'],
+  // Tailwind output is small; inlining it removes the render-blocking stylesheet request
+  experimental: {
+    inlineCss: true,
+  },
   async headers() {
     return [
       {

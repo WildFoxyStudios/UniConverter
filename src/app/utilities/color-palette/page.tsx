@@ -24,6 +24,7 @@ import {
   getContrastTextColor,
 } from '@/lib/image/color-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function ColorPalettePage() {
   const { lang } = useI18n();
@@ -85,7 +86,7 @@ export default function ColorPalettePage() {
         // User cancelled eyedropper
       }
     } else {
-      alert(lang === 'es' ? 'Haz clic directamente sobre la imagen para seleccionar un color puntual.' : 'Click directly on the image to sample a spot color.');
+      notify.warn(lang === 'es' ? 'Haz clic directamente sobre la imagen para seleccionar un color puntual.' : 'Click directly on the image to sample a spot color.');
     }
   };
 

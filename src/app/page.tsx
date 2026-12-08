@@ -1,351 +1,258 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import {
-  Sparkles,
-  Search,
-  Lock,
-  Zap,
-  ArrowRight,
-  Film,
-  Music,
-  FileText,
-  Repeat,
-  Sliders,
-  Scissors,
-  Split,
-  MonitorPlay,
-  RotateCw,
-  Crop,
-  Layers,
-  Archive,
-  Volume2,
-  Mic,
-  Maximize,
-  FlipHorizontal,
-  Activity,
-  Minimize2,
-  Unlock,
-  Image,
-  FileCode,
-  ShieldCheck,
-  ShieldAlert,
-  Globe,
-  Code2,
-  Subtitles,
-  Speech,
-  FileVideo,
-  FileAudio,
-  Radio,
-  AudioLines,
-  AudioWaveform,
-  EyeOff,
-  Wand2,
-  FileJson,
-  Binary,
-  Camera,
-  Type,
-  Gauge,
-  RotateCcw,
-  MicOff,
-  FilePlus,
-  ImagePlus,
-  Stamp,
-  Hash,
-  LayoutGrid,
-  FileUp,
-  FileSpreadsheet,
-  Table,
-  PenTool,
-  QrCode,
-  Palette,
-  GitCompare,
-  KeyRound,
-  Barcode,
-  Eraser,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Search, X } from 'lucide-react';
 import { SmartDropzone } from '@/components/shared/SmartDropzone';
-import { CATEGORIES, TOOLS, ToolCategory } from '@/lib/tools-registry';
+import { CATEGORIES, TOOLS, ToolCategory, ToolItem } from '@/lib/tools-registry';
 import { useI18n } from '@/lib/i18n/context';
-import { AppIcon } from '@/components/shared/AppIcon';
+import { ToolIcon, CATEGORY_SHORT } from '@/components/shared/ToolIcon';
+
+function ToolCell({
+  tool,
+  lang,
+  showCategory = false,
+  className = '',
+}: {
+  tool: ToolItem;
+  lang: string;
+  showCategory?: boolean;
+  className?: string;
+}) {
+  const name = lang === 'es' ? tool.nameEs : tool.name;
+  const desc = lang === 'es' ? tool.descriptionEs : tool.description;
+  const cat = CATEGORY_SHORT[tool.category];
+
+  return (
+    <Link prefetch={false}
+      href={tool.path}
+      className={`group relative flex gap-3.5 p-4 sm:p-5 transition-colors duration-150 hover:!bg-zinc-900 focus-visible:!bg-zinc-900 focus-visible:outline-none ${className}`}
+    >
+      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-zinc-800 text-zinc-400 transition-colors group-hover:border-zinc-700 group-hover:text-indigo-400">
+        <ToolIcon name={tool.icon} className="h-4 w-4" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center gap-2">
+          <span className="truncate text-sm font-medium text-zinc-100">{name}</span>
+          {tool.badge && (
+            <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+              {tool.badge}
+            </span>
+          )}
+        </span>
+        <span className="mt-1 line-clamp-2 block text-[13px] leading-snug text-zinc-500">{desc}</span>
+        {showCategory && (
+          <span className="mt-2 block font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+            {lang === 'es' ? cat.es : cat.en}
+          </span>
+        )}
+      </span>
+      <ArrowUpRight className="absolute right-4 top-4 h-3.5 w-3.5 text-zinc-600 opacity-0 transition-all duration-150 group-hover:opacity-100 group-hover:text-zinc-300" />
+    </Link>
+  );
+}
+
+const MOBILE_PREVIEW = 5;
 
 export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState<ToolCategory | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const { lang, t } = useI18n();
 
-  const filteredTools = TOOLS.filter((t) => {
-    const matchesCat = selectedCategory === 'all' || t.category === selectedCategory;
-    const query = searchQuery.toLowerCase().trim();
-    if (!query) return matchesCat;
+  const query = searchQuery.toLowerCase().trim();
 
-    const matchesQuery =
-      t.name.toLowerCase().includes(query) ||
-      t.nameEs.toLowerCase().includes(query) ||
-      t.description.toLowerCase().includes(query) ||
-      t.descriptionEs.toLowerCase().includes(query) ||
-      t.keywords.some((k) => k.toLowerCase().includes(query));
+  const filteredTools = useMemo(
+    () =>
+      TOOLS.filter((tool) => {
+        const matchesCat = selectedCategory === 'all' || tool.category === selectedCategory;
+        if (!query) return matchesCat;
+        const matchesQuery =
+          tool.name.toLowerCase().includes(query) ||
+          tool.nameEs.toLowerCase().includes(query) ||
+          tool.description.toLowerCase().includes(query) ||
+          tool.descriptionEs.toLowerCase().includes(query) ||
+          tool.keywords.some((k) => k.toLowerCase().includes(query));
+        return matchesCat && matchesQuery;
+      }),
+    [selectedCategory, query]
+  );
 
-    return matchesCat && matchesQuery;
-  });
+  const grouped = selectedCategory === 'all' && !query;
 
-  const getToolIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Film': return <Film className="w-5 h-5" />;
-      case 'Scissors': return <Scissors className="w-5 h-5" />;
-      case 'Crop': return <Crop className="w-5 h-5" />;
-      case 'RotateCw': return <RotateCw className="w-5 h-5" />;
-      case 'FlipHorizontal': return <FlipHorizontal className="w-5 h-5" />;
-      case 'Maximize': return <Maximize className="w-5 h-5" />;
-      case 'Volume2': return <Volume2 className="w-5 h-5" />;
-      case 'MonitorPlay': return <MonitorPlay className="w-5 h-5" />;
-      case 'Camera': return <Camera className="w-5 h-5" />;
-      case 'Layers': return <Layers className="w-5 h-5" />;
-      case 'Sliders': return <Sliders className="w-5 h-5" />;
-      case 'Activity': return <Activity className="w-5 h-5" />;
-      case 'Mic': return <Mic className="w-5 h-5" />;
-      case 'Split': return <Split className="w-5 h-5" />;
-      case 'Minimize2': return <Minimize2 className="w-5 h-5" />;
-      case 'Unlock': return <Unlock className="w-5 h-5" />;
-      case 'Lock': return <Lock className="w-5 h-5" />;
-      case 'Image': return <Image className="w-5 h-5" />;
-      case 'ImagePlus': return <ImagePlus className="w-5 h-5" />;
-      case 'FileCode': return <FileCode className="w-5 h-5" />;
-      case 'Archive': return <Archive className="w-5 h-5" />;
-      case 'Repeat': return <Repeat className="w-5 h-5" />;
-      case 'ShieldCheck': return <ShieldCheck className="w-5 h-5" />;
-      case 'ShieldAlert': return <ShieldAlert className="w-5 h-5" />;
-      case 'Globe': return <Globe className="w-5 h-5" />;
-      case 'Code2': return <Code2 className="w-5 h-5" />;
-      case 'FileText': return <FileText className="w-5 h-5" />;
-      case 'Subtitles': return <Subtitles className="w-5 h-5" />;
-      case 'Speech': return <Speech className="w-5 h-5" />;
-      case 'FileVideo': return <FileVideo className="w-5 h-5" />;
-      case 'FileAudio': return <FileAudio className="w-5 h-5" />;
-      case 'Radio': return <Radio className="w-5 h-5" />;
-      case 'AudioLines': return <AudioLines className="w-5 h-5" />;
-      case 'AudioWaveform': return <AudioWaveform className="w-5 h-5" />;
-      case 'EyeOff': return <EyeOff className="w-5 h-5" />;
-      case 'Wand2': return <Wand2 className="w-5 h-5" />;
-      case 'FileJson': return <FileJson className="w-5 h-5" />;
-      case 'Binary': return <Binary className="w-5 h-5" />;
-      case 'Type': return <Type className="w-5 h-5" />;
-      case 'Gauge': return <Gauge className="w-5 h-5" />;
-      case 'RotateCcw': return <RotateCcw className="w-5 h-5" />;
-      case 'MicOff': return <MicOff className="w-5 h-5" />;
-      case 'FilePlus': return <FilePlus className="w-5 h-5" />;
-      case 'Stamp': return <Stamp className="w-5 h-5" />;
-      case 'Hash': return <Hash className="w-5 h-5" />;
-      case 'LayoutGrid': return <LayoutGrid className="w-5 h-5" />;
-      case 'FileUp': return <FileUp className="w-5 h-5" />;
-      case 'FileSpreadsheet': return <FileSpreadsheet className="w-5 h-5" />;
-      case 'Table': return <Table className="w-5 h-5" />;
-      case 'PenTool': return <PenTool className="w-5 h-5" />;
-      case 'QrCode': return <QrCode className="w-5 h-5" />;
-      case 'Palette': return <Palette className="w-5 h-5" />;
-      case 'GitCompare': return <GitCompare className="w-5 h-5" />;
-      case 'KeyRound': return <KeyRound className="w-5 h-5" />;
-      case 'Barcode': return <Barcode className="w-5 h-5" />;
-      case 'Eraser': return <Eraser className="w-5 h-5" />;
-      default: return <Sparkles className="w-5 h-5" />;
-    }
-  };
+  const shortcuts = [
+    { href: '/video/trim', label: t('hero.trimVideo') },
+    { href: '/audio/cutter', label: t('hero.audioCutter') },
+    { href: '/pdf/merge', label: t('hero.mergePdf') },
+    { href: '/video/screen-recorder', label: t('hero.screenRecorder') },
+  ];
+
 
   return (
-    <div className="flex flex-col items-center">
-      {/* Hero Section */}
-      <section className="relative w-full overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 px-4 sm:px-6 lg:px-8 border-b border-zinc-800/60">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-tr from-indigo-600/15 via-purple-600/15 to-pink-500/10 blur-[130px] rounded-full pointer-events-none" />
+    <div className="w-full">
+      {/* Hero */}
+      <section className="border-b border-zinc-850">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 md:pt-20 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-20">
+          <div className="lg:col-span-6 xl:col-span-7 flex flex-col">
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-700/80 text-xs text-zinc-300 mb-6 shadow-sm">
-            <AppIcon className="w-4 h-4" withShadow={false} />
-            <span className="font-semibold text-white">UniConverter</span>
-            <span className="text-zinc-500">•</span>
-            <span>{t('hero.badge')}</span>
+            <h1 className="display text-[2.25rem] text-zinc-50 sm:text-5xl xl:text-[4.25rem]">
+              {t('hero.title1')} <span className="text-zinc-500">{t('hero.title2')}</span>
+            </h1>
+
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+              {t('hero.subtitle')}
+            </p>
           </div>
 
-          {/* Headline */}
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.1] mb-6">
-            {t('hero.title1')}{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400">
-              {t('hero.title2')}
-            </span>{' '}
-            {t('hero.title3')}
-          </h1>
+          <div className="lg:col-span-6 xl:col-span-5 flex flex-col gap-5 lg:pt-2">
+            <SmartDropzone title={t('hero.dropzoneTitle')} subtitle={t('hero.dropzoneSubtitle')} icon="universal" />
 
-          <p className="text-base sm:text-xl text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-            {t('hero.subtitle')}
-          </p>
-
-          {/* Smart Universal Dropzone */}
-          <div className="max-w-2xl mx-auto mb-8">
-            <SmartDropzone
-              title={t('hero.dropzoneTitle')}
-              subtitle={t('hero.dropzoneSubtitle')}
-              icon="universal"
-            />
-          </div>
-
-          {/* Quick shortcuts pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-zinc-400">
-            <span className="font-medium text-zinc-500">{t('hero.shortcuts')}</span>
-            <Link
-              href="/video/trim"
-              className="px-3 py-1.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 transition-colors flex items-center gap-1.5"
-            >
-              <Film className="w-3.5 h-3.5 text-purple-400" /> {t('hero.trimVideo')}
-            </Link>
-            <Link
-              href="/audio/cutter"
-              className="px-3 py-1.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 transition-colors flex items-center gap-1.5"
-            >
-              <Music className="w-3.5 h-3.5 text-amber-400" /> {t('hero.audioCutter')}
-            </Link>
-            <Link
-              href="/pdf/merge"
-              className="px-3 py-1.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 transition-colors flex items-center gap-1.5"
-            >
-              <FileText className="w-3.5 h-3.5 text-rose-400" /> {t('hero.mergePdf')}
-            </Link>
-            <Link
-              href="/video/screen-recorder"
-              className="px-3 py-1.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 transition-colors flex items-center gap-1.5"
-            >
-              <MonitorPlay className="w-3.5 h-3.5 text-indigo-400" /> {t('hero.screenRecorder')}
-            </Link>
+            <div>
+              <p className="eyebrow mb-2">{t('hero.shortcuts')}</p>
+              <ul className="divide-y divide-zinc-850 border-y border-zinc-850">
+                {shortcuts.map((s) => (
+                  <li key={s.href}>
+                    <Link prefetch={false}
+                      href={s.href}
+                      className="group flex items-center justify-between py-2.5 text-sm text-zinc-300 transition-colors hover:text-zinc-50"
+                    >
+                      <span>{s.label}</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-zinc-600 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-indigo-400" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Tools Catalog / Bento Explorer */}
-      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Filter controls */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
-          {/* Category Tabs */}
-          <div className="flex items-center gap-1 p-1 bg-zinc-900/90 rounded-2xl border border-zinc-800 overflow-x-auto max-w-full no-scrollbar">
-            <button
-              onClick={() => setSelectedCategory('all')}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                selectedCategory === 'all'
-                  ? 'bg-indigo-600 text-white shadow-md'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              {t('common.all')}
-            </button>
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                  selectedCategory === cat.id
-                    ? 'bg-zinc-800 text-white shadow-sm'
-                    : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                {lang === 'es' ? cat.titleEs : cat.title}
-              </button>
-            ))}
+      {/* Catalog */}
+      <section id="tools" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+        <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
+              {lang === 'es' ? 'Herramientas' : 'Tools'}
+            </h2>
           </div>
 
-          {/* Quick search input */}
-          <div className="relative w-full sm:w-72">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
+          <div className="relative w-full lg:w-80">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
             <input
-              type="text"
+              type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={lang === 'es' ? 'Buscar entre 40+ herramientas...' : 'Search across 40+ tools...'}
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500"
+              placeholder={lang === 'es' ? `Buscar en ${TOOLS.length} herramientas` : `Search ${TOOLS.length} tools`}
+              aria-label={lang === 'es' ? 'Buscar herramientas' : 'Search tools'}
+              className="h-10 w-full rounded-lg border border-zinc-800 bg-zinc-950 pl-9 pr-9 text-sm text-zinc-100 placeholder-zinc-500 transition-colors focus:border-zinc-600 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label={lang === 'es' ? 'Limpiar búsqueda' : 'Clear search'}
+                className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-zinc-500 hover:text-zinc-200 cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Tools Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {filteredTools.map((tool) => {
-            const toolName = lang === 'es' ? tool.nameEs : tool.name;
-            const toolDesc = lang === 'es' ? tool.descriptionEs : tool.description;
-
+        {/* Category filter */}
+        <div role="tablist" aria-label={lang === 'es' ? 'Categorías' : 'Categories'} className="no-scrollbar -mx-4 mb-8 flex overflow-x-auto border-b border-zinc-850 px-4 sm:mx-0 sm:px-0">
+          {[{ id: 'all' as const, label: lang === 'es' ? 'Todas' : 'All', count: TOOLS.length }, ...CATEGORIES.map((c) => ({ id: c.id, label: lang === 'es' ? CATEGORY_SHORT[c.id].es : CATEGORY_SHORT[c.id].en, count: TOOLS.filter((x) => x.category === c.id).length }))].map((tab) => {
+            const active = selectedCategory === tab.id;
             return (
-              <Link
-                key={tool.id}
-                href={tool.path}
-                className="group relative glass-panel rounded-2xl p-5 border border-zinc-800/80 hover:border-zinc-700 hover:bg-zinc-900/80 transition-all duration-200 flex flex-col justify-between"
+              <button
+                key={tab.id}
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelectedCategory(tab.id)}
+                className={`relative -mb-px flex shrink-0 items-center gap-2 border-b px-3 py-3 text-sm transition-colors cursor-pointer first:pl-0 ${
+                  active ? 'border-indigo-500 text-zinc-50' : 'border-transparent text-zinc-500 hover:text-zinc-200'
+                }`}
               >
-                <div>
-                  <div className="flex items-start justify-between mb-4">
-                    <div
-                      className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-105 duration-200 ${
-                        tool.category === 'video'
-                          ? 'bg-purple-500/10 text-purple-400 border border-purple-500/30'
-                          : tool.category === 'audio'
-                          ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
-                          : tool.category === 'pdf'
-                          ? 'bg-rose-500/10 text-rose-400 border border-rose-500/30'
-                          : tool.category === 'converters'
-                          ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-                          : 'bg-blue-500/10 text-blue-400 border border-blue-500/30'
-                      }`}
-                    >
-                      {getToolIcon(tool.icon)}
-                    </div>
-
-                    {tool.badge && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                        {tool.badge}
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="font-bold text-white text-base mb-1.5 group-hover:text-indigo-300 transition-colors">
-                    {toolName}
-                  </h3>
-                  <p className="text-xs text-zinc-400 leading-relaxed mb-4">{toolDesc}</p>
-                </div>
-
-                <div className="flex items-center justify-between pt-3 border-t border-zinc-850/80 text-xs text-zinc-500 group-hover:text-indigo-400">
-                  <span className="capitalize font-mono text-[11px]">{tool.category}</span>
-                  <span className="flex items-center gap-1 font-semibold group-hover:translate-x-1 transition-transform">
-                    {t('common.open')} <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </Link>
+                {tab.label}
+                <span className={`font-mono text-[11px] tabular-nums ${active ? 'text-zinc-400' : 'text-zinc-500'}`}>{tab.count}</span>
+              </button>
             );
           })}
         </div>
-      </section>
 
-      {/* Value Proposition Grid */}
-      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-zinc-800/60">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="glass-panel p-6 rounded-3xl border border-zinc-800">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">
-              <Lock className="w-5 h-5" />
-            </div>
-            <h3 className="text-lg font-bold text-white mb-2">{t('feature.privacyTitle')}</h3>
-            <p className="text-xs text-zinc-400 leading-relaxed">{t('feature.privacyDesc')}</p>
+        {filteredTools.length === 0 ? (
+          <div className="flex flex-col items-start gap-4 rounded-xl border border-dashed border-zinc-800 px-6 py-14 sm:items-center sm:text-center">
+            <p className="text-base font-medium text-zinc-100">
+              {lang === 'es' ? `Nada coincide con “${searchQuery}”` : `Nothing matches “${searchQuery}”`}
+            </p>
+            <p className="max-w-sm text-sm text-zinc-500">
+              {lang === 'es'
+                ? 'Prueba con un formato (mp4, pdf, png) o una acción (cortar, unir, comprimir).'
+                : 'Try a format (mp4, pdf, png) or an action (trim, merge, compress).'}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedCategory('all');
+              }}
+              className="btn btn-secondary"
+            >
+              {lang === 'es' ? 'Ver todas' : 'Show all tools'}
+            </button>
           </div>
-
-          <div className="glass-panel p-6 rounded-3xl border border-zinc-800">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-4">
-              <Zap className="w-5 h-5" />
-            </div>
-            <h3 className="text-lg font-bold text-white mb-2">{t('feature.speedTitle')}</h3>
-            <p className="text-xs text-zinc-400 leading-relaxed">{t('feature.speedDesc')}</p>
+        ) : grouped ? (
+          <div className="space-y-10 sm:space-y-14">
+            {CATEGORIES.map((cat) => {
+              const tools = TOOLS.filter((x) => x.category === cat.id);
+              return (
+                <div key={cat.id} className="grid gap-6 lg:grid-cols-12">
+                  <div className="lg:col-span-3">
+                    <div className="lg:sticky lg:top-24">
+                      <h3 className="text-lg font-semibold text-zinc-50">{lang === 'es' ? cat.titleEs : cat.title}</h3>
+                      <p className="mt-2 max-w-xs text-sm leading-relaxed text-zinc-500">
+                        {lang === 'es' ? cat.descriptionEs : cat.description}
+                      </p>
+                      <Link prefetch={false}
+                          href={`/${cat.id}`}
+                          className="mt-4 hidden items-center gap-1.5 text-sm text-zinc-300 transition-colors hover:text-indigo-400 sm:inline-flex"
+                        >
+                          {lang === 'es' ? 'Ver la sección' : 'Open section'}
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                    </div>
+                  </div>
+                  <div className="hairline-grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 lg:col-span-9">
+                    {tools.map((tool, i) => (
+                      // Phones show the first few per section; the rest live on the section page
+                      <ToolCell key={tool.id} tool={tool} lang={lang} className={i >= MOBILE_PREVIEW ? 'max-sm:hidden' : ''} />
+                    ))}
+                    {tools.length > MOBILE_PREVIEW && (
+                      <Link
+                        prefetch={false}
+                        href={`/${cat.id}`}
+                        className="flex items-center justify-between p-4 text-sm text-zinc-300 transition-colors hover:!bg-zinc-900 sm:hidden"
+                      >
+                        {lang === 'es' ? `Ver las ${tools.length} herramientas` : `See all ${tools.length} tools`}
+                        <ArrowRight className="h-4 w-4 text-zinc-500" />
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
-
-          <div className="glass-panel p-6 rounded-3xl border border-zinc-800">
-            <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-4">
-              <Sparkles className="w-5 h-5" />
+        ) : (
+          <>
+            <p className="mb-4 font-mono text-[11px] text-zinc-500" aria-live="polite">
+              {filteredTools.length} {lang === 'es' ? 'resultados' : filteredTools.length === 1 ? 'result' : 'results'}
+            </p>
+            <div className="hairline-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filteredTools.map((tool) => (
+                <ToolCell key={tool.id} tool={tool} lang={lang} showCategory={selectedCategory === 'all'} />
+              ))}
             </div>
-            <h3 className="text-lg font-bold text-white mb-2">{t('feature.chainTitle')}</h3>
-            <p className="text-xs text-zinc-400 leading-relaxed">{t('feature.chainDesc')}</p>
-          </div>
-        </div>
+          </>
+        )}
       </section>
     </div>
   );

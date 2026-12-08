@@ -9,6 +9,7 @@ import { ExportPanel } from '@/components/shared/ExportPanel';
 import { splitPdf, parsePageRanges } from '@/lib/pdf/pdf-engine';
 import { PDFDocument } from 'pdf-lib';
 import JSZip from 'jszip';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function PdfSplitPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -31,7 +32,7 @@ export default function PdfSplitPage() {
       setTotalPages(count);
       setRangeInput(`1-${Math.min(count, 3)}`);
     } catch (err: unknown) {
-      alert('Error al abrir el documento PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo abrir el PDF.', 'Could not open the PDF.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -67,7 +68,7 @@ export default function PdfSplitPage() {
         setResultBlob(zipBlob);
       }
     } catch (err: unknown) {
-      alert('Error al dividir el PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo dividir el PDF.', 'Could not split the PDF.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -105,8 +106,8 @@ export default function PdfSplitPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="application/pdf,.pdf"
-            title="Selecciona o arrastra el PDF para dividir"
-            subtitle="Extrae páginas sueltas o crea un archivo ZIP con cada página"
+            title={{ es: 'Selecciona o arrastra el PDF para dividir', en: 'Choose or drop the PDF to split' }}
+            subtitle={{ es: 'Extrae páginas sueltas o crea un archivo ZIP con cada página', en: 'Extract single pages or get a ZIP with every page' }}
             icon="pdf"
           />
         </div>
@@ -187,7 +188,7 @@ export default function PdfSplitPage() {
           <div className="flex justify-end pt-2">
             <button
               onClick={handleSplit}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 via-pink-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold text-sm shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <Split className="w-4 h-4" />
               Dividir y Descargar

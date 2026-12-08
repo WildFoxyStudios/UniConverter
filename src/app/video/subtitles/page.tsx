@@ -249,7 +249,7 @@ export default function SubtitlesStudioPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <ToolHeader
         title={lang === 'es' ? 'Editor y Quemador de Subtítulos' : 'Video Subtitles Studio'}
         description={
@@ -331,7 +331,7 @@ export default function SubtitlesStudioPage() {
               <button
                 type="button"
                 onClick={togglePlay}
-                className="w-10 h-10 rounded-xl bg-teal-500 hover:bg-teal-400 text-zinc-950 flex items-center justify-center font-bold shadow-lg transition-all"
+                className="w-10 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center font-bold shadow-lg transition-all"
               >
                 {isPlaying ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current ml-0.5" />}
               </button>
@@ -454,7 +454,7 @@ export default function SubtitlesStudioPage() {
                     key={cue.id}
                     className={`p-3 rounded-2xl border transition-all flex flex-col md:flex-row items-start md:items-center gap-3 ${
                       isActive
-                        ? 'bg-teal-950/40 border-teal-500/80 shadow-md shadow-teal-500/10'
+                        ? 'bg-teal-950/40 border-teal-500/80 shadow-md'
                         : 'bg-zinc-900/60 border-zinc-800 hover:border-zinc-700'
                     }`}
                   >
@@ -535,7 +535,7 @@ export default function SubtitlesStudioPage() {
             <button
               type="button"
               onClick={burnInSubtitles}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-zinc-950 font-bold text-xs shadow-lg shadow-teal-500/20 transition-all"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-lg transition-all"
             >
               <Sparkles className="w-4 h-4" />
               <span>{lang === 'es' ? 'Quemar Subtítulos en Vídeo' : 'Burn Subtitles to Video'}</span>

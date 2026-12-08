@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { fileToAudioBuffer, audioBufferToWav } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function AudioConverterPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -27,7 +28,7 @@ export default function AudioConverterPage() {
       const wav = audioBufferToWav(buffer);
       setResultBlob(wav);
     } catch (err: unknown) {
-      alert('Error en la conversión: ' + (err as Error).message);
+      notifyFailure('La conversión falló.', 'Conversion failed.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -64,8 +65,8 @@ export default function AudioConverterPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="audio/*,video/*,.mp3,.wav,.ogg,.aac,.flac,.m4a,.mp4,.webm,.mov"
-            title="Selecciona un archivo de audio o video"
-            subtitle="Extrae audio de MP4 o convierte entre formatos de audio"
+            title={{ es: 'Selecciona un archivo de audio o video', en: 'Choose an audio or video file' }}
+            subtitle={{ es: 'Extrae audio de MP4 o convierte entre formatos de audio', en: 'Extract audio from MP4 or convert between audio formats' }}
             icon="audio"
           />
         </div>
@@ -106,7 +107,7 @@ export default function AudioConverterPage() {
           <div className="flex justify-end pt-2">
             <button
               onClick={handleConvert}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold text-sm shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <Repeat className="w-4 h-4" />
               Convertir y Descargar

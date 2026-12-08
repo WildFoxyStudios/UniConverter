@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { extractZipArchive, ExtractedFileItem } from '@/lib/utilities/archive-engine';
 import { formatFileSize } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function ArchiveExtractorPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -23,7 +24,7 @@ export default function ArchiveExtractorPage() {
       setExtractedFiles(result.files);
       setTotalFileCount(result.totalFiles);
     } catch (err: unknown) {
-      alert('Error al descomprimir el archivo: ' + (err as Error).message);
+      notifyFailure('No se pudo descomprimir el archivo.', 'Could not extract the archive.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -64,8 +65,8 @@ export default function ArchiveExtractorPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions=".zip,application/zip,application/x-zip-compressed"
-            title="Selecciona o arrastra un archivo ZIP para extraer"
-            subtitle="Explora el contenido de archivos comprimidos al instante"
+            title={{ es: 'Selecciona o arrastra un archivo ZIP para extraer', en: 'Choose or drop a ZIP file to extract' }}
+            subtitle={{ es: 'Explora el contenido de archivos comprimidos al instante', en: 'Browse the contents of compressed files' }}
             icon="universal"
           />
         </div>

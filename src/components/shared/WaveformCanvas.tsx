@@ -102,12 +102,9 @@ export function WaveformCanvas({
 
       if (isSelected) {
         // Gradient for selected region
-        const grad = ctx.createLinearGradient(0, centerY - barHeight / 2, 0, centerY + barHeight / 2);
-        grad.addColorStop(0, '#818cf8');
-        grad.addColorStop(1, '#a855f7');
-        ctx.fillStyle = grad;
+        ctx.fillStyle = '#ff8a5c';
       } else {
-        ctx.fillStyle = '#3f3f46';
+        ctx.fillStyle = '#403f3a';
       }
 
       ctx.fillRect(i, y, 1, barHeight);
@@ -121,7 +118,7 @@ export function WaveformCanvas({
     // Fade-in curve indicator
     if (fadeInSec > 0) {
       const fadeWidth = (fadeInSec / duration) * width;
-      ctx.fillStyle = 'rgba(99, 102, 241, 0.2)';
+      ctx.fillStyle = 'rgba(242, 101, 46, 0.18)';
       ctx.beginPath();
       ctx.moveTo(startX, height);
       ctx.lineTo(startX, 0);
@@ -133,7 +130,7 @@ export function WaveformCanvas({
     // Fade-out curve indicator
     if (fadeOutSec > 0) {
       const fadeWidth = (fadeOutSec / duration) * width;
-      ctx.fillStyle = 'rgba(168, 85, 247, 0.2)';
+      ctx.fillStyle = 'rgba(242, 101, 46, 0.18)';
       ctx.beginPath();
       ctx.moveTo(endX, height);
       ctx.lineTo(endX, 0);
@@ -144,7 +141,7 @@ export function WaveformCanvas({
 
     // Handles
     // Start Handle (Left)
-    ctx.fillStyle = '#6366f1';
+    ctx.fillStyle = '#f2652e';
     ctx.fillRect(startX - 2, 0, 4, height);
     ctx.beginPath();
     ctx.arc(startX, 12, 8, 0, Math.PI * 2);
@@ -154,7 +151,7 @@ export function WaveformCanvas({
     ctx.fillRect(startX + 1, 9, 2, 6);
 
     // End Handle (Right)
-    ctx.fillStyle = '#ec4899';
+    ctx.fillStyle = '#f2652e';
     ctx.fillRect(endX - 2, 0, 4, height);
     ctx.beginPath();
     ctx.arc(endX, 12, 8, 0, Math.PI * 2);
@@ -420,7 +417,7 @@ export function WaveformCanvas({
         <div className="flex items-center gap-3">
           <button
             onClick={togglePlay}
-            className="w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center shadow-lg shadow-indigo-600/30 transition-transform active:scale-95 cursor-pointer"
+            className="w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-lg transition-transform active:scale-95 cursor-pointer"
             title="Reproducir / Pausar (Espacio)"
           >
             {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}

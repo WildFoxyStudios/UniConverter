@@ -1,5 +1,6 @@
 'use client';
 
+import { loadPdfjs } from '@/lib/pdf/pdfjs';
 import React, { useState, useRef, useEffect } from 'react';
 import {
   ShieldAlert,
@@ -20,6 +21,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { useI18n } from '@/lib/i18n/context';
 import { RedactionBox, applyRedactionsToPdf } from '@/lib/pdf/pdf-redact-engine';
+import { notify } from '@/lib/ui/notify';
 
 interface RenderedPage {
   pageNumber: number;
@@ -63,8 +65,7 @@ export default function PdfRedactPage() {
 
     try {
       const buffer = await selectedFile.arrayBuffer();
-      const pdfjs = await import('pdfjs-dist');
-      pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+      const pdfjs = await loadPdfjs();
 
       const loadingTask = pdfjs.getDocument({ data: new Uint8Array(buffer) });
       const pdf = await loadingTask.promise;
@@ -100,7 +101,7 @@ export default function PdfRedactPage() {
       setPages(rendered);
     } catch (err: unknown) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al abrir el PDF: ' + (err as Error).message : 'Error opening PDF: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al abrir el PDF: ' + (err as Error).message : 'Error opening PDF: ' + (err as Error).message);
     } finally {
       setIsLoadingPages(false);
     }
@@ -188,7 +189,7 @@ export default function PdfRedactPage() {
       setOutputFileName(`${file.name.replace(/\.[^/.]+$/, '')}_redacted.pdf`);
     } catch (err: unknown) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al anonimizar el PDF: ' + (err as Error).message : 'Error redacting PDF: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al anonimizar el PDF: ' + (err as Error).message : 'Error redacting PDF: ' + (err as Error).message);
     } finally {
       setIsExporting(false);
     }
@@ -217,7 +218,7 @@ export default function PdfRedactPage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <ToolHeader
         title={lang === 'es' ? 'Anonimizador y Censor de PDF' : 'PDF Redaction Studio'}
         description={
@@ -475,7 +476,7 @@ export default function PdfRedactPage() {
               type="button"
               onClick={handleExport}
               disabled={redactions.length === 0}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-zinc-950 font-bold text-sm shadow-xl shadow-teal-500/20 disabled:opacity-40 transition-all"
+              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xl disabled:opacity-40 transition-all"
             >
               <ShieldAlert className="w-5 h-5" />
               <span>{lang === 'es' ? 'Aplicar Censura y Guardar PDF' : 'Apply Redactions & Save PDF'}</span>

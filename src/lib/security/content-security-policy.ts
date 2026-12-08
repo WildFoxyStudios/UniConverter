@@ -3,6 +3,9 @@ export function buildContentSecurityPolicy(environment: string): string {
 
   if (environment === 'development') {
     scriptSources.push("'unsafe-eval'");
+    // @vercel/analytics loads its debug build from this host in development.
+    // In production it is served same-origin from /_vercel/insights/script.js.
+    scriptSources.push('https://va.vercel-scripts.com');
   }
 
   return [

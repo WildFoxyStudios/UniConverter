@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { compressImage } from '@/lib/image/image-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function ImageCompressorPage() {
   const { lang } = useI18n();
@@ -49,7 +50,7 @@ export default function ImageCompressorPage() {
       setCompressedPreviewUrl(URL.createObjectURL(res.blob));
     } catch (err: unknown) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al comprimir la imagen: ' + (err as Error).message : 'Error compressing image: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al comprimir la imagen: ' + (err as Error).message : 'Error compressing image: ' + (err as Error).message);
     } finally {
       setIsProcessing(false);
     }
@@ -199,7 +200,7 @@ export default function ImageCompressorPage() {
             <button
               onClick={handleCompress}
               disabled={isProcessing}
-              className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-bold text-sm shadow-xl shadow-teal-600/25 transition cursor-pointer"
+              className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xl transition cursor-pointer"
             >
               <Minimize2 className="w-4 h-4" />
               <span>{lang === 'es' ? 'Comprimir Imagen' : 'Compress Image'}</span>
@@ -211,7 +212,7 @@ export default function ImageCompressorPage() {
       {result && file && (
         <div className="space-y-6 animate-in fade-in duration-200">
           {/* Savings banner */}
-          <div className="p-6 rounded-3xl bg-gradient-to-r from-emerald-950/40 via-teal-950/20 to-zinc-900 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-4">
+          <div className="p-6 rounded-3xl bg-zinc-900 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-black text-lg">
                 -{result.savingsPercent}%

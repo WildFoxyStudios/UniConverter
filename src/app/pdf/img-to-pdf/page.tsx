@@ -1,13 +1,17 @@
 'use client';
 
+import { useI18n } from '@/lib/i18n/context';
 import React, { useState, useRef } from 'react';
 import { Image, Plus, Trash2, ArrowUp, ArrowDown, FileText, RotateCcw } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { imagesToPdf, ImageToPdfItem } from '@/lib/pdf/pdf-engine';
+import { notifyFailure, notifyHint } from '@/lib/ui/notify';
 
 export default function ImagesToPdfPage() {
+  const { lang } = useI18n();
+  const L = (es: string, en: string) => (lang === 'es' ? es : en);
   const [images, setImages] = useState<ImageToPdfItem[]>([]);
   const [pageSize, setPageSize] = useState<'a4' | 'letter' | 'fit'>('a4');
   const [orientation, setOrientation] = useState<'portrait' | 'landscape'>('portrait');
@@ -61,7 +65,7 @@ export default function ImagesToPdfPage() {
 
   const handleConvert = async () => {
     if (images.length === 0) {
-      alert('Por favor añade al menos una imagen.');
+      notifyHint('Añade al menos una imagen.', 'Add at least one image.');
       return;
     }
     setIsProcessing(true);
@@ -75,7 +79,7 @@ export default function ImagesToPdfPage() {
       const blob = new Blob([pdfBytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error al generar el PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo generar el PDF.', 'Could not create the PDF.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -91,7 +95,7 @@ export default function ImagesToPdfPage() {
         currentToolId="pdf-img-to-pdf"
       />
 
-      <ProcessingOverlay isProcessing={isProcessing} progress={80} statusText="Incrustando imágenes y formateando páginas..." />
+      <ProcessingOverlay isProcessing={isProcessing} progress={80} statusText={L('Incrustando imágenes y formateando páginas...', 'Placing images on pages...')} />
 
       {resultBlob ? (
         <ExportPanel
@@ -117,16 +121,16 @@ export default function ImagesToPdfPage() {
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4 border-b border-zinc-800">
             <div>
-              <h3 className="font-bold text-white text-base">Imágenes seleccionadas ({images.length})</h3>
-              <p className="text-xs text-zinc-400">Cada imagen se colocará en una página de tu documento</p>
+              <h3 className="font-bold text-white text-base">{L(`Imágenes seleccionadas (${images.length})`, `Selected images (${images.length})`)}</h3>
+              <p className="text-xs text-zinc-400">{L('Cada imagen se colocará en una página de tu documento', 'Each image goes on its own page')}</p>
             </div>
 
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs flex items-center gap-2 cursor-pointer shadow-md shadow-rose-600/20"
+              className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs flex items-center gap-2 cursor-pointer shadow-md"
             >
               <Plus className="w-4 h-4" />
-              Añadir más fotos
+              {L('Añadir más fotos', 'Add images')}
             </button>
           </div>
 
@@ -138,8 +142,8 @@ export default function ImagesToPdfPage() {
               <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-3">
                 <Image className="w-6 h-6" />
               </div>
-              <p className="font-bold text-white text-sm mb-1">Arrastra o haz clic para subir fotos (JPG, PNG, WebP)</p>
-              <p className="text-xs text-zinc-500">Convierte álbumes de fotos o recibos escaneados en PDF</p>
+              <p className="font-bold text-white text-sm mb-1">{L('Arrastra o haz clic para subir fotos (JPG, PNG, WebP)', 'Drop or click to add images (JPG, PNG, WebP)')}</p>
+              <p className="text-xs text-zinc-500">{L('Convierte álbumes de fotos o recibos escaneados en PDF', 'Turn photos or scanned receipts into a PDF')}</p>
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
@@ -187,40 +191,40 @@ export default function ImagesToPdfPage() {
           {images.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-zinc-950/80 rounded-2xl border border-zinc-850">
               <div>
-                <label className="text-xs text-zinc-400 block mb-1">Tamaño de hoja:</label>
+                <label className="text-xs text-zinc-400 block mb-1">{L('Tamaño de hoja:', 'Page size:')}</label>
                 <select
                   value={pageSize}
                   onChange={(e) => setPageSize(e.target.value as any)}
                   className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none"
                 >
-                  <option value="a4">A4 (Estándar)</option>
-                  <option value="letter">Carta (US Letter)</option>
-                  <option value="fit">Ajustar al tamaño de la foto</option>
+                  <option value="a4">{L('A4 (Estándar)', 'A4')}</option>
+                  <option value="letter">{L('Carta (US Letter)', 'US Letter')}</option>
+                  <option value="fit">{L('Ajustar al tamaño de la foto', 'Fit to image')}</option>
                 </select>
               </div>
 
               <div>
-                <label className="text-xs text-zinc-400 block mb-1">Orientación:</label>
+                <label className="text-xs text-zinc-400 block mb-1">{L('Orientación:', 'Orientation:')}</label>
                 <select
                   value={orientation}
                   onChange={(e) => setOrientation(e.target.value as any)}
                   className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none"
                 >
-                  <option value="portrait">Vertical (Retrato)</option>
-                  <option value="landscape">Horizontal (Apaisado)</option>
+                  <option value="portrait">{L('Vertical (Retrato)', 'Portrait')}</option>
+                  <option value="landscape">{L('Horizontal (Apaisado)', 'Landscape')}</option>
                 </select>
               </div>
 
               <div>
-                <label className="text-xs text-zinc-400 block mb-1">Márgenes de página:</label>
+                <label className="text-xs text-zinc-400 block mb-1">{L('Márgenes de página:', 'Margins:')}</label>
                 <select
                   value={margin}
                   onChange={(e) => setMargin(parseInt(e.target.value, 10))}
                   className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none"
                 >
-                  <option value={0}>Sin margen (A sangre)</option>
-                  <option value={15}>Margen Pequeño (15px)</option>
-                  <option value={30}>Margen Grande (30px)</option>
+                  <option value={0}>{L('Sin margen (A sangre)', 'None')}</option>
+                  <option value={15}>{L('Margen Pequeño (15px)', 'Small (15px)')}</option>
+                  <option value={30}>{L('Margen Grande (30px)', 'Large (30px)')}</option>
                 </select>
               </div>
             </div>
@@ -233,15 +237,15 @@ export default function ImagesToPdfPage() {
                 className="w-full sm:w-auto px-5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 text-sm font-medium transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
-                Vaciar Lista
+                {L('Vaciar Lista', 'Clear list')}
               </button>
 
               <button
                 onClick={handleConvert}
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 via-pink-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold text-sm shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
-                Crear Documento PDF ({images.length} fotos)
+                {L(`Crear Documento PDF (${images.length} fotos)`, `Create PDF (${images.length} images)`)}
               </button>
             </div>
           )}

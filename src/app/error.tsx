@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import Link from 'next/link';
 
 export default function GlobalError({
   error,
@@ -16,19 +17,23 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <section className="mx-auto flex min-h-[50vh] max-w-xl flex-col items-center justify-center gap-4 px-6 text-center">
-      <p className="text-sm font-medium text-indigo-300">UniConverter</p>
-      <h1 className="text-2xl font-semibold text-white">Something went wrong</h1>
-      <p role="alert" className="text-sm text-zinc-300">
-        We could not load this tool. No files have been uploaded. / No pudimos cargar esta herramienta. No se ha subido ningún archivo.
+    <section className="mx-auto flex min-h-[55vh] max-w-2xl flex-col justify-center px-4 py-16 sm:px-6">
+      <p className="eyebrow mb-4">Error{error.digest ? ` · ${error.digest}` : ''}</p>
+      <h1 className="display text-4xl text-zinc-50 sm:text-5xl">This tool failed to load.</h1>
+      <p role="alert" className="mt-4 max-w-lg text-sm leading-relaxed text-zinc-400">
+        No files were uploaded and nothing left your device. Try again, or go back to the tool index.
+        <span className="mt-1 block text-zinc-500">
+          No pudimos cargar esta herramienta. No se ha subido ningún archivo.
+        </span>
       </p>
-      <button
-        type="button"
-        onClick={reset}
-        className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 focus:ring-offset-zinc-950"
-      >
-        Try again / Reintentar
-      </button>
+      <div className="mt-8 flex flex-wrap gap-2">
+        <button type="button" onClick={reset} className="btn btn-primary">
+          Try again / Reintentar
+        </button>
+        <Link href="/" className="btn btn-secondary">
+          All tools / Todas las herramientas
+        </Link>
+      </div>
     </section>
   );
 }

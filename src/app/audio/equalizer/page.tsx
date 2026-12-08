@@ -15,6 +15,7 @@ import {
   EQ_PRESETS,
   formatTime,
 } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function AudioEqualizerPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -91,7 +92,7 @@ export default function AudioEqualizerPage() {
       setAudioBuffer(buffer);
       setProgress(100);
     } catch (err: unknown) {
-      alert('Error al leer el archivo de audio: ' + (err as Error).message);
+      notifyFailure('No se pudo leer el audio.', 'Could not read the audio file.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -220,7 +221,7 @@ export default function AudioEqualizerPage() {
       setProgress(100);
       setResultBlob(wavBlob);
     } catch (err: unknown) {
-      alert('Error al exportar ecualizador: ' + (err as Error).message);
+      notifyFailure('No se pudo exportar el audio ecualizado.', 'Could not export the equalized audio.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -266,8 +267,8 @@ export default function AudioEqualizerPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="audio/*,.mp3,.wav,.ogg,.aac,.flac,.m4a"
-            title="Selecciona o arrastra una canción para ecualizar"
-            subtitle="Compatible con MP3, WAV, M4A, FLAC y OGG"
+            title={{ es: 'Selecciona o arrastra una canción para ecualizar', en: 'Choose or drop a song to equalize' }}
+            subtitle={{ es: 'Compatible con MP3, WAV, M4A, FLAC y OGG', en: 'MP3, WAV, M4A, FLAC and OGG' }}
             icon="audio"
           />
         </div>
@@ -300,7 +301,7 @@ export default function AudioEqualizerPage() {
                 <button
                   onClick={saveCurrentCustomPreset}
                   disabled={!newPresetName.trim()}
-                  className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold text-xs cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold text-xs cursor-pointer"
                 >
                   Guardar
                 </button>
@@ -395,7 +396,7 @@ export default function AudioEqualizerPage() {
             <div className="flex items-center gap-3 w-full sm:w-auto">
               <button
                 onClick={togglePlay}
-                className="w-12 h-12 rounded-2xl bg-amber-500 hover:bg-amber-400 text-black font-bold flex items-center justify-center shadow-lg shadow-amber-500/25 transition-transform active:scale-95 cursor-pointer"
+                className="w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold flex items-center justify-center shadow-lg transition-transform active:scale-95 cursor-pointer"
               >
                 {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
               </button>
@@ -416,7 +417,7 @@ export default function AudioEqualizerPage() {
 
               <button
                 onClick={handleExport}
-                className="flex-1 sm:flex-none px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 hover:from-amber-400 hover:to-pink-400 text-white font-bold text-sm shadow-lg shadow-amber-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 sm:flex-none px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Sliders className="w-4 h-4" />
                 Guardar con Ecualización

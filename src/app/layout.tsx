@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -6,13 +7,34 @@ import { I18nProvider } from '@/lib/i18n/context';
 import { ThemeProvider } from '@/lib/theme/context';
 import { PwaProvider } from '@/components/pwa/PwaManager';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { Toaster } from '@/components/feedback/Toaster';
+import { VercelAnalytics } from '@/components/analytics/VercelAnalytics';
 import { SITE_CONFIG, generateRootJsonLd } from '@/lib/seo';
+
+const fontSans = localFont({
+  src: './fonts/instrument-sans-latin-wght-normal.woff2',
+  weight: '400 700',
+  style: 'normal',
+  display: 'swap',
+  variable: '--font-instrument-sans',
+  adjustFontFallback: 'Arial',
+});
+
+const fontMono = localFont({
+  src: './fonts/jetbrains-mono-latin-wght-normal.woff2',
+  weight: '100 800',
+  style: 'normal',
+  display: 'swap',
+  preload: false,
+  variable: '--font-jetbrains-mono',
+  adjustFontFallback: false,
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#09090b',
+  themeColor: '#0f0f0e',
 };
 
 export const metadata: Metadata = {
@@ -84,7 +106,7 @@ export default function RootLayout({
   const { organizationSchema, websiteSchema, faqSchema } = generateRootJsonLd();
 
   return (
-    <html lang="en" className="dark h-full antialiased" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`dark h-full antialiased ${fontSans.variable} ${fontMono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -94,7 +116,7 @@ export default function RootLayout({
         <JsonLd schema={faqSchema} />
       </head>
       <body
-        className="min-h-full flex flex-col bg-zinc-950 text-zinc-100 selection:bg-indigo-500 selection:text-white transition-colors duration-200"
+        className="min-h-full flex flex-col bg-zinc-950 text-zinc-100 transition-colors duration-200"
         suppressHydrationWarning
       >
         <ThemeProvider>
@@ -103,9 +125,11 @@ export default function RootLayout({
               <Header />
               <main className="flex-1 w-full">{children}</main>
               <Footer />
+              <Toaster />
             </PwaProvider>
           </I18nProvider>
         </ThemeProvider>
+        <VercelAnalytics />
       </body>
     </html>
   );

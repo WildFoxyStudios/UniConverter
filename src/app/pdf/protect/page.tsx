@@ -7,6 +7,7 @@ import { SmartDropzone } from '@/components/shared/SmartDropzone';
 import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { PDFDocument } from 'pdf-lib';
+import { notifyFailure, notifyHint } from '@/lib/ui/notify';
 
 export default function PdfProtectPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -22,11 +23,11 @@ export default function PdfProtectPage() {
   const handleProtect = async () => {
     if (!file) return;
     if (!password) {
-      alert('Por favor introduce una contraseña.');
+      notifyHint('Introduce una contraseña.', 'Enter a password.');
       return;
     }
     if (password !== confirmPassword) {
-      alert('Las contraseñas no coinciden.');
+      notifyHint('Las contraseñas no coinciden.', 'The passwords do not match.');
       return;
     }
 
@@ -41,7 +42,7 @@ export default function PdfProtectPage() {
       const blob = new Blob([pdfBytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error al proteger el documento: ' + (err as Error).message);
+      notifyFailure('No se pudo proteger el documento.', 'Could not protect the document.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -80,8 +81,8 @@ export default function PdfProtectPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="application/pdf,.pdf"
-            title="Selecciona o arrastra el documento PDF para proteger"
-            subtitle="Cifra contratos, nóminas y documentos privados"
+            title={{ es: 'Selecciona o arrastra el documento PDF para proteger', en: 'Choose or drop the PDF to protect' }}
+            subtitle={{ es: 'Cifra contratos, nóminas y documentos privados', en: 'Encrypt contracts, payslips and private documents' }}
             icon="pdf"
           />
         </div>
@@ -129,7 +130,7 @@ export default function PdfProtectPage() {
           <div className="flex justify-end pt-2">
             <button
               onClick={handleProtect}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 via-pink-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold text-sm shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <Lock className="w-4 h-4" />
               Proteger Documento y Descargar

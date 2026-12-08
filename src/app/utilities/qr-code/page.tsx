@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 type QRMode = 'text' | 'wifi' | 'vcard' | 'email' | 'geo' | 'sms' | 'crypto';
 
@@ -53,7 +54,7 @@ export default function QrCodePage() {
   const [cryptoAddress, setCryptoAddress] = useState<string>('');
   const [cryptoAmount, setCryptoAmount] = useState<string>('');
 
-  const [fgColor, setFgColor] = useState<string>('#4f46e5');
+  const [fgColor, setFgColor] = useState<string>('#111111');
   const [bgColor, setBgColor] = useState<string>('#ffffff');
   const [errorLevel, setErrorLevel] = useState<'L' | 'M' | 'Q' | 'H'>('M');
   const [margin, setMargin] = useState<number>(2);
@@ -222,7 +223,7 @@ export default function QrCodePage() {
       if (code) {
         setScanResult(code.data);
       } else {
-        alert(lang === 'es' ? 'No se detectó ningún código QR en la imagen.' : 'No QR code detected in the image.');
+        notify.warn(lang === 'es' ? 'No se detectó ningún código QR en la imagen.' : 'No QR code detected in the image.');
       }
     };
     img.src = URL.createObjectURL(file);
@@ -243,7 +244,7 @@ export default function QrCodePage() {
       }
     } catch (err) {
       console.error(err);
-      alert(lang === 'es' ? 'Permiso de cámara denegado o no disponible.' : 'Camera access denied or unavailable.');
+      notify.warn(lang === 'es' ? 'Permiso de cámara denegado o no disponible.' : 'Camera access denied or unavailable.');
       setIsScanningCam(false);
     }
   };
@@ -330,7 +331,7 @@ export default function QrCodePage() {
           }}
           className={`flex items-center gap-2 px-6 py-2.5 rounded-2xl text-sm font-bold transition-all cursor-pointer ${
             activeTab === 'generate'
-              ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/25 scale-105'
+              ? 'bg-indigo-600 text-white shadow-lg scale-105'
               : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
           }`}
         >
@@ -342,7 +343,7 @@ export default function QrCodePage() {
           onClick={() => setActiveTab('scan')}
           className={`flex items-center gap-2 px-6 py-2.5 rounded-2xl text-sm font-bold transition-all cursor-pointer ${
             activeTab === 'scan'
-              ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/25 scale-105'
+              ? 'bg-indigo-600 text-white shadow-lg scale-105'
               : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
           }`}
         >
@@ -773,7 +774,7 @@ export default function QrCodePage() {
             <div className="grid grid-cols-2 gap-3 w-full">
               <button
                 onClick={downloadPng}
-                className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/25 transition cursor-pointer"
+                className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-lg transition cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>PNG (Alta Res)</span>
@@ -818,7 +819,7 @@ export default function QrCodePage() {
               {isScanningCam ? (
                 <button
                   onClick={stopCameraScanner}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer"
                 >
                   <StopCircle className="w-4 h-4" />
                   <span>{lang === 'es' ? 'Detener Cámara' : 'Stop Camera'}</span>
@@ -826,7 +827,7 @@ export default function QrCodePage() {
               ) : (
                 <button
                   onClick={startCameraScanner}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/25 transition cursor-pointer"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-lg transition cursor-pointer"
                 >
                   <Camera className="w-4 h-4" />
                   <span>{lang === 'es' ? 'Escanear con Cámara' : 'Scan with Webcam'}</span>
@@ -866,7 +867,7 @@ export default function QrCodePage() {
                     href={scanResult}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md transition"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-md transition"
                   >
                     <ExternalLink className="w-4 h-4" />
                     <span>{lang === 'es' ? 'Abrir Enlace' : 'Open Link'}</span>

@@ -105,7 +105,7 @@ export default function DiffCheckerPage() {
 
       {/* Top Options Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 mb-6 bg-zinc-900/60 border border-zinc-800 rounded-2xl backdrop-blur-xl">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {/* Diff Mode (lines / words) */}
           <div className="flex p-0.5 bg-zinc-950 border border-zinc-800 rounded-xl text-xs font-semibold">
             <button
@@ -161,7 +161,7 @@ export default function DiffCheckerPage() {
         </div>
 
         {/* Stats Pill & Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2 text-xs font-mono">
             <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-bold">
               +{stats.added}
@@ -176,7 +176,7 @@ export default function DiffCheckerPage() {
             className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-750 text-white text-xs font-semibold transition cursor-pointer"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? '¡Copiado!' : 'Copiar Diff'}</span>
+            <span>{copied ? (lang === 'es' ? '¡Copiado!' : 'Copied') : (lang === 'es' ? 'Copiar diff' : 'Copy diff')}</span>
           </button>
 
           <button

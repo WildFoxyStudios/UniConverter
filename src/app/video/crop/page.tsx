@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { CropOverlay, CropRect } from '@/components/shared/CropOverlay';
 import { processVideo, getVideoMetadata, VideoMetadata } from '@/lib/video/video-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoCropPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -71,7 +72,7 @@ export default function VideoCropPage() {
       setResultBlob(cropped);
     } catch (err: unknown) {
       if ((err as Error).message !== 'Operación cancelada') {
-        alert('Error al recortar el video: ' + (err as Error).message);
+        notifyFailure('No se pudo recortar el video.', 'Could not crop the video.', err);
       }
     } finally {
       setIsProcessing(false);
@@ -131,8 +132,8 @@ export default function VideoCropPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="video/*,.mp4,.webm,.mov"
-            title="Selecciona o arrastra el video para recortar el marco"
-            subtitle="Recorta cualquier resolución y ajusta la relación de aspecto"
+            title={{ es: 'Selecciona o arrastra el video para recortar el marco', en: 'Choose or drop a video to crop' }}
+            subtitle={{ es: 'Recorta cualquier resolución y ajusta la relación de aspecto', en: 'Crop any resolution and set the aspect ratio' }}
             icon="video"
           />
         </div>
@@ -201,7 +202,7 @@ export default function VideoCropPage() {
 
             <button
               onClick={handleProcessCrop}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-purple-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Crop className="w-4 h-4" />
               Recortar y Guardar Video

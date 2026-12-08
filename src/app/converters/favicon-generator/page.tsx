@@ -11,6 +11,7 @@ import {
   Layers,
   Settings2,
   RotateCcw,
+  Lock,
 } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
 import { SmartDropzone } from '@/components/shared/SmartDropzone';
@@ -21,6 +22,7 @@ import {
   generateFaviconZip,
   generateHtmlSnippet,
 } from '@/lib/converters/favicon-engine';
+import { notify } from '@/lib/ui/notify';
 
 export default function FaviconGeneratorPage() {
   const { lang } = useI18n();
@@ -74,7 +76,7 @@ export default function FaviconGeneratorPage() {
       setResult(pack);
     } catch (err: unknown) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al generar el pack de favicons.' : 'Error generating favicon pack.');
+      notify.error(lang === 'es' ? 'Error al generar el pack de favicons.' : 'Error generating favicon pack.');
     } finally {
       setIsGenerating(false);
     }
@@ -105,7 +107,7 @@ export default function FaviconGeneratorPage() {
   const favicon32 = result?.previewIcons.find((i) => i.name === 'favicon-32x32.png')?.url || sourceImageUrl;
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <ToolHeader
         title={lang === 'es' ? 'Generador de Favicon y App Icons' : 'Favicon & App Icon Pack Generator'}
         description={
@@ -172,7 +174,7 @@ export default function FaviconGeneratorPage() {
               {/* URL bar mockup */}
               <div className="p-2.5 bg-zinc-950 flex items-center justify-center">
                 <div className="w-full max-w-md py-1 px-3 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-zinc-400 flex items-center gap-2">
-                  <span className="text-emerald-400">🔒</span>
+                  <Lock className="h-3 w-3 text-emerald-500" />
                   <span>https://yourwebsite.com</span>
                 </div>
               </div>

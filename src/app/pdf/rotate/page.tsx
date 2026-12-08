@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { rotatePdf } from '@/lib/pdf/pdf-engine';
 import { PDFDocument } from 'pdf-lib';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function PdfRotatePage() {
   const [file, setFile] = useState<File | null>(null);
@@ -25,7 +26,7 @@ export default function PdfRotatePage() {
       const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
       setTotalPages(doc.getPageCount());
     } catch (err: unknown) {
-      alert('Error al leer el PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo abrir el PDF.', 'Could not open the PDF.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -41,7 +42,7 @@ export default function PdfRotatePage() {
       const blob = new Blob([rotatedBytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error al rotar PDF: ' + (err as Error).message);
+      notifyFailure('No se pudo rotar el PDF.', 'Could not rotate the PDF.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -80,8 +81,8 @@ export default function PdfRotatePage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="application/pdf,.pdf"
-            title="Selecciona o arrastra el PDF para rotar"
-            subtitle="Corrige la orientación de documentos escaneados o apaisados"
+            title={{ es: 'Selecciona o arrastra el PDF para rotar', en: 'Choose or drop the PDF to rotate' }}
+            subtitle={{ es: 'Corrige la orientación de documentos escaneados o apaisados', en: 'Fix the orientation of scanned or landscape pages' }}
             icon="pdf"
           />
         </div>
@@ -143,7 +144,7 @@ export default function PdfRotatePage() {
           <div className="flex justify-end pt-2">
             <button
               onClick={handleRotate}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 via-pink-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold text-sm shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <RotateCw className="w-4 h-4" />
               Guardar PDF Rotado

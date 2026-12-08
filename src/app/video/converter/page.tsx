@@ -9,6 +9,7 @@ import { ExportPanel } from '@/components/shared/ExportPanel';
 import { transcodeVideo, getVideoMetadata, VideoMetadata } from '@/lib/video/video-engine';
 import { fileToAudioBuffer, audioBufferToWav } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function VideoConverterPage() {
   const { lang, t } = useI18n();
@@ -63,7 +64,7 @@ export default function VideoConverterPage() {
       }
     } catch (err: unknown) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al convertir el video: ' + (err as Error).message : 'Error converting video: ' + (err as Error).message);
+      notify.error(lang === 'es' ? 'Error al convertir el video: ' + (err as Error).message : 'Error converting video: ' + (err as Error).message);
     } finally {
       setIsProcessing(false);
     }
@@ -157,7 +158,7 @@ export default function VideoConverterPage() {
                     onClick={() => setFormat(item.id as typeof format)}
                     className={`p-3 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1 ${
                       format === item.id
-                        ? 'bg-purple-600/20 border-purple-500 text-white shadow-lg shadow-purple-500/10'
+                        ? 'bg-purple-600/20 border-purple-500 text-white shadow-lg'
                         : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
                     }`}
                   >
@@ -268,7 +269,7 @@ export default function VideoConverterPage() {
             <button
               onClick={handleConvert}
               disabled={isProcessing}
-              className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm shadow-xl shadow-purple-600/25 transition cursor-pointer"
+              className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xl transition cursor-pointer"
             >
               <Repeat className="w-4 h-4" />
               <span>{lang === 'es' ? `Convertir a ${format.toUpperCase()}` : `Convert to ${format.toUpperCase()}`}</span>

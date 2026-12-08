@@ -21,6 +21,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { fileToAudioBuffer, audioBufferToWav } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notify } from '@/lib/ui/notify';
 
 export default function UniversalConverterPage() {
   const { lang, t } = useI18n();
@@ -100,7 +101,7 @@ export default function UniversalConverterPage() {
       }
     } catch (err) {
       console.error(err);
-      alert(lang === 'es' ? 'Error al convertir el archivo.' : 'Error converting file.');
+      notify.error(lang === 'es' ? 'Error al convertir el archivo.' : 'Error converting file.');
     } finally {
       setIsProcessing(false);
     }
@@ -134,7 +135,7 @@ export default function UniversalConverterPage() {
           href="/converters/image-converter"
           className="p-3 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-zinc-800 hover:border-emerald-500/40 transition flex items-center gap-3 group"
         >
-          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 transition-transform">
             <ImageIcon className="w-4 h-4" />
           </div>
           <div className="text-left">
@@ -149,7 +150,7 @@ export default function UniversalConverterPage() {
           href="/converters/image-compressor"
           className="p-3 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-zinc-800 hover:border-teal-500/40 transition flex items-center gap-3 group"
         >
-          <div className="w-8 h-8 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center shrink-0 transition-transform">
             <Minimize2 className="w-4 h-4" />
           </div>
           <div className="text-left">
@@ -164,7 +165,7 @@ export default function UniversalConverterPage() {
           href="/converters/image-crop"
           className="p-3 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-zinc-800 hover:border-emerald-500/40 transition flex items-center gap-3 group"
         >
-          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 transition-transform">
             <Crop className="w-4 h-4" />
           </div>
           <div className="text-left">
@@ -179,7 +180,7 @@ export default function UniversalConverterPage() {
           href="/converters/favicon-generator"
           className="p-3 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-zinc-800 hover:border-cyan-500/40 transition flex items-center gap-3 group"
         >
-          <div className="w-8 h-8 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0 transition-transform">
             <Globe className="w-4 h-4" />
           </div>
           <div className="text-left">
@@ -194,7 +195,7 @@ export default function UniversalConverterPage() {
           href="/converters/photo-filters"
           className="p-3 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-zinc-800 hover:border-emerald-500/40 transition flex items-center gap-3 group"
         >
-          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 transition-transform">
             <Wand2 className="w-4 h-4" />
           </div>
           <div className="text-left">
@@ -209,7 +210,7 @@ export default function UniversalConverterPage() {
           href="/converters/meme-generator"
           className="p-3 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-zinc-800 hover:border-pink-500/40 transition flex items-center gap-3 group"
         >
-          <div className="w-8 h-8 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center shrink-0 transition-transform">
             <Sparkles className="w-4 h-4" />
           </div>
           <div className="text-left">
@@ -224,7 +225,7 @@ export default function UniversalConverterPage() {
           href="/video/converter"
           className="p-3 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-zinc-800 hover:border-purple-500/40 transition flex items-center gap-3 group"
         >
-          <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center shrink-0 transition-transform">
             <Film className="w-4 h-4" />
           </div>
           <div className="text-left">
@@ -239,7 +240,7 @@ export default function UniversalConverterPage() {
           href="/audio/converter"
           className="p-3 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-zinc-800 hover:border-amber-500/40 transition flex items-center gap-3 group"
         >
-          <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 transition-transform">
             <Music className="w-4 h-4" />
           </div>
           <div className="text-left">
@@ -254,7 +255,7 @@ export default function UniversalConverterPage() {
           href="/converters/exif-remover"
           className="p-3 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-zinc-800 hover:border-emerald-500/40 transition flex items-center gap-3 group"
         >
-          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 transition-transform">
             <ShieldCheck className="w-4 h-4" />
           </div>
           <div className="text-left">
@@ -269,7 +270,7 @@ export default function UniversalConverterPage() {
           href="/converters/background-remover"
           className="p-3 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-zinc-800 hover:border-emerald-500/40 transition flex items-center gap-3 group"
         >
-          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 transition-transform">
             <Sparkles className="w-4 h-4" />
           </div>
           <div className="text-left">
@@ -284,7 +285,7 @@ export default function UniversalConverterPage() {
           href="/converters/watermark-remover"
           className="p-3 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-zinc-800 hover:border-rose-500/40 transition flex items-center gap-3 group"
         >
-          <div className="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center shrink-0 transition-transform">
             <Eraser className="w-4 h-4" />
           </div>
           <div className="text-left">
@@ -383,7 +384,7 @@ export default function UniversalConverterPage() {
           <div className="flex justify-end pt-2">
             <button
               onClick={handleConvert}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-black font-bold text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 cursor-pointer touch-manipulation min-h-[48px]"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-black font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer touch-manipulation min-h-[48px]"
             >
               <Repeat className="w-4 h-4" />
               {lang === 'es' ? 'Convertir Archivo Ahora' : 'Convert File Now'}

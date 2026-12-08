@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo } from '@/lib/video/video-engine';
 import { useI18n } from '@/lib/i18n/context';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function AddImageToVideoPage() {
   const [videoFile, setVideoFile] = useState<File | null>(null);
@@ -97,7 +98,7 @@ export default function AddImageToVideoPage() {
 
       setResultBlob(blob);
     } catch (err: unknown) {
-      alert('Error adding image to video: ' + (err as Error).message);
+      notifyFailure('No se pudo añadir la imagen al video.', 'Could not add the image to the video.', err);
     } finally {
       setIsProcessing(false);
     }
@@ -260,7 +261,7 @@ export default function AddImageToVideoPage() {
             <button
               onClick={handleExport}
               disabled={!imageFile || isProcessing}
-              className="w-full py-3 bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 disabled:opacity-50 text-white font-medium rounded-xl shadow-lg transition"
+              className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-medium rounded-xl shadow-lg transition"
             >
               Export Video with Image
             </button>

@@ -8,6 +8,7 @@ import { ProcessingOverlay } from '@/components/shared/ProcessingOverlay';
 import { ExportPanel } from '@/components/shared/ExportPanel';
 import { processVideo, getVideoMetadata, VideoMetadata } from '@/lib/video/video-engine';
 import { formatTime } from '@/lib/audio/audio-engine';
+import { notifyFailure } from '@/lib/ui/notify';
 
 export default function VideoTrimPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -119,7 +120,7 @@ export default function VideoTrimPage() {
       setResultBlob(trimmed);
     } catch (err: unknown) {
       if ((err as Error).message !== 'Operación cancelada') {
-        alert('Error al procesar el video: ' + (err as Error).message);
+        notifyFailure('No se pudo procesar el video.', 'Could not process the video.', err);
       }
     } finally {
       setIsProcessing(false);
@@ -172,8 +173,8 @@ export default function VideoTrimPage() {
           <SmartDropzone
             onFileSelected={handleFileSelect}
             acceptedExtensions="video/*,.mp4,.webm,.mov,.mkv"
-            title="Selecciona o arrastra el video para recortar"
-            subtitle="Compatible con MP4, WebM, MOV, MKV sin límite de tamaño"
+            title={{ es: 'Selecciona o arrastra el video para recortar', en: 'Choose or drop a video to trim' }}
+            subtitle={{ es: 'Compatible con MP4, WebM, MOV, MKV sin límite de tamaño', en: 'MP4, WebM, MOV and MKV, no size limit' }}
             icon="video"
           />
         </div>
@@ -192,7 +193,7 @@ export default function VideoTrimPage() {
             {/* Play/Pause center overlay button */}
             <button
               onClick={togglePlay}
-              className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer hover:scale-105"
+              className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer"
             >
               {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-1" />}
             </button>
@@ -294,7 +295,7 @@ export default function VideoTrimPage() {
 
             <button
               onClick={handleTrim}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-purple-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Scissors className="w-4 h-4" />
               Cortar y Descargar Video
