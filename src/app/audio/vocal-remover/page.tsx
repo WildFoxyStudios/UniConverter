@@ -205,7 +205,7 @@ export default function VocalRemoverPage() {
               <div className="flex items-center gap-4">
                 <button
                   onClick={handleTogglePlay}
-                  className="p-3 bg-amber-500 hover:bg-amber-400 text-black rounded-full font-bold transition shadow-lg cursor-pointer"
+                  className="p-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-bold transition shadow-lg cursor-pointer"
                 >
                   {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
                 </button>
@@ -216,7 +216,7 @@ export default function VocalRemoverPage() {
 
               <button
                 onClick={handleExport}
-                className="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-black font-semibold rounded-xl shadow-lg transition cursor-pointer"
+                className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-black font-semibold rounded-xl shadow-lg transition cursor-pointer"
               >
                 Export {mode === 'remove' ? 'Instrumental' : 'Vocals'} (WAV)
               </button>

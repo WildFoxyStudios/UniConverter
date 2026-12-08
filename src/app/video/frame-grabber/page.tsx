@@ -229,7 +229,7 @@ export default function VideoFrameGrabberPage() {
               <div className="flex items-center justify-center gap-3">
                 <button
                   onClick={togglePlay}
-                  className="p-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 transition cursor-pointer"
+                  className="p-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg transition cursor-pointer"
                 >
                   {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-white" />}
                 </button>
@@ -276,7 +276,7 @@ export default function VideoFrameGrabberPage() {
               </p>
               <button
                 onClick={handleGrabSingleFrame}
-                className="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg shadow-purple-600/25 flex items-center justify-center gap-2 cursor-pointer transition hover:scale-[1.01]"
+                className="w-full mt-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-lg flex items-center justify-center gap-2 cursor-pointer transition hover:scale-[1.01]"
               >
                 <Camera className="w-4 h-4" />
                 <span>{lang === 'es' ? 'Capturar Fotograma Actual' : 'Capture Current Frame'}</span>

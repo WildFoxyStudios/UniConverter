@@ -163,7 +163,7 @@ export default function PdfOrganizePage() {
           <div className="flex justify-end pt-2">
             <button
               onClick={handleSave}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 via-pink-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold text-sm shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <LayoutGrid className="w-4 h-4" />
               Guardar PDF Reorganizado

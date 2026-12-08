@@ -161,7 +161,7 @@ export default function ImageConverterPage() {
                     onClick={() => setTargetFormat(fmt.id as typeof targetFormat)}
                     className={`p-3 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1 ${
                       targetFormat === fmt.id
-                        ? 'bg-emerald-600/20 border-emerald-500 text-white shadow-lg shadow-emerald-500/10'
+                        ? 'bg-emerald-600/20 border-emerald-500 text-white shadow-lg'
                         : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
@@ -243,7 +243,7 @@ export default function ImageConverterPage() {
             <button
               onClick={handleConvert}
               disabled={isProcessing}
-              className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-xl shadow-emerald-600/25 transition cursor-pointer"
+              className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xl transition cursor-pointer"
             >
               <Repeat className="w-4 h-4" />
               <span>

@@ -305,7 +305,7 @@ export default function VideoToGifPage() {
             <button
               onClick={handleConvert}
               disabled={isProcessing}
-              className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm shadow-xl shadow-purple-600/25 transition cursor-pointer"
+              className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xl transition cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               <span>{lang === 'es' ? 'Crear GIF Animado' : 'Generate Animated GIF'}</span>

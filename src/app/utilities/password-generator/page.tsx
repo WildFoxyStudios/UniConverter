@@ -134,7 +134,7 @@ export default function PasswordGeneratorPage() {
               className={`flex-1 sm:flex-none px-6 py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer touch-manipulation min-h-[44px] ${
                 copied
                   ? 'bg-emerald-500 text-black'
-                  : 'bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-500/25'
+                  : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg'
               }`}
             >
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}

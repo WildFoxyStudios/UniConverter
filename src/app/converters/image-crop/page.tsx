@@ -375,7 +375,7 @@ export default function ImageCropPage() {
                     onClick={() => handlePresetChange(p.id)}
                     className={`px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer text-left ${
                       selectedPreset === p.id
-                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                        ? 'bg-indigo-600 text-white shadow-md'
                         : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-750'
                     }`}
                   >
@@ -434,7 +434,7 @@ export default function ImageCropPage() {
                     onClick={() => setFormat(fmt)}
                     className={`py-2 text-xs font-semibold rounded-xl uppercase transition cursor-pointer ${
                       format === fmt
-                        ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                        ? 'bg-emerald-600 text-white shadow-md'
                         : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-750'
                     }`}
                   >
@@ -465,7 +465,7 @@ export default function ImageCropPage() {
             {/* Submit Action */}
             <button
               onClick={handleApplyCrop}
-              className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-sm shadow-xl shadow-indigo-600/25 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01]"
+              className="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xl flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01]"
             >
               <CropIcon className="w-4 h-4" />
               <span>{lang === 'es' ? 'Recortar y Guardar' : 'Crop & Save Image'}</span>

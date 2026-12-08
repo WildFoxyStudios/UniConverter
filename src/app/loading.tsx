@@ -1,12 +1,13 @@
 export default function Loading() {
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="mx-auto flex min-h-[40vh] max-w-xl flex-col items-center justify-center gap-3 px-6 text-center text-zinc-300"
-    >
-      <span aria-hidden="true" className="h-8 w-8 animate-spin rounded-full border-2 border-indigo-400 border-t-transparent" />
-      <p className="text-sm">Loading tool… / Cargando herramienta…</p>
+    <div role="status" aria-live="polite" className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="animate-pulse">
+        <div className="mb-6 h-3 w-40 rounded bg-zinc-900" />
+        <div className="mb-3 h-8 w-72 max-w-full rounded bg-zinc-900" />
+        <div className="mb-10 h-4 w-[28rem] max-w-full rounded bg-zinc-900" />
+        <div className="h-64 w-full rounded-xl border border-dashed border-zinc-800" />
+      </div>
+      <p className="mt-6 font-mono text-[11px] text-zinc-500">Loading tool… / Cargando herramienta…</p>
       <span className="sr-only">Please wait</span>
     </div>
   );

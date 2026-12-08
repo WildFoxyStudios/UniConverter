@@ -106,7 +106,7 @@ export default function AudioConverterPage() {
           <div className="flex justify-end pt-2">
             <button
               onClick={handleConvert}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold text-sm shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <Repeat className="w-4 h-4" />
               Convertir y Descargar

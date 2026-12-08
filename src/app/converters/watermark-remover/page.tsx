@@ -131,7 +131,7 @@ export default function WatermarkRemoverPage() {
                   onClick={() => setActiveBoxIdx(idx)}
                   className={`absolute border-2 rounded-lg cursor-move transition-colors flex items-center justify-center ${
                     activeBoxIdx === idx
-                      ? 'border-rose-500 bg-rose-500/25 shadow-lg shadow-rose-500/30'
+                      ? 'border-rose-500 bg-rose-500/25 shadow-lg'
                       : 'border-amber-400 bg-amber-400/20'
                   }`}
                   style={{
@@ -299,7 +299,7 @@ export default function WatermarkRemoverPage() {
                 type="button"
                 onClick={handleProcess}
                 disabled={isProcessing}
-                className="flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-600 via-pink-600 to-indigo-600 hover:from-rose-500 hover:to-pink-500 text-white font-bold text-xs shadow-xl shadow-rose-600/25 flex items-center justify-center gap-2 cursor-pointer transition hover:scale-[1.02]"
+                className="flex-1 py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xl flex items-center justify-center gap-2 cursor-pointer transition hover:scale-[1.02]"
               >
                 <Eraser className="w-4 h-4" />
                 <span>{lang === 'es' ? 'Borrar Marca de Agua' : 'Inpaint & Erase'}</span>

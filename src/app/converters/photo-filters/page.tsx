@@ -339,7 +339,7 @@ export default function PhotoFiltersPage() {
             {/* Export button */}
             <button
               onClick={handleExport}
-              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 cursor-pointer transition hover:scale-[1.01]"
+              className="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-lg flex items-center justify-center gap-2 cursor-pointer transition hover:scale-[1.01]"
             >
               <Sparkles className="w-4 h-4" />
               <span>{lang === 'es' ? 'Guardar Imagen Editada' : 'Save Styled Image'}</span>

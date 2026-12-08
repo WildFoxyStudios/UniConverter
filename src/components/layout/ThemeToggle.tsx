@@ -15,11 +15,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
     <button
       onClick={toggleTheme}
       type="button"
-      className={`p-2 rounded-xl transition-all cursor-pointer touch-manipulation flex items-center justify-center shrink-0 ${
-        isLight
-          ? 'bg-slate-100 hover:bg-slate-200 border border-slate-200 text-indigo-600 hover:text-indigo-700'
-          : 'bg-zinc-900 hover:bg-zinc-850 border border-zinc-800 text-amber-400 hover:text-amber-300'
-      } ${className}`}
+      className={`btn btn-ghost btn-icon h-8 w-8 ${className}`}
       title={
         isLight
           ? lang === 'es'
@@ -31,11 +27,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       }
       aria-label="Toggle Theme"
     >
-      {isLight ? (
-        <Moon className="w-4 h-4 transition-transform duration-200 hover:-rotate-12" />
-      ) : (
-        <Sun className="w-4 h-4 transition-transform duration-200 hover:rotate-45" />
-      )}
+      {isLight ? <Moon className="h-4 w-4" strokeWidth={1.75} /> : <Sun className="h-4 w-4" strokeWidth={1.75} />}
     </button>
   );
 }

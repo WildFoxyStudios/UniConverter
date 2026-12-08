@@ -119,7 +119,7 @@ export default function WebcamRecorderPage() {
             <a
               href={recordedUrl}
               download={`camara_${Date.now()}.webm`}
-              className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-sm shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <Download className="w-5 h-5" />
               Descargar Video de Cámara Web
@@ -148,7 +148,7 @@ export default function WebcamRecorderPage() {
                 </p>
                 <button
                   onClick={startCamera}
-                  className="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
+                  className="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg transition-all cursor-pointer"
                 >
                   Activar Cámara Web
                 </button>
@@ -160,7 +160,7 @@ export default function WebcamRecorderPage() {
                 {!isRecording ? (
                   <button
                     onClick={startRecording}
-                    className="px-8 py-4 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-base shadow-xl shadow-red-600/25 flex items-center gap-3 cursor-pointer"
+                    className="px-8 py-4 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-base shadow-xl flex items-center gap-3 cursor-pointer"
                   >
                     <span className="w-3.5 h-3.5 rounded-full bg-white animate-pulse" />
                     Iniciar Grabación
@@ -168,7 +168,7 @@ export default function WebcamRecorderPage() {
                 ) : (
                   <button
                     onClick={stopRecording}
-                    className="px-6 py-3 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg shadow-red-600/30 flex items-center gap-2 cursor-pointer"
+                    className="px-6 py-3 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg flex items-center gap-2 cursor-pointer"
                   >
                     <Square className="w-4 h-4 fill-white" />
                     Detener y Guardar

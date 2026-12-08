@@ -121,7 +121,7 @@ export default function PdfToTextPage() {
 
               <button
                 onClick={downloadTextFile}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-md shadow-rose-600/20"
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-md"
               >
                 <Download className="w-3.5 h-3.5" />
                 {lang === 'es' ? 'Descargar TXT' : 'Download TXT'}

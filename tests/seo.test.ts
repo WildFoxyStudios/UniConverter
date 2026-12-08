@@ -69,7 +69,7 @@ describe('SEO Architecture & 100/100 Lighthouse Requirements', () => {
       expect(manifestData.name).toContain('UniConverter');
       expect(manifestData.start_url).toBe('/');
       expect(manifestData.display).toBe('standalone');
-      expect(manifestData.theme_color).toBe('#09090b');
+      expect(manifestData.theme_color).toBe('#0f0f0e');
       expect(manifestData.icons?.length).toBeGreaterThan(0);
     });
   });

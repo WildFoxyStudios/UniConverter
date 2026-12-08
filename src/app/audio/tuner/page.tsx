@@ -196,7 +196,7 @@ export default function TunerAndMetronomePage() {
           }}
           className={`flex items-center gap-2 px-6 py-2.5 rounded-2xl text-sm font-bold transition cursor-pointer ${
             activeTab === 'tuner'
-              ? 'bg-amber-600 text-white shadow-lg shadow-amber-600/25 scale-105'
+              ? 'bg-amber-600 text-white shadow-lg scale-105'
               : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
           }`}
         >
@@ -211,7 +211,7 @@ export default function TunerAndMetronomePage() {
           }}
           className={`flex items-center gap-2 px-6 py-2.5 rounded-2xl text-sm font-bold transition cursor-pointer ${
             activeTab === 'metronome'
-              ? 'bg-amber-600 text-white shadow-lg shadow-amber-600/25 scale-105'
+              ? 'bg-amber-600 text-white shadow-lg scale-105'
               : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
           }`}
         >
@@ -227,7 +227,7 @@ export default function TunerAndMetronomePage() {
             <div
               className={`w-44 h-44 rounded-full border-4 flex flex-col items-center justify-center transition-all duration-150 shadow-2xl ${
                 inTune
-                  ? 'border-emerald-500 bg-emerald-950/30 text-emerald-400 shadow-emerald-500/25 scale-105'
+                  ? 'border-emerald-500 bg-emerald-950/30 text-emerald-400 scale-105'
                   : isListening
                   ? 'border-amber-500/80 bg-zinc-950 text-white'
                   : 'border-zinc-800 bg-zinc-950 text-zinc-600'
@@ -280,14 +280,14 @@ export default function TunerAndMetronomePage() {
             {isListening ? (
               <button
                 onClick={stopTuner}
-                className="px-8 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-xl shadow-rose-600/30 transition cursor-pointer"
+                className="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xl transition cursor-pointer"
               >
                 {lang === 'es' ? 'Detener Micrófono' : 'Stop Microphone'}
               </button>
             ) : (
               <button
                 onClick={startTuner}
-                className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm shadow-xl shadow-amber-600/30 transition cursor-pointer"
+                className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xl transition cursor-pointer"
               >
                 <Mic className="w-4 h-4" />
                 <span>{lang === 'es' ? 'Activar Afinador' : 'Start Tuner'}</span>
@@ -307,7 +307,7 @@ export default function TunerAndMetronomePage() {
                 className={`w-6 h-6 rounded-full transition-all duration-100 ${
                   isMetronomePlaying && currentBeat === i
                     ? i === 0
-                      ? 'bg-amber-400 scale-125 shadow-lg shadow-amber-500/50'
+                      ? 'bg-amber-400 scale-125 shadow-lg'
                       : 'bg-white scale-110 shadow-md'
                     : 'bg-zinc-800 border border-zinc-700'
                 }`}
@@ -391,8 +391,8 @@ export default function TunerAndMetronomePage() {
             onClick={() => (isMetronomePlaying ? stopMetronome() : startMetronome())}
             className={`flex items-center gap-2 px-10 py-3.5 rounded-2xl font-bold text-sm shadow-xl transition cursor-pointer ${
               isMetronomePlaying
-                ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-rose-600/30'
-                : 'bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white shadow-amber-600/30'
+                ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                : 'bg-indigo-600 hover:bg-indigo-700 text-white'
             }`}
           >
             {isMetronomePlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 fill-white" />}

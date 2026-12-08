@@ -144,7 +144,7 @@ export default function UniversalEncoderDecoderPage() {
               }}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex flex-col items-center gap-0.5 ${
                 mode === m.id
-                  ? 'bg-teal-500 text-zinc-950 shadow-md shadow-teal-500/20'
+                  ? 'bg-teal-500 text-zinc-950 shadow-md'
                   : 'bg-zinc-800/80 text-zinc-300 hover:text-white hover:bg-zinc-750'
               }`}
             >

@@ -4,7 +4,6 @@ import React, { useState, useRef, useEffect } from 'react';
 import { MonitorPlay, Mic, MicOff, Camera, Square, Play, Pause, Download, RotateCcw, ShieldCheck, Sparkles } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
 import { formatTime } from '@/lib/audio/audio-engine';
-import confetti from 'canvas-confetti';
 
 export default function ScreenRecorderPage() {
   const [isRecording, setIsRecording] = useState<boolean>(false);
@@ -177,16 +176,6 @@ export default function ScreenRecorderPage() {
         if (previewVideoRef.current) {
           previewVideoRef.current.srcObject = null;
         }
-
-        try {
-          confetti({
-            particleCount: 50,
-            spread: 60,
-            origin: { y: 0.7 },
-          });
-        } catch {
-          // ignore
-        }
       };
 
       recorder.start(250);
@@ -282,7 +271,7 @@ export default function ScreenRecorderPage() {
             <div className="flex flex-col sm:flex-row items-center gap-4">
               <button
                 onClick={downloadRecording}
-                className="w-full sm:flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:flex-1 py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download className="w-5 h-5" />
                 Descargar Grabación (WebM / MP4)
@@ -356,7 +345,7 @@ export default function ScreenRecorderPage() {
               {!isRecording ? (
                 <button
                   onClick={startRecording}
-                  className="px-8 py-4 rounded-2xl bg-gradient-to-r from-red-600 via-pink-600 to-purple-600 hover:from-red-500 hover:to-purple-500 text-white font-bold text-base shadow-xl shadow-red-600/25 flex items-center gap-3 cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                  className="px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-xl flex items-center gap-3 cursor-pointer transition-transform active:scale-95"
                 >
                   <span className="w-3.5 h-3.5 rounded-full bg-white animate-pulse" />
                   Iniciar Grabación
@@ -373,7 +362,7 @@ export default function ScreenRecorderPage() {
 
                   <button
                     onClick={stopRecording}
-                    className="px-6 py-3 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg shadow-red-600/30 flex items-center gap-2 cursor-pointer"
+                    className="px-6 py-3 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg flex items-center gap-2 cursor-pointer"
                   >
                     <Square className="w-4 h-4 fill-white" />
                     Finalizar y Guardar

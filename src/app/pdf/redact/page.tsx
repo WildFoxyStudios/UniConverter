@@ -475,7 +475,7 @@ export default function PdfRedactPage() {
               type="button"
               onClick={handleExport}
               disabled={redactions.length === 0}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-zinc-950 font-bold text-sm shadow-xl shadow-teal-500/20 disabled:opacity-40 transition-all"
+              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xl disabled:opacity-40 transition-all"
             >
               <ShieldAlert className="w-5 h-5" />
               <span>{lang === 'es' ? 'Aplicar Censura y Guardar PDF' : 'Apply Redactions & Save PDF'}</span>

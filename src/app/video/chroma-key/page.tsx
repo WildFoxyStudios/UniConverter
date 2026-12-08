@@ -329,7 +329,7 @@ export default function VideoChromaKeyPage() {
                 type="button"
                 onClick={handleProcess}
                 disabled={isProcessing}
-                className="flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-xl shadow-emerald-600/25 flex items-center justify-center gap-2 cursor-pointer transition hover:scale-[1.02]"
+                className="flex-1 py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xl flex items-center justify-center gap-2 cursor-pointer transition hover:scale-[1.02]"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{lang === 'es' ? 'Renderizar Chroma Key' : 'Process Chroma Key'}</span>

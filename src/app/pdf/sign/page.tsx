@@ -487,7 +487,7 @@ export default function SignPdfPage() {
             {/* Submit Action */}
             <button
               onClick={handleSignPdf}
-              className="w-full mt-4 py-3.5 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold text-sm shadow-xl shadow-rose-600/25 flex items-center justify-center gap-2 cursor-pointer transition hover:scale-[1.01]"
+              className="w-full mt-4 py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xl flex items-center justify-center gap-2 cursor-pointer transition hover:scale-[1.01]"
             >
               <PenTool className="w-4 h-4" />
               <span>{lang === 'es' ? 'Estampar Firma y Generar PDF' : 'Stamp Signature & Download PDF'}</span>

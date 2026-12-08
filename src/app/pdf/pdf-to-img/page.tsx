@@ -152,7 +152,7 @@ export default function PdfToImgPage() {
 
             <button
               onClick={handleDownloadAllZip}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-bold text-xs shadow-md shadow-rose-600/20 flex items-center gap-2 cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md flex items-center gap-2 cursor-pointer"
             >
               <Archive className="w-4 h-4" />
               {lang === 'es' ? 'Descargar Todas en ZIP' : 'Download All as ZIP'}

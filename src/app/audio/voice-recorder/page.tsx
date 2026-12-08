@@ -16,7 +16,6 @@ import {
 import { ToolHeader } from '@/components/shared/ToolHeader';
 import { formatTime, fileToAudioBuffer, audioBufferToWav } from '@/lib/audio/audio-engine';
 import { useI18n } from '@/lib/i18n/context';
-import confetti from 'canvas-confetti';
 
 export default function VoiceRecorderPage() {
   const { lang } = useI18n();
@@ -140,12 +139,6 @@ export default function VoiceRecorderPage() {
         } finally {
           setIsConvertingWav(false);
         }
-
-        try {
-          confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 } });
-        } catch {
-          // ignore
-        }
       };
 
       recorder.start(100);
@@ -244,7 +237,7 @@ export default function VoiceRecorderPage() {
                 <a
                   href={wavUrl}
                   download={`voz_${Date.now()}.wav`}
-                  className="py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-black font-bold text-xs shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 cursor-pointer touch-manipulation min-h-[48px]"
+                  className="py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-black font-bold text-xs shadow-lg flex items-center justify-center gap-2 cursor-pointer touch-manipulation min-h-[48px]"
                 >
                   <FileAudio className="w-4 h-4" />
                   {lang === 'es' ? 'Descargar WAV (Estudio 16-bit)' : 'Download WAV (16-bit Lossless)'}
@@ -306,7 +299,7 @@ export default function VoiceRecorderPage() {
             {!isRecording ? (
               <button
                 onClick={startRecording}
-                className="px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-red-500 hover:from-amber-400 hover:to-red-400 text-white font-bold text-base shadow-xl shadow-amber-500/25 flex items-center gap-3 cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                className="px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-xl flex items-center gap-3 cursor-pointer transition-transform active:scale-95"
               >
                 <Mic className="w-5 h-5" />
                 {lang === 'es' ? 'Iniciar Grabación de Voz' : 'Start Voice Recording'}
@@ -323,7 +316,7 @@ export default function VoiceRecorderPage() {
 
                 <button
                   onClick={stopRecording}
-                  className="px-6 py-3 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg shadow-red-600/30 flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg flex items-center gap-2 cursor-pointer"
                 >
                   <Square className="w-4 h-4 fill-white" />
                   {lang === 'es' ? 'Finalizar Grabación' : 'Stop Recording'}

@@ -163,7 +163,7 @@ export function PwaInstallButton({ className = '' }: { className?: string }) {
   return (
     <button
       onClick={installApp}
-      className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-medium text-xs shadow-md shadow-emerald-600/20 transition-all cursor-pointer ${className}`}
+      className={`btn btn-secondary h-8 px-3 text-xs ${className}`}
       title={lang === 'es' ? 'Instalar UniConverter en tu dispositivo' : 'Install UniConverter on your device'}
     >
       <Download className="w-3.5 h-3.5" />

@@ -1,4 +1,6 @@
 import { ImageResponse } from 'next/og';
+import { BrandMarkSvg } from '@/components/shared/brand-mark';
+import { TOOLS } from '@/lib/tools-registry';
 
 export const runtime = 'nodejs';
 export const alt = 'UniConverter • Complete Private Multimedia Workstation';
@@ -9,6 +11,15 @@ export const size = {
 export const contentType = 'image/png';
 
 export default function OpenGraphImage() {
+  const count = (c: string) => TOOLS.filter((t) => t.category === c).length;
+  const stats = [
+    { label: 'Video', value: count('video') },
+    { label: 'Audio', value: count('audio') },
+    { label: 'PDF', value: count('pdf') },
+    { label: 'Converters', value: count('converters') },
+    { label: 'Utilities', value: count('utilities') },
+  ];
+
   return new ImageResponse(
     (
       <div
@@ -18,131 +29,55 @@ export default function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          padding: '60px 80px',
-          background: 'linear-gradient(135deg, #09090b 0%, #121217 50%, #181820 100%)',
-          color: '#ffffff',
-          fontFamily: 'system-ui, -apple-system, sans-serif',
-          position: 'relative',
+          padding: '64px 80px',
+          background: '#0f0f0e',
+          color: '#f6f5f2',
+          fontFamily: 'Georgia, serif',
         }}
       >
-        {/* Glow decoration */}
-        <div
-          style={{
-            position: 'absolute',
-            top: -100,
-            right: -100,
-            width: 450,
-            height: 450,
-            borderRadius: 999,
-            background: 'radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, transparent 70%)',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            bottom: -100,
-            left: -100,
-            width: 450,
-            height: 450,
-            borderRadius: 999,
-            background: 'radial-gradient(circle, rgba(219, 39, 119, 0.2) 0%, transparent 70%)',
-          }}
-        />
-
-        {/* Top Header */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', zIndex: 10 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-            <div
-              style={{
-                width: 64,
-                height: 64,
-                borderRadius: 20,
-                background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 8px 24px rgba(79, 70, 229, 0.4)',
-              }}
-            >
-              <span style={{ fontSize: 36, fontWeight: 900, color: '#ffffff' }}>U</span>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: 38, fontWeight: 900, letterSpacing: -1 }}>UniConverter</span>
-              <span style={{ fontSize: 14, color: '#a1a1aa', fontWeight: 600, letterSpacing: 2 }}>
-                PRIVATE MULTIMEDIA WORKSTATION
-              </span>
-            </div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <BrandMarkSvg size={48} />
+            <span style={{ fontSize: 28, fontFamily: 'sans-serif', fontWeight: 600, letterSpacing: -0.5 }}>UniConverter</span>
           </div>
+          <span style={{ fontSize: 16, fontFamily: 'monospace', color: '#7b786f', letterSpacing: 2 }}>
+            LOCAL-FIRST MEDIA WORKSTATION
+          </span>
+        </div>
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              padding: '10px 20px',
-              borderRadius: 999,
-              background: 'rgba(255, 255, 255, 0.08)',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              fontSize: 15,
-              fontWeight: 700,
-              color: '#34d399',
-            }}
-          >
-            🛡️ Zero Server Uploads
+        <div style={{ display: 'flex', flexDirection: 'column', maxWidth: 980 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', fontSize: 84, lineHeight: 1.02, letterSpacing: -2 }}>
+            <span>Edit video, audio and PDFs&nbsp;</span>
+            <span style={{ color: '#ff8a5c', fontStyle: 'italic' }}>without uploading&nbsp;</span>
+            <span>a single file.</span>
           </div>
         </div>
 
-        {/* Main Center Pitch */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16, zIndex: 10, maxWidth: 950 }}>
-          <div
-            style={{
-              fontSize: 54,
-              fontWeight: 900,
-              lineHeight: 1.15,
-              letterSpacing: -1.5,
-              background: 'linear-gradient(to right, #ffffff, #e2e8f0, #cbd5e1)',
-              backgroundClip: 'text',
-              color: 'transparent',
-            }}
-          >
-            Edit Video, Audio & PDF with Full Privacy in Your Browser
-          </div>
-          <div style={{ fontSize: 22, color: '#94a3b8', lineHeight: 1.4 }}>
-            72 High-Performance Multimedia & Developer Tools • 100% In-Browser & Private.
-            No sign-up required, no file size caps, free forever.
-          </div>
-        </div>
-
-        {/* Bottom Credits & Badges */}
         <div
           style={{
             display: 'flex',
-            alignItems: 'center',
+            alignItems: 'flex-end',
             justifyContent: 'space-between',
-            paddingTop: 24,
-            borderTop: '1px solid rgba(255, 255, 255, 0.12)',
-            zIndex: 10,
+            paddingTop: 28,
+            borderTop: '1px solid #2a2926',
+            fontFamily: 'monospace',
           }}
         >
-          <div style={{ display: 'flex', gap: 24 }}>
-            <span style={{ fontSize: 16, color: '#c084fc', fontWeight: 700 }}>🎬 21 Video Tools</span>
-            <span style={{ fontSize: 16, color: '#fbbf24', fontWeight: 700 }}>🎵 12 Audio Tools</span>
-            <span style={{ fontSize: 16, color: '#f43f5e', fontWeight: 700 }}>📄 17 PDF Tools</span>
-            <span style={{ fontSize: 16, color: '#34d399', fontWeight: 700 }}>⚡ 12 Converters & Utils</span>
+          <div style={{ display: 'flex', gap: 40 }}>
+            {stats.map((s) => (
+              <div key={s.label} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <span style={{ fontSize: 13, color: '#7b786f', letterSpacing: 2 }}>{s.label.toUpperCase()}</span>
+                <span style={{ fontSize: 30, color: '#f6f5f2' }}>{s.value}</span>
+              </div>
+            ))}
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-            <span style={{ fontSize: 15, fontWeight: 700, color: '#ffffff' }}>
-              Wildfoxy Studios
-            </span>
-            <span style={{ fontSize: 13, color: '#94a3b8' }}>
-              Created by Sandy Javier Echevarria Montenegro
-            </span>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', fontFamily: 'sans-serif' }}>
+            <span style={{ fontSize: 15, color: '#d9d7d0' }}>Wildfoxy Studios</span>
+            <span style={{ fontSize: 13, color: '#7b786f' }}>Created by Sandy Javier Echevarria Montenegro</span>
           </div>
         </div>
       </div>
     ),
-    {
-      ...size,
-    }
+    { ...size }
   );
 }

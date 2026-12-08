@@ -259,7 +259,7 @@ export default function BarcodeGeneratorPage() {
             <button
               onClick={handleDownloadPng}
               disabled={isExportingPng}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg shadow-blue-500/25 flex items-center gap-2 transition cursor-pointer touch-manipulation min-h-[44px]"
+              className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-lg flex items-center gap-2 transition cursor-pointer touch-manipulation min-h-[44px]"
             >
               <Download className="w-4 h-4" />
               {isExportingPng ? (lang === 'es' ? 'Renderizando...' : 'Rendering...') : (lang === 'es' ? 'Descargar PNG' : 'Download PNG')}

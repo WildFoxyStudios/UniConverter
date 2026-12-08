@@ -271,7 +271,7 @@ export default function BackgroundRemoverPage() {
                 type="button"
                 onClick={handleProcess}
                 disabled={isProcessing}
-                className="flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-teal-500 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs shadow-xl shadow-indigo-600/25 flex items-center justify-center gap-2 cursor-pointer transition hover:scale-[1.02]"
+                className="flex-1 py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xl flex items-center justify-center gap-2 cursor-pointer transition hover:scale-[1.02]"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{lang === 'es' ? 'Recortar y Quitar Fondo' : 'Cut & Remove Background'}</span>

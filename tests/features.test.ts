@@ -25,7 +25,7 @@ describe('UniConverter Advanced Features Suite', () => {
       const content = fs.readFileSync(svgPath, 'utf-8');
       expect(content).toContain('<svg');
       expect(content).toContain('viewBox');
-      expect(content).toContain('#4f46e5'); // UniConverter brand purple
+      expect(content).toContain('#f2652e'); // UniConverter brand ember
     });
 
     it('has valid favicon.ico in public directory', () => {

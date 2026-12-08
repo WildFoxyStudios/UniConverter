@@ -280,7 +280,7 @@ export default function PdfMetadataPage() {
 
             <button
               onClick={handleSaveMetadata}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-400 hover:to-red-500 text-white font-bold text-sm shadow-lg shadow-rose-500/25 flex items-center justify-center gap-2 cursor-pointer touch-manipulation min-h-[48px]"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer touch-manipulation min-h-[48px]"
             >
               <Save className="w-4 h-4" />
               {lang === 'es' ? 'Guardar Cambios en PDF' : 'Save Changes to PDF'}

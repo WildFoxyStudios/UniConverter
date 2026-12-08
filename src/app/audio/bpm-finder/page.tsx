@@ -204,7 +204,7 @@ export default function BpmFinderPage() {
                       className={`w-3.5 h-3.5 rounded-full transition-all duration-100 ${
                         isActive
                           ? beatNum === 1
-                            ? 'bg-amber-400 scale-125 shadow-lg shadow-amber-500/50'
+                            ? 'bg-amber-400 scale-125 shadow-lg'
                             : 'bg-white scale-110'
                           : 'bg-zinc-800'
                       }`}
@@ -220,8 +220,8 @@ export default function BpmFinderPage() {
                 onClick={handleTap}
                 className={`w-44 h-44 rounded-full border-4 font-black text-2xl tracking-wider transition-all duration-75 cursor-pointer touch-manipulation flex flex-col items-center justify-center gap-1 shadow-2xl ${
                   isBeating
-                    ? 'border-amber-400 bg-amber-500 text-black scale-95 shadow-amber-500/40'
-                    : 'border-amber-500/40 bg-zinc-900 text-amber-400 hover:border-amber-400 hover:scale-105'
+                    ? 'border-amber-400 bg-amber-500 text-black scale-95'
+                    : 'border-amber-500/40 bg-zinc-900 text-amber-400 hover:border-amber-400'
                 }`}
               >
                 <span>TAP</span>
@@ -272,7 +272,7 @@ export default function BpmFinderPage() {
                 onClick={() => setIsMetronomeActive(!isMetronomeActive)}
                 className={`px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 transition cursor-pointer touch-manipulation ${
                   isMetronomeActive
-                    ? 'bg-amber-500 text-black shadow-lg shadow-amber-500/25'
+                    ? 'bg-amber-500 text-black shadow-lg'
                     : 'bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800'
                 }`}
               >

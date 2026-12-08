@@ -290,7 +290,7 @@ export default function MemeGeneratorPage() {
           {/* Quick Download Button */}
           <button
             onClick={handleDownload}
-            className="mt-5 w-full sm:w-auto px-8 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm shadow-xl shadow-purple-600/25 flex items-center justify-center gap-2 cursor-pointer transition hover:scale-105"
+            className="mt-5 w-full sm:w-auto px-8 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xl flex items-center justify-center gap-2 cursor-pointer transition"
           >
             <Download className="w-4 h-4" />
             <span>{lang === 'es' ? 'Descargar Meme (PNG)' : 'Download Meme (PNG)'}</span>

@@ -235,7 +235,7 @@ export default function TextToSpeechPage() {
               <button
                 onClick={handleGenerateAudio}
                 disabled={!text.trim() || isProcessing}
-                className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 disabled:opacity-50 text-white font-medium rounded-xl shadow-lg transition cursor-pointer"
+                className="flex items-center gap-2 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-medium rounded-xl shadow-lg transition cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Export Voice Audio</span>

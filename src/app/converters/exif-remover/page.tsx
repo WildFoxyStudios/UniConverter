@@ -222,7 +222,7 @@ export default function ExifRemoverPage() {
           <div className="flex justify-end pt-4 border-t border-zinc-850">
             <button
               onClick={handleStripExif}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-black font-bold text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 cursor-pointer touch-manipulation min-h-[48px]"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-black font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer touch-manipulation min-h-[48px]"
             >
               <ShieldCheck className="w-4 h-4" />
               {lang === 'es' ? 'Eliminar Metadatos y Descargar Foto Limpia' : 'Sanitize & Download Clean Photo'}

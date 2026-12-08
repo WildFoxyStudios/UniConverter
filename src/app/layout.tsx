@@ -1,4 +1,8 @@
 import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -6,13 +10,14 @@ import { I18nProvider } from '@/lib/i18n/context';
 import { ThemeProvider } from '@/lib/theme/context';
 import { PwaProvider } from '@/components/pwa/PwaManager';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { VercelAnalytics } from '@/components/analytics/VercelAnalytics';
 import { SITE_CONFIG, generateRootJsonLd } from '@/lib/seo';
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#09090b',
+  themeColor: '#0f0f0e',
 };
 
 export const metadata: Metadata = {
@@ -94,7 +99,7 @@ export default function RootLayout({
         <JsonLd schema={faqSchema} />
       </head>
       <body
-        className="min-h-full flex flex-col bg-zinc-950 text-zinc-100 selection:bg-indigo-500 selection:text-white transition-colors duration-200"
+        className="min-h-full flex flex-col bg-zinc-950 text-zinc-100 transition-colors duration-200"
         suppressHydrationWarning
       >
         <ThemeProvider>
@@ -106,6 +111,7 @@ export default function RootLayout({
             </PwaProvider>
           </I18nProvider>
         </ThemeProvider>
+        <VercelAnalytics />
       </body>
     </html>
   );

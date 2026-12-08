@@ -11,6 +11,7 @@ import {
   Layers,
   Settings2,
   RotateCcw,
+  Lock,
 } from 'lucide-react';
 import { ToolHeader } from '@/components/shared/ToolHeader';
 import { SmartDropzone } from '@/components/shared/SmartDropzone';
@@ -172,7 +173,7 @@ export default function FaviconGeneratorPage() {
               {/* URL bar mockup */}
               <div className="p-2.5 bg-zinc-950 flex items-center justify-center">
                 <div className="w-full max-w-md py-1 px-3 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-zinc-400 flex items-center gap-2">
-                  <span className="text-emerald-400">🔒</span>
+                  <Lock className="h-3 w-3 text-emerald-500" />
                   <span>https://yourwebsite.com</span>
                 </div>
               </div>

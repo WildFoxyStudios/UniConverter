@@ -143,7 +143,7 @@ export default function VideoResizePage() {
           <div className="flex justify-end pt-2">
             <button
               onClick={handleResize}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <Maximize className="w-4 h-4" />
               {lang === 'es' ? `Escalar a ${targetResolution.width} × ${targetResolution.height}` : `Resize to ${targetResolution.width} × ${targetResolution.height}`}

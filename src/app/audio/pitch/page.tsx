@@ -170,7 +170,7 @@ export default function AudioPitchPage() {
             <div className="flex items-center gap-3 w-full sm:w-auto">
               <button
                 onClick={togglePlay}
-                className="w-12 h-12 rounded-2xl bg-amber-500 hover:bg-amber-400 text-black font-bold flex items-center justify-center shadow-lg shadow-amber-500/25 cursor-pointer"
+                className="w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold flex items-center justify-center shadow-lg cursor-pointer"
               >
                 {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
               </button>
@@ -187,7 +187,7 @@ export default function AudioPitchPage() {
 
               <button
                 onClick={handleExport}
-                className="flex-1 sm:flex-none px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 hover:from-amber-400 hover:to-pink-400 text-white font-bold text-sm shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 sm:flex-none px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Activity className="w-4 h-4" />
                 {lang === 'es' ? 'Guardar con nuevo Tono' : 'Save Pitch Shifted Audio'}
